@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { Badge } from "@/components/ui/badge";
 import { fetchBackendState } from "@/lib/api";
 import { parseEnv } from "@/lib/env";
 
@@ -41,7 +42,13 @@ export function BackendStatus() {
 
   return (
     <p role="status" data-status={status} className="text-lg">
-      État du service : <strong>{label}</strong>
+      État du service :{" "}
+      <Badge
+        variant={status === "ok" ? "success" : status === "error" ? "danger" : "neutral"}
+        className="text-lg text-ink"
+      >
+        <strong>{label}</strong>
+      </Badge>
     </p>
   );
 }

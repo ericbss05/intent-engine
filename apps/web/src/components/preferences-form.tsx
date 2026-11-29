@@ -6,7 +6,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { ErrorState } from "@/components/error-state";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Checkbox, Radio } from "@/components/ui/checkbox";
+import { Illustration } from "@/components/ui/illustration";
+import { Input } from "@/components/ui/input";
+import { FieldError, Hint, Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { getPreferences, getSectors, savePreferences, type Sector } from "@/lib/preferences-api";
 import {
   COMPANY_SIZES,
@@ -22,17 +30,6 @@ import {
 
 type Load = "loading" | "ready" | "error";
 type Save = "idle" | "saving" | "saved" | "error";
-
-const inputClass = "w-full rounded-lg border border-input bg-background px-2.5 py-1.5 text-sm";
-
-function FieldError({ message }: { message?: string }) {
-  if (!message) return null;
-  return (
-    <p role="alert" className="text-sm text-destructive">
-      {message}
-    </p>
-  );
-}
 
 export function PreferencesForm() {
   const { getToken } = useAuth();
@@ -82,23 +79,24 @@ export function PreferencesForm() {
     setSave(result?.ok ? "saved" : "error");
   }
 
-  if (load === "loading") return <p role="status">Chargement…</p>;
-  if (load === "error") {
+  if (load === "loading")
     return (
-      <p role="alert" className="text-destructive">
-        Impossible de charger le questionnaire pour le moment.
+      <p role="status" className="text-ink-soft">
+        Chargement…
       </p>
     );
+  if (load === "error") {
+    return <ErrorState>Impossible de charger le questionnaire pour le moment.</ErrorState>;
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-8" noValidate>
       <fieldset className="flex flex-col gap-2">
-        <legend className="font-medium">Type de contrat</legend>
-        <div className="flex gap-4">
+        <legend className="text-sm font-medium">Type de contrat</legend>
+        <div className="flex gap-6">
           {CONTRACT_TYPES.map((c) => (
-            <label key={c.value} className="flex items-center gap-2">
-              <input type="radio" value={c.value} {...register("contract_type")} />
+            <label key={c.value} className="flex items-center gap-2.5 text-sm">
+              <Radio value={c.value} className="mt-0" {...register("contract_type")} />
               {c.label}
             </label>
           ))}
@@ -107,37 +105,23 @@ export function PreferencesForm() {
       </fieldset>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="duration" className="font-medium">
-          Durée (en mois)
-        </label>
-        <input
-          id="duration"
-          inputMode="numeric"
-          className={inputClass}
-          {...register("duration_months")}
-        />
+        <Label htmlFor="duration">Durée (en mois)</Label>
+        <Input id="duration" inputMode="numeric" {...register("duration_months")} />
         <FieldError message={errors.duration_months?.message} />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="role" className="font-medium">
-          Métier visé
-        </label>
-        <input
-          id="role"
-          className={inputClass}
-          placeholder="Ex. analyste financier"
-          {...register("target_role")}
-        />
+        <Label htmlFor="role">Métier visé</Label>
+        <Input id="role" placeholder="Ex. analyste financier" {...register("target_role")} />
         <FieldError message={errors.target_role?.message} />
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="font-medium">Secteurs (10 maximum)</legend>
+        <legend className="text-sm font-medium">Secteurs (10 maximum)</legend>
         <div className="grid gap-1 sm:grid-cols-2">
           {sectors.map((s) => (
-            <label key={s.id} className="flex items-start gap-2 text-sm">
-              <input type="checkbox" value={s.id} className="mt-1" {...register("sectors")} />
+            <label key={s.id} className="flex items-start gap-2.5 text-sm">
+              <Checkbox value={s.id} {...register("sectors")} />
               {s.label}
             </label>
           ))}
@@ -146,40 +130,35 @@ export function PreferencesForm() {
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="font-medium">Zone de recherche</legend>
+        <legend className="text-sm font-medium">Zone de recherche</legend>
         <div className="flex flex-wrap items-end gap-4">
           <div className="flex flex-col gap-1">
-            <label htmlFor="location" className="text-sm">
+            <Label htmlFor="location" className="font-normal">
               Code postal ou département
-            </label>
-            <input
-              id="location"
-              className={inputClass}
-              placeholder="75011 ou 75"
-              {...register("zone_location")}
-            />
+            </Label>
+            <Input id="location" placeholder="75011 ou 75" {...register("zone_location")} />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="radius" className="text-sm">
+            <Label htmlFor="radius" className="font-normal">
               Rayon
-            </label>
-            <select id="radius" className={inputClass} {...register("zone_radius_km")}>
+            </Label>
+            <Select id="radius" {...register("zone_radius_km")}>
               {RADIUS_OPTIONS.map((r) => (
                 <option key={r} value={r}>
                   {r === 0 ? "Cette zone seulement" : `${r} km`}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         </div>
         <FieldError message={errors.zone_location?.message ?? errors.zone_radius_km?.message} />
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="font-medium">Taille d&apos;entreprise</legend>
+        <legend className="text-sm font-medium">Taille d&apos;entreprise</legend>
         {COMPANY_SIZES.map((c) => (
-          <label key={c.value} className="flex items-center gap-2 text-sm">
-            <input type="checkbox" value={c.value} {...register("company_size")} />
+          <label key={c.value} className="flex items-start gap-2.5 text-sm">
+            <Checkbox value={c.value} {...register("company_size")} />
             {c.label}
           </label>
         ))}
@@ -187,10 +166,10 @@ export function PreferencesForm() {
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="font-medium">Ce qui compte le plus (facultatif)</legend>
+        <legend className="text-sm font-medium">Ce qui compte le plus (facultatif)</legend>
         {PRIORITIES.map((p) => (
-          <label key={p.value} className="flex items-center gap-2 text-sm">
-            <input type="checkbox" value={p.value} {...register("priorities")} />
+          <label key={p.value} className="flex items-start gap-2.5 text-sm">
+            <Checkbox value={p.value} {...register("priorities")} />
             {p.label}
           </label>
         ))}
@@ -198,18 +177,11 @@ export function PreferencesForm() {
       </fieldset>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="excluded" className="font-medium">
-          Entreprises déjà contactées (facultatif)
-        </label>
-        <p className="text-sm text-muted-foreground">
+        <Label htmlFor="excluded">Entreprises déjà contactées (facultatif)</Label>
+        <Hint>
           Un numéro SIREN (9 chiffres) par ligne : ces entreprises ne vous seront pas proposées.
-        </p>
-        <textarea
-          id="excluded"
-          rows={3}
-          className={inputClass}
-          {...register("excluded_sirens_text")}
-        />
+        </Hint>
+        <Textarea id="excluded" rows={3} {...register("excluded_sirens_text")} />
         <FieldError message={errors.excluded_sirens_text?.message} />
       </div>
 
@@ -217,15 +189,25 @@ export function PreferencesForm() {
         <Button type="submit" disabled={save === "saving"}>
           Enregistrer
         </Button>
-        <Link href="/account" className="text-sm underline">
+        <Link
+          href="/account"
+          className="text-sm underline decoration-orange-500 decoration-2 underline-offset-4"
+        >
           Retour à mon compte
         </Link>
       </div>
-      {save === "saved" && <p role="status">Préférences enregistrées.</p>}
+      {save === "saved" && (
+        <div className="flex flex-col items-start gap-3">
+          <Illustration name="succes" className="max-w-[200px]" />
+          <Alert variant="success" role="status">
+            Préférences enregistrées.
+          </Alert>
+        </div>
+      )}
       {save === "error" && (
-        <p role="alert" className="text-destructive">
+        <Alert variant="danger" role="alert">
           L&apos;enregistrement a échoué. Vérifiez le formulaire puis réessayez.
-        </p>
+        </Alert>
       )}
     </form>
   );

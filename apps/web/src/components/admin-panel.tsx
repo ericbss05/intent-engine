@@ -3,6 +3,7 @@
 import { useAuth } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
 
+import { Alert } from "@/components/ui/alert";
 import { getAdminStatus } from "@/lib/account-api";
 
 type State = "loading" | "allowed" | "denied" | "error";
@@ -27,9 +28,23 @@ export function AdminPanel() {
     };
   }, [getToken]);
 
-  if (state === "loading") return <p role="status">Chargement…</p>;
+  if (state === "loading")
+    return (
+      <p role="status" className="text-ink-soft">
+        Chargement…
+      </p>
+    );
   if (state === "denied")
-    return <p role="alert">Accès refusé : espace réservé aux administrateurs.</p>;
-  if (state === "error") return <p role="alert">Service indisponible.</p>;
+    return (
+      <Alert variant="warning" role="alert">
+        Accès refusé : espace réservé aux administrateurs.
+      </Alert>
+    );
+  if (state === "error")
+    return (
+      <Alert variant="danger" role="alert">
+        Service indisponible.
+      </Alert>
+    );
   return <p>Espace d&apos;administration (vide pour l&apos;instant).</p>;
 }

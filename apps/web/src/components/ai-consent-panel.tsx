@@ -3,6 +3,9 @@
 import { useAuth } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
 
+import { ErrorState } from "@/components/error-state";
+import { Alert } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getConsentTexts, getConsents, setConsent, type ConsentTexts } from "@/lib/preferences-api";
 
@@ -56,27 +59,31 @@ export function AiConsentPanel() {
     setBusy(false);
   }
 
-  if (state.kind === "loading") return <p role="status">Chargement…</p>;
-  if (state.kind === "error") {
+  if (state.kind === "loading")
     return (
-      <p role="alert" className="text-destructive">
-        Impossible de charger vos choix pour le moment.
+      <p role="status" className="text-ink-soft">
+        Chargement…
       </p>
     );
+  if (state.kind === "error") {
+    return <ErrorState>Impossible de charger vos choix pour le moment.</ErrorState>;
   }
   return (
-    <section className="flex flex-col gap-2">
-      <h2 className="text-lg font-medium">Analyse du CV assistée par IA</h2>
+    <section className="flex flex-col gap-3 border-t border-line pt-8">
+      <h2 className="text-2xl">Analyse du CV assistée par IA</h2>
       <p>
-        État actuel : <strong>{state.granted ? "activée" : "désactivée (analyse simple)"}</strong>
+        État actuel :{" "}
+        <Badge variant={state.granted ? "success" : "neutral"} className="text-sm text-ink">
+          <strong>{state.granted ? "activée" : "désactivée (analyse simple)"}</strong>
+        </Badge>
       </p>
-      <Button variant="outline" className="self-start" disabled={busy} onClick={onToggle}>
+      <Button variant="secondary" className="self-start" disabled={busy} onClick={onToggle}>
         {state.granted ? "Retirer mon accord" : "Activer l'analyse assistée par IA"}
       </Button>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <Alert variant="danger" role="alert">
           {error}
-        </p>
+        </Alert>
       )}
     </section>
   );
