@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piste — charte graphique v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<style>
+ body{margin:0;background:#fff}
+ .wrap{max-width:960px;margin:0 auto;padding:0 32px}
+ section{padding:88px 0;border-top:1px solid var(--line)}
+ section:first-of-type{border-top:0}
+ .sec-h{display:grid;grid-template-columns:200px 1fr;gap:32px}
+ .sec-h h2{margin:0;font-size:var(--text-sm);font-weight:600;color:var(--ink)}
+ .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+ .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+ .sw div{height:72px;padding:8px;font-size:11px;display:flex;align-items:flex-end}
+ .col{display:grid;gap:24px}
+ .hero{padding:96px 0 72px}
+ .hero h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:var(--tracking-display);margin:24px 0 20px;max-width:14ch}
+ .hero p{font-size:var(--text-lg);color:var(--ink-soft);margin:0 0 32px}
+ .icons{display:grid;grid-template-columns:repeat(10,1fr);gap:16px}
+ .icons svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;--icon-fill:#FFE9D2}
+ .ill{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+ .ill img{width:100%;height:auto}
+ .ill figcaption{font-size:var(--text-sm);color:var(--ink-soft);margin-top:8px}
+ .ill figure{margin:0}
+ .type div{display:grid;grid-template-columns:120px 1fr;align-items:baseline;gap:24px;padding:14px 0;border-top:1px solid var(--line)}
+ .type small{color:var(--ink-soft);font-size:12px}
+ @media(max-width:720px){.sec-h{grid-template-columns:1fr;gap:16px}.ill{grid-template-columns:1fr}.icons{grid-template-columns:repeat(5,1fr)}.sw{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" fill="var(--icon-fill,#FFE9D2)"/><path d="M15.5 15.5L20 20"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3" fill="var(--icon-fill,#FFE9D2)"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 13h18"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z" fill="var(--icon-fill,#FFE9D2)"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" fill="var(--icon-fill,#FFE9D2)"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="var(--icon-fill,#FFE9D2)"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" fill="var(--icon-fill,#FFE9D2)"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z" fill="var(--icon-fill,#FFE9D2)"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="var(--icon-fill,#FFE9D2)"/><path d="M14 3v5h5M8 13h8M8 17h5"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7l1 13h10l1-13z" fill="var(--icon-fill,#FFE9D2)"/><path d="M4 7h16M9 7V4.5h6V7M10 11v6M14 11v6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" fill="var(--icon-fill,#FFE9D2)"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="var(--icon-fill,#FFE9D2)"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="var(--icon-fill,#FFE9D2)"/><path d="M9 9l6 6M15 9l-6 6"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="var(--icon-fill,#FFE9D2)"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="var(--icon-fill,#FFE9D2)"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3" fill="var(--icon-fill,#FFE9D2)"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2" fill="var(--icon-fill,#FFE9D2)"/><circle cx="8" cy="17" r="2" fill="var(--icon-fill,#FFE9D2)"/></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12l-2 4 2 4H5z" fill="var(--icon-fill,#FFE9D2)"/><path d="M5 21V4"/></symbol></svg>
+
+<div class="wrap">
+ <nav class="nav"><img src="assets/logo/piste-lockup.svg" alt="Piste" height="28" style="height:28px">
+  <span style="flex:1"></span><a class="nav-link" aria-current="page" href="#">Résultats</a><a class="nav-link" href="#">Profil</a><a class="nav-link" href="#">Confidentialité</a></nav>
+
+ <header class="hero settle">
+  <div class="stepper"><span class="step">Profil</span><span class="sep"></span><span class="step">Questionnaire</span><span class="sep"></span><span class="step current">Premières pistes</span></div>
+  <h1>Trouve ton <span class="marker">stage</span> sans te perdre.</h1>
+  <p>Des offres choisies pour ton profil, avec la raison de chaque suggestion.</p>
+  <div class="row"><a class="btn btn-primary btn-lg" href="#">Créer mon profil</a><a class="btn btn-ghost btn-lg" href="#">Comment ça marche</a></div>
+ </header>
+
+ <section><div class="sec-h"><h2>Logo</h2><div class="col">
+  <img src="assets/logo/piste-lockup.svg" alt="Piste" style="height:72px;width:auto;justify-self:start">
+  <div class="row" style="gap:0">
+   <img src="assets/logo/piste-lockup-on-ink.svg" alt="" style="height:96px;border-radius:8px 0 0 8px">
+   <img src="assets/logo/piste-lockup-on-orange.svg" alt="" style="height:96px;border-radius:0 8px 8px 0">
+  </div>
+  <div class="row"><img src="assets/logo/piste-mark.svg" alt="" height="56"><img src="assets/logo/app-icon.svg" alt="" height="56"><img src="assets/logo/favicon.svg" alt="" height="32"></div>
+  <p style="color:var(--ink-soft);font-size:14px;margin:0">Le cairn : deux galets encre pour ce qui est fait, un galet orange pour la prochaine étape. Mot-symbole en Inter Display SemiBold.</p>
+ </div></div></section>
+
+ <section><div class="sec-h"><h2>Couleurs</h2><div class="col">
+  <div class="sw" style="border:1px solid var(--line)">
+   <div style="background:#141414;color:#fff">Encre #141414</div><div style="background:#fff;color:#141414">Blanc #FFFFFF</div>
+   <div style="background:#f7f6f4">Fond doux #F7F6F4</div><div style="background:#e5e3df">Filet #E5E3DF</div><div style="background:#6b665f;color:#fff">Encre douce #6B665F</div></div>
+  <div class="sw"><div style="background:#fff6ec">50</div><div style="background:#ffe9d2">100</div><div style="background:#ffd3ad">200</div><div style="background:#ffb57a">300</div><div style="background:#ff9345">400</div></div>
+  <div class="sw"><div style="background:#ff6b1a">500 Braise</div><div style="background:#e8530a;color:#141414">600</div><div style="background:#b83f06;color:#fff">700 Rouille</div><div style="background:#8a2f05;color:#fff">800</div><div style="background:#571d03;color:#fff">900</div></div>
+  <p style="color:var(--ink-soft);font-size:14px;margin:0">L'orange reste un détail : 2 à 5 touches par écran. Texte sur orange : toujours encre. Texte orange : Rouille uniquement.</p>
+ </div></div></section>
+
+ <section><div class="sec-h"><h2>Typographie</h2><div class="type">
+  <div><small>64 / 600</small><span style="font-size:64px;font-weight:600;letter-spacing:-.035em;line-height:1">Piste</span></div>
+  <div><small>44 / 600</small><span style="font-size:44px;font-weight:600;letter-spacing:-.035em;line-height:1.1">Tes pistes du jour</span></div>
+  <div><small>24 / 600</small><span style="font-size:24px;font-weight:600;letter-spacing:-.022em">Stage marketing digital</span></div>
+  <div><small>16 / 400</small><span style="font-size:16px">Une offre à Lyon, trois mois, compatible avec ton calendrier d'alternance.</span></div>
+  <div><small>14 / 500</small><span style="font-size:14px;font-weight:500">Enregistrer les modifications</span></div>
+  <div><small>12 / 400</small><span style="font-size:12px;color:var(--ink-soft)">Mis à jour il y a 2 heures</span></div>
+ </div></div></section>
+
+ <section><div class="sec-h"><h2>Résultats</h2><ul class="results">
+  <li class="result"><h3>Assistant chef de produit</h3><span class="score"><span aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Très bon</span>
+   <span class="meta">Lyon · Stage · 6 mois</span><span class="tag">Nouveau</span>
+   <p class="why">Correspond à ton projet de marketing produit et à ton rythme d'alternance.</p></li>
+  <li class="result"><h3>Chargé de communication</h3><span class="score"><span aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Bon</span>
+   <span class="meta">Dijon · Alternance · 12 mois</span><span class="tag tag-neutral">Déjà vu</span>
+   <p class="why">Proche de ta région, compétences en rédaction demandées.</p></li>
+  <li class="result"><h3>Business developer junior</h3><span class="score"><span aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>Moyen</span>
+   <span class="meta">Paris · Stage · 4 mois</span><span></span>
+   <p class="why">Le secteur correspond, mais le lieu est éloigné de ta zone choisie.</p></li>
+ </ul></div></section>
+
+ <section><div class="sec-h"><h2>Formulaires</h2><div class="col" style="max-width:420px">
+  <div class="field"><label class="label" for="a">Domaine recherché</label><input id="a" class="input" placeholder="Ex. marketing, finance"><span class="hint">Tu peux le modifier plus tard.</span></div>
+  <div class="field"><label class="label" for="b">E-mail</label><input id="b" class="input" value="prenom@" aria-invalid="true"><span class="error">Adresse incomplète : ajoute le domaine après @.</span></div>
+  <div class="pill-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.75" stroke-linecap="round"><use href="#i-search"/></svg><input placeholder="Rechercher une offre"><button class="btn btn-primary btn-sm">Chercher</button></div>
+  <label class="check"><input type="checkbox" checked>J'accepte que mon profil serve à proposer des offres.</label>
+  <label class="check"><input class="switch" type="checkbox" role="switch" checked>Alertes par e-mail</label>
+  <div class="row"><button class="btn btn-primary">Enregistrer</button><button class="btn btn-secondary">Annuler</button><button class="btn btn-ghost">Plus tard</button><button class="btn btn-danger">Supprimer mon compte</button></div>
+ </div></div></section>
+
+ <section><div class="sec-h"><h2>Messages</h2><div class="col" style="max-width:520px">
+  <div class="banner"><strong>Profil enregistré.</strong> Tes premières pistes arrivent.</div>
+  <div class="banner banner-warning"><strong>Informations à vérifier.</strong> Ton calendrier d'alternance est vide.</div>
+  <div class="banner banner-danger"><strong>Connexion impossible.</strong> Vérifie ton mot de passe et réessaie.</div>
+  <div class="row"><span class="tag">Nouveau</span><span class="tag tag-success">Envoyée</span><span class="tag tag-danger">Expirée</span><span class="tag tag-neutral">Archivée</span></div>
+ </div></div></section>
+
+ <section><div class="sec-h"><h2>Illustrations</h2><div class="ill">
+  <figure><img src="assets/illustrations/bienvenue.svg" alt=""><figcaption>Bienvenue</figcaption></figure>
+  <figure><img src="assets/illustrations/aucun-resultat.svg" alt=""><figcaption>Aucun résultat</figcaption></figure>
+  <figure><img src="assets/illustrations/confidentialite.svg" alt=""><figcaption>Confidentialité</figcaption></figure>
+  <figure><img src="assets/illustrations/recherche.svg" alt=""><figcaption>Recherche</figcaption></figure>
+  <figure><img src="assets/illustrations/succes.svg" alt=""><figcaption>Succès</figcaption></figure>
+  <figure><img src="assets/illustrations/erreur.svg" alt=""><figcaption>Erreur</figcaption></figure>
+ </div></div></section>
+
+ <section><div class="sec-h"><h2>Icônes</h2><div class="icons">
+<svg viewBox="0 0 24 24" aria-label="i-search"><use href="#i-search"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-briefcase"><use href="#i-briefcase"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-map-pin"><use href="#i-map-pin"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-calendar"><use href="#i-calendar"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-building"><use href="#i-building"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-user"><use href="#i-user"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-shield-check"><use href="#i-shield-check"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-file"><use href="#i-file"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-download"><use href="#i-download"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-trash"><use href="#i-trash"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-mail"><use href="#i-mail"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-eye"><use href="#i-eye"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-x-circle"><use href="#i-x-circle"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-sparkles"><use href="#i-sparkles"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-clock"><use href="#i-clock"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-check"><use href="#i-check"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-arrow-right"><use href="#i-arrow-right"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-lock"><use href="#i-lock"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-sliders"><use href="#i-sliders"/></svg>
+<svg viewBox="0 0 24 24" aria-label="i-flag"><use href="#i-flag"/></svg>
+ </div></div></section>
+ <footer style="padding:48px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)">Piste — charte v3 · nom de travail</footer>
+</div></body></html>
