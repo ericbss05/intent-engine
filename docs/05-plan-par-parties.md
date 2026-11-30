@@ -94,7 +94,7 @@ Option à instruire en parallèle (partie 6b) : **offres réelles** via sources 
 **Terminé quand** : préférences validées côté serveur, modifiables, consentements journalisés.
 **À valider** : liste des secteurs, textes d'information.
 
-## Partie 3 — Extraction du CV + parseur à règles (4 j)
+## Partie 3 — Extraction du CV + parseur à règles (4 j) — statut : terminée côté code, en attente de validation (dictionnaire à relire ; mesures sur CV synthétiques : voir `docs/reports/part-03.md`)
 **Objectif** : PDF → profil validé, sans stockage ; sert de **référence** pour mesurer l'IA.
 **Technos** : pdfplumber ou PyMuPDF (extraction de texte PDF en Python, avec timeout), dictionnaire de compétences (~200 termes + synonymes, JSON versionné), regex (langues, dates, certifications), interface `CvParser`, modèle Pydantic `CvProfile`, table `cv_profiles` versionnée.
 **Étapes** : upload ≤ 4 Mo, type vérifié, **traitement en mémoire** → extraction → suppression des sections inutiles (loisirs, associatif, infos personnelles) → détection → **écran de validation** → sauvegarde du seul profil.
