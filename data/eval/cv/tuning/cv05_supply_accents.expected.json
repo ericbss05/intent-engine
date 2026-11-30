@@ -1,0 +1,43 @@
+{
+ "skills": [
+  "sap",
+  "inventory",
+  "lean",
+  "import_export",
+  "excel",
+  "procurement",
+  "supply_chain",
+  "budgeting",
+  "warehouse"
+ ],
+ "skills_out_of_dictionary": [],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "C1"
+  },
+  {
+   "lang": "de",
+   "level": "B2"
+  }
+ ],
+ "certifications": [],
+ "education_count": 2,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Zoé Lefèvre"
+  ],
+  "emails": [
+   "zoe.lefevre@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 05"
+  ],
+  "addresses": []
+ }
+}

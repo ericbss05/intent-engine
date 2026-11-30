@@ -1,0 +1,44 @@
+{
+ "skills": [
+  "seo",
+  "sea",
+  "meta_ads",
+  "google_analytics",
+  "email_marketing",
+  "canva",
+  "hubspot",
+  "adobe_suite",
+  "content_marketing",
+  "social_media",
+  "digital_marketing"
+ ],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "B2"
+  },
+  {
+   "lang": "de",
+   "level": "A2"
+  }
+ ],
+ "certifications": [],
+ "education_count": 2,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Louis Bernard"
+  ],
+  "emails": [
+   "louis.bernard@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 02"
+  ],
+  "addresses": []
+ }
+}

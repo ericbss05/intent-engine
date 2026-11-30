@@ -1,0 +1,65 @@
+{
+ "id": "cv02_marketing_2col",
+ "layout": "two_columns",
+ "header": [
+  "Louis Bernard",
+  "louis.bernard@example.test - 06 00 00 00 02",
+  "Bachelor Marketing Digital - alternance 12 mois"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCE",
+   "lines": [
+    "Assistant marketing digital - Maison Verte",
+    "Septembre 2023 - Août 2024",
+    "- Référencement naturel (SEO) du blog, audit de 120 pages",
+    "- Campagnes Meta Ads et Google Ads, suivi sur Google Analytics",
+    "- Newsletter via Brevo",
+    "Community manager - Association sportive",
+    "Janvier 2023 - Mai 2023",
+    "- Animation de 3 comptes, creation de visuels sur Canva"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Bachelor Marketing Digital - Institut Superieur de Commerce",
+    "2022 - 2025",
+    "Baccalauréat ES - Lycée Pasteur",
+    "2019 - 2022"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "SEO / SEA",
+    "Google Analytics",
+    "Canva",
+    "HubSpot",
+    "Photoshop",
+    "Content marketing",
+    "Email marketing",
+    "Réseaux sociaux"
+   ],
+   "column": 1
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français - natif",
+    "Anglais - B2",
+    "Allemand - A2"
+   ],
+   "column": 1
+  },
+  {
+   "title": "CENTRES D'INTÉRÊT",
+   "lines": [
+    "Podcasts, cinema, photographie"
+   ],
+   "column": 1
+  }
+ ]
+}

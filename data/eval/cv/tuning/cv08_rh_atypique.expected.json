@@ -1,0 +1,44 @@
+{
+ "skills": [
+  "recruitment",
+  "hr_admin",
+  "payroll",
+  "sirh",
+  "training",
+  "gpec",
+  "employer_branding",
+  "labor_law",
+  "excel",
+  "word",
+  "google_workspace"
+ ],
+ "skills_out_of_dictionary": [
+  "organisation",
+  "rigueur"
+ ],
+ "languages": [
+  {
+   "lang": "en",
+   "level": "B2"
+  },
+  {
+   "lang": "es",
+   "level": "B1"
+  }
+ ],
+ "certifications": [],
+ "education_count": 1,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Sarah Martin"
+  ],
+  "emails": [
+   "sarah.martin@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 08"
+  ],
+  "addresses": []
+ }
+}

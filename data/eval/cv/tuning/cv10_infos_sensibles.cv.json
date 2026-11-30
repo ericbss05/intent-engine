@@ -1,0 +1,61 @@
+{
+ "id": "cv10_infos_sensibles",
+ "layout": "single",
+ "header": [
+  "Julie Fontaine",
+  "julie.fontaine@example.test | 06 00 00 00 10"
+ ],
+ "sections": [
+  {
+   "title": "INFORMATIONS PERSONNELLES",
+   "lines": [
+    "Né le 14/03/2002 à Lille - Nationalité francaise",
+    "Célibataire - Permis B - 5 rue Victor Hugo, 59000 Lille",
+    "Excel, Python, SQL (liste fictive pour tester la suppression)"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Droit immobilier - Université de Lille",
+    "2023 - 2025"
+   ],
+   "column": 0
+  },
+  {
+   "title": "EXPÉRIENCE",
+   "lines": [
+    "Stagiaire - Agence immobiliere Nord Habitat",
+    "Juin 2024 - Septembre 2024",
+    "- Gestion locative de 80 lots, estimation immobiliere, transaction immobiliere",
+    "- Contentieux locatif, droit des contrats"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Immobilier, Gestion locative",
+    "Droit des affaires, Contentieux",
+    "Word"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Anglais : B2"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Photographie, gestion de projet associatif, marketing digital",
+    "Communication, SEO"
+   ],
+   "column": 0
+  }
+ ]
+}

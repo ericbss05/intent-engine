@@ -1,0 +1,69 @@
+{
+ "id": "cv01_finance_1col",
+ "layout": "single",
+ "header": [
+  "Camille Durand",
+  "camille.durand@example.test | 06 00 00 00 01",
+  "12 rue des Lilas, 69003 Lyon",
+  "Étudiante en Master Finance - recherche stage de 6 mois"
+ ],
+ "sections": [
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Finance d'entreprise - École de Commerce de Lyon",
+    "Septembre 2023 - Juin 2025",
+    "Licence Economie-Gestion - Université Lyon 2",
+    "2020 - 2023"
+   ],
+   "column": 0
+  },
+  {
+   "title": "EXPÉRIENCES PROFESSIONNELLES",
+   "lines": [
+    "Stagiaire Contrôle de gestion - Danone",
+    "Juin 2024 - Août 2024",
+    "- Suivi budgétaire mensuel et reporting sur Excel (tableaux croises dynamiques)",
+    "- Analyse financière des écarts, preparation de présentations PowerPoint",
+    "Assistante comptable - Cabinet Martin & Associes",
+    "Juillet 2023 - Août 2023",
+    "- Saisie comptable, rapprochements bancaires, TVA"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Excel (avance), PowerPoint, SAP, Bloomberg",
+    "Comptabilité generale, Analyse financière, Contrôle de gestion",
+    "VBA pour automatiser des reportings"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : langue maternelle",
+    "Anglais : courant (C1) - TOEIC 905",
+    "Espagnol : B1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "CERTIFICATIONS",
+   "lines": [
+    "TOEIC 905/990 (2024)",
+    "Bloomberg Market Concepts"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Photographie, voyages, running",
+    "Gestion de projet associatif"
+   ],
+   "column": 0
+  }
+ ]
+}

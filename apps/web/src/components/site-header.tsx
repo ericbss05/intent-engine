@@ -13,6 +13,7 @@ export function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-5 sm:gap-8">
           <Show when="signed-in">
+            <NavLink href="/cv">Mon CV</NavLink>
             <NavLink href="/account">Mon compte</NavLink>
             {/* Le menu du bouton contient « Se déconnecter ». */}
             <UserButton />

@@ -1,0 +1,51 @@
+{
+ "id": "t05_conseil_design",
+ "layout": "design",
+ "header": [
+  "Chloé Petitjean",
+  "chloe.petitjean@example.test",
+  "06 00 00 00 25",
+  "Étudiante - Master Management et Stratégie"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire en conseil - Cabinet Alpha & Partners",
+    "Janvier 2025 - Juin 2025",
+    "- Benchmark concurrentiel pour un client de la grande distribution, recueil des besoins en entretiens",
+    "- Modélisation financière d'un business plan, synthèses sous PowerPoint",
+    "Assistante - Incubateur de la Chambre de commerce",
+    "Juin 2024 - Août 2024",
+    "- Accompagnement de 5 start-up, animation d'ateliers"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Excel, PowerPoint",
+    "SQL, Python (pandas)",
+    "Prise de parole"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management et Stratégie - NEOMA Business School",
+    "2024 - 2026"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1",
+    "Espagnol : A2"
+   ],
+   "column": 0
+  }
+ ]
+}

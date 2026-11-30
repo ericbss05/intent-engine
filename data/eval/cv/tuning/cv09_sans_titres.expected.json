@@ -1,0 +1,30 @@
+{
+ "skills": [
+  "word",
+  "excel",
+  "legal",
+  "legal_watch",
+  "rgpd",
+  "writing"
+ ],
+ "skills_out_of_dictionary": [],
+ "languages": [
+  {
+   "lang": "en",
+   "level": "C1"
+  }
+ ],
+ "certifications": [],
+ "education_count": 0,
+ "experience_count": 0,
+ "pii": {
+  "names": [
+   "Nathan Girard"
+  ],
+  "emails": [
+   "nathan.girard@example.test"
+  ],
+  "phones": [],
+  "addresses": []
+ }
+}

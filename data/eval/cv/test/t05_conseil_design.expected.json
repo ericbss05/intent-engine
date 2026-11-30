@@ -1,0 +1,49 @@
+{
+ "skills": [
+  "consulting",
+  "market_research",
+  "retail",
+  "business_analysis",
+  "financial_modeling",
+  "strategy",
+  "powerpoint",
+  "excel",
+  "sql",
+  "python",
+  "pandas",
+  "public_speaking",
+  "entrepreneurship"
+ ],
+ "skills_out_of_dictionary": [
+  "animation d'ateliers"
+ ],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "C1"
+  },
+  {
+   "lang": "es",
+   "level": "A2"
+  }
+ ],
+ "certifications": [],
+ "education_count": 1,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Chloé Petitjean"
+  ],
+  "emails": [
+   "chloe.petitjean@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 25"
+  ],
+  "addresses": []
+ }
+}

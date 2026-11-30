@@ -17,6 +17,7 @@ from sqlalchemy import (
     Integer,
     MetaData,
     String,
+    UniqueConstraint,
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
@@ -101,3 +102,31 @@ class SearchPreferences(Base):
     # SIREN (9 chiffres) d'entreprises déjà contactées : on ne les proposera pas.
     excluded_sirens: Mapped[list[str]] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CvProfileRecord(Base):
+    """Profil CV VALIDÉ par l'étudiant, versionné (3 versions max par étudiant).
+
+    JAMAIS de PDF, JAMAIS de texte brut (R1). `evidence` (termes trouvés par le parseur) n'est
+    pas persistée non plus : elle ne sert qu'à l'écran de validation.
+    """
+
+    __tablename__ = "cv_profiles"
+    __table_args__ = (
+        # Deux enregistrements simultanés ne peuvent pas créer la même version (voir le service).
+        UniqueConstraint("user_id", "version"),
+        CheckConstraint("version >= 1", name="version"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("user_profile.user_id", ondelete="CASCADE"))
+    version: Mapped[int] = mapped_column(Integer)
+    # Version du dictionnaire de compétences utilisée pour les `id` (lien stable pour le scoring).
+    dictionary_version: Mapped[str] = mapped_column(String(32))
+    # [{"id": "sql" | null, "label": "SQL"}]
+    skills: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    languages: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    certifications: Mapped[list[str]] = mapped_column(JSONB)
+    education: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    experiences: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

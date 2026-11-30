@@ -1,0 +1,51 @@
+{
+ "skills": [
+  "python",
+  "pandas",
+  "numpy",
+  "sql",
+  "power_bi",
+  "tableau",
+  "git",
+  "r_lang",
+  "machine_learning",
+  "scikit_learn",
+  "econometrics",
+  "dashboarding",
+  "google_analytics"
+ ],
+ "skills_out_of_dictionary": [],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "C1"
+  },
+  {
+   "lang": "it",
+   "level": "A1"
+  }
+ ],
+ "certifications": [
+  "Google Analytics Certification"
+ ],
+ "education_count": 2,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Ines Moreau"
+  ],
+  "emails": [
+   "ines.moreau@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 03"
+  ],
+  "addresses": [
+   "Paris 11e"
+  ]
+ }
+}

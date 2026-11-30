@@ -6,13 +6,16 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.adapters.clerk import ClerkIdentityProvider
+from app.adapters.cv.pdf_text import PdfLimits
+from app.adapters.cv.rules_parser import RulesCvParser
+from app.adapters.cv.skills import SkillMatcher, load_skills_file
 from app.core.config import Settings, get_settings
 from app.core.db import init_db
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
 from app.core.security import JwksKeyProvider, TokenVerifier
 from app.domain.reference import load_reference_data
-from app.routers import admin, consents, health, me, preferences, reference, webhooks
+from app.routers import admin, consents, cv, health, me, preferences, reference, webhooks
 
 logger = logging.getLogger("app.request")
 
@@ -62,6 +65,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Données de référence validées au démarrage (échec = l'application ne démarre pas).
     app.state.reference = load_reference_data(settings.resolved_data_dir)
 
+    # Parseur de CV à règles : le dictionnaire est validé ici (échec = pas de démarrage).
+    skill_matcher = SkillMatcher(
+        load_skills_file(settings.resolved_data_dir / "skills_dictionary.json")
+    )
+    app.state.skill_matcher = skill_matcher
+    app.state.cv_parser = RulesCvParser(
+        skill_matcher,
+        PdfLimits(max_pages=settings.cv_max_pages, timeout_s=settings.cv_parse_timeout_s),
+    )
+
     # Services externes, accrochés à l'application (remplaçables par des faux dans les tests).
     if settings.clerk_jwt_issuer:
         app.state.token_verifier = TokenVerifier(
@@ -81,6 +94,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(admin.router)
     app.include_router(preferences.router)
     app.include_router(consents.router)
+    app.include_router(cv.router)
     app.include_router(reference.router)
     app.include_router(webhooks.router)
     return app

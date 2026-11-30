@@ -1,0 +1,45 @@
+{
+ "skills": [
+  "java",
+  "spring",
+  "docker",
+  "aws",
+  "rest_api",
+  "react",
+  "typescript",
+  "ci_cd",
+  "git",
+  "nodejs",
+  "sql",
+  "agile",
+  "ecommerce"
+ ],
+ "skills_out_of_dictionary": [],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "C1"
+  }
+ ],
+ "certifications": [
+  "AWS Certified Cloud Practitioner"
+ ],
+ "education_count": 1,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Adam Leroy"
+  ],
+  "emails": [
+   "adam.leroy@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 11"
+  ],
+  "addresses": []
+ }
+}

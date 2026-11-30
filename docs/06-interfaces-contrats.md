@@ -29,12 +29,16 @@ class StepStatus(str, Enum):
 
 ## CvParser (partie 3)
 ```python
+class SkillItem(BaseModel):
+    id: str | None                 # id du dictionnaire ; None = ajout libre de l'étudiant
+    label: str
+
 class CvProfile(BaseModel):
-    skills: list[str]
+    skills: list[SkillItem]
     languages: list[dict]          # {"lang": "fr", "level": "C2"}
     certifications: list[str]
     education: list[dict]          # texte résumé validé par l'étudiant
-    experiences: list[dict]
+    experiences: list[dict]        # dates AAAA-MM, résumé <= 300 caractères
     # AUCUN champ identifiant (nom, email, téléphone, adresse, photo, date de naissance)
 
 class CvParser(Protocol):
@@ -42,8 +46,9 @@ class CvParser(Protocol):
 
 class CvParseResult(BaseModel):
     profile_draft: CvProfile       # à valider par l'étudiant
-    evidence: dict[str, str]       # compétence -> extrait de texte qui l'a déclenchée
-    warnings: list[str]            # ex: PDF scanné refusé, texte vide
+    evidence: dict[str, str]       # libellé de compétence -> TERME trouvé dans le CV (jamais persisté)
+    warnings: list[str]            # ex: sections_removed:..., no_section_titles
+# Échecs : CvError(code) avec cv_not_pdf, cv_too_many_pages, cv_no_text (scan), cv_unreadable, cv_timeout.
 ```
 
 ## Anonymizer (partie 4)

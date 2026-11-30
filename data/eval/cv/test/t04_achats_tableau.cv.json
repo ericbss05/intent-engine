@@ -1,0 +1,50 @@
+{
+ "id": "t04_achats_tableau",
+ "layout": "table",
+ "header": [
+  "Paul Vidal",
+  "paul.vidal@example.test | 06 00 00 00 24",
+  "Étudiant Master Achats - alternance"
+ ],
+ "sections": [
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "SAP MM|Excel avancé",
+    "Négociation|Gestion des fournisseurs",
+    "Appels d'offres|Lean"
+   ],
+   "column": 0
+  },
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Acheteur junior (alternance) - Groupe Fabre Industrie",
+    "Septembre 2023 - Août 2025",
+    "- Négociation avec les fournisseurs d'emballages (économies de 6 %), approvisionnement des 4 usines",
+    "- Rédaction d'appels d'offres, tableaux de bord KPI sur Excel",
+    "Employé logistique - Cora",
+    "Juillet 2022 - Août 2022",
+    "- Réception de marchandises, inventaires"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Achats et Supply Chain - IAE Lyon",
+    "2023 - 2025",
+    "DUT Gestion logistique et transport - IUT de Roanne",
+    "2021 - 2023"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français natif - Anglais B2 - Espagnol A2"
+   ],
+   "column": 0
+  }
+ ]
+}

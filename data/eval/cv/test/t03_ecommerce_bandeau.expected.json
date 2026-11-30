@@ -1,0 +1,48 @@
+{
+ "skills": [
+  "ecommerce",
+  "shopify",
+  "product_catalog",
+  "cro",
+  "marketplaces",
+  "ab_testing",
+  "email_marketing",
+  "seo",
+  "google_analytics",
+  "excel",
+  "canva",
+  "b2c_sales"
+ ],
+ "skills_out_of_dictionary": [
+  "klaviyo"
+ ],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "C1"
+  },
+  {
+   "lang": "ar",
+   "level": "B2"
+  }
+ ],
+ "certifications": [],
+ "education_count": 1,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Lina Haddad"
+  ],
+  "emails": [
+   "lina.haddad@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 23"
+  ],
+  "addresses": []
+ }
+}

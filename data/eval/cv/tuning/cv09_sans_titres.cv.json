@@ -1,0 +1,12 @@
+{
+ "id": "cv09_sans_titres",
+ "layout": "single",
+ "header": [
+  "Nathan Girard",
+  "nathan.girard@example.test",
+  "Étudiant en droit des affaires",
+  "Stage au service juridique d'une PME : rédaction de contrats, veille juridique, protection des données (RGPD).",
+  "Maîtrise de Word et Excel. Anglais courant."
+ ],
+ "sections": []
+}

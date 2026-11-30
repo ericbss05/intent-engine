@@ -17,8 +17,11 @@ MakeToken = Callable[..., str]
 
 
 def _populate(db: Session, uid: str) -> None:
+    from app.domain.cv import CvProfile, SkillItem
     from app.domain.schemas import PreferencesIn
+    from app.services.cv_profiles import save_profile
     from app.services.preferences import save_preferences
+    from tests.cv_factory import get_matcher
 
     user_data.confirm_adult(db, uid)
     save_preferences(
@@ -37,6 +40,12 @@ def _populate(db: Session, uid: str) -> None:
     )
     user_data.record_consent(db, uid, "privacy_notice", True, "v1")
     user_data.record_consent(db, uid, "ai_assist", False, "v1")
+    save_profile(
+        db,
+        uid,
+        CvProfile(skills=[SkillItem(id="excel", label="Excel")]),
+        get_matcher(),
+    )
     db.commit()
 
 
@@ -55,6 +64,7 @@ def test_export_contains_all_user_tables_and_rows(
     assert len(data["tables"]["consents"]) == 2
     assert data["tables"]["search_preferences"][0]["target_role"] == "Analyste financier"
     assert data["tables"]["user_profile"][0]["adult_confirmed_at"] is not None
+    assert [s["id"] for s in data["tables"]["cv_profiles"][0]["skills"]] == ["excel"]
 
 
 def test_export_for_unknown_user_is_empty_not_error(
