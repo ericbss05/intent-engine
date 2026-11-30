@@ -69,4 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f apps/api/Dockerfile .
+      - run: docker build -f apps/api/Dockerfile -t stage-finder-api .
+      # Démarrage à blanc : détecte un fichier de données oublié dans l'image (le build seul
+      # ne le voit pas ; c'est arrivé avec data/skills_dictionary.json en partie 3).
+      - run: docker run --rm -e APP_ENV=test --entrypoint /srv/.venv/bin/python stage-finder-api -c "from app.main import create_app; create_app()"

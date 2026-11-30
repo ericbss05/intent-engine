@@ -17,7 +17,7 @@ COPY apps/api/app ./app
 COPY apps/api/alembic ./alembic
 COPY apps/api/alembic.ini ./
 # Données de référence versionnées (secteurs NAF, textes d'information), validées au démarrage.
-COPY data/naf_mapping.json data/consent_texts.json ./data/
+COPY data/naf_mapping.json data/consent_texts.json data/skills_dictionary.json ./data/
 
 # Utilisateur non-root : si le service est compromis, il a peu de droits.
 RUN useradd --system --uid 10001 appuser
