@@ -57,7 +57,7 @@ Le développement est découpé en **16 parties (0 à 15)**, validées une par u
 - Heure : toujours UTC en base ; conversion à l'affichage (Europe/Paris).
 - Commentaires : expliquer le **pourquoi** des choix non évidents, pas le quoi.
 - Dépendances : choisir des paquets maintenus ; **demander avant d'ajouter** une dépendance lourde ; figer via lockfile.
-- **Interface** : toute modification d'interface respecte `docs/design/v5/DESIGN.md` (tokens, composants `components/ui/`, aucune ombre ni dégradé, un seul bouton plein par zone, orange limité à 2–5 touches par écran).
+- **Interface** : toute modification d'interface respecte `docs/design/v5/DESIGN.md` (tokens, composants `components/ui/`, ombres et dégradés limités à la liste de `docs/design/v5/DESIGN.md` §3 — ombres : curseur du segment, pouce de l'interrupteur, carte blanche `.card` et son survol, notification, halo de focus des champs ; dégradés : soleil + reflet, monogramme `.orb-sun` —, un seul bouton plein (encre) par écran, orange limité à 2–5 touches par écran).
 
 ## 6. Règles RGPD non négociables (appliquées dans le code)
 

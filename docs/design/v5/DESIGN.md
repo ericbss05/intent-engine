@@ -33,7 +33,9 @@ Fichiers : `tokens.css`, `components.css`, `preview.html` (démo autonome), `ass
 
 - Tuiles, listes, panneaux : rayon **28 px**. Champs : 20 px. Petits éléments : 14 px. Boutons et pastilles : pilule. Monogrammes d'entreprise : cercles.
 - Un seul token règle les tuiles : `--r-tile`. Pour arrondir ou durcir toutes les tuiles, c'est la seule valeur à changer.
-- Ombres : réservées aux champs actifs et à la notification. Le relief de la page vient du soleil.
+- **Ombres (liste exhaustive)** : curseur du segment, pouce de l'interrupteur, carte blanche (`.card` et son survol `.card-lift`), notification (`.toast`), et le halo de focus des champs (`0 0 0 7px` orange clair). Rien d'autre. Le relief de la page vient du soleil.
+- **Dégradés (liste exhaustive)** : le soleil (demi-disque, reflet, halo) et le monogramme `.orb-sun`. Les masques de transparence du reflet ne sont pas des dégradés visibles.
+- **Un seul bouton plein (encre) par écran.** Les autres actions sont en gris doux, discrètes ou « danger ».
 
 ## 4. Le soleil
 
