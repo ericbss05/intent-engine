@@ -53,7 +53,10 @@ IBAN = r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b"
 # Date de naissance : uniquement avec un indice (« né le », « date de naissance »), sinon on
 # masquerait toutes les dates du CV. Le lieu de naissance (« à Lille ») est masqué avec.
 _DATE = r"(?:\d{1,2}(?:er)?\s+[a-zéû]+\.?\s+\d{4}|\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4})"
-_BIRTHPLACE = rf"(?:\s+(?:à|a|in)\s+[{_UP}][\wÀ-ÿŒœ'’\-]{{0,40}}(?:[ \-][{_UP}{_LOW}][\wÀ-ÿŒœ'’\-]{{0,40}}){{0,2}})?"
+_PLACE_WORD = r"[\wÀ-ÿŒœ'’\-]{0,40}"
+_BIRTHPLACE = (
+    rf"(?:\s+(?:à|a|in)\s+[{_UP}]{_PLACE_WORD}(?:[ \-][{_UP}{_LOW}]{_PLACE_WORD}){{0,2}})?"
+)
 BIRTH_DATE = [
     rf"(?i)\b(?:n[ée]e?|born)(?:\s+(?:le|on))?\s+{_DATE}{_BIRTHPLACE}",
     rf"(?i)\b(?:date\s+de\s+naissance|date\s+of\s+birth|dob)\s*:?\s*{_DATE}",
@@ -83,7 +86,7 @@ POSTCODE_CITY = (
 PO_BOX = rf"(?i)\b(?:BP|CS|TSA)\s?\d{{2,5}}\b(?:\s+\d{{5}}\s+[{_UP}][\wÀ-ÿŒœ'’\-]{{1,40}})?"
 LONE_POSTCODE = rf"(?<![\d/.]){_POSTCODE}(?![\d/])"
 
-# Mots-indices : le mot qui SUIT est un nom de personne (tuteur, encadré par, sous la direction de…).
+# Mots-indices : le mot qui SUIT est un nom de personne (tuteur, encadré par…).
 CUE_WORDS = (
     r"(?i:\b(?:tuteur|tutrice|responsable|r[ée]f[ée]rent|r[ée]f[ée]rente|manager|encadrant|"
     r"encadrante|ma[iî]tre\s+de\s+stage|contact|recommand[ée]e?\s+par|encadr[ée]e?\s+par|"

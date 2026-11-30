@@ -19,7 +19,7 @@ class AnonymizationError(Exception):
 
     def __init__(self, code: str = "anonymization_failed") -> None:
         super().__init__(code)
-        self.code = code  # « anonymization_failed » | « anonymization_too_long » | « anonymization_timeout »
+        self.code = code  # failed | too_long | timeout
 
 
 class Anonymizer(Protocol):

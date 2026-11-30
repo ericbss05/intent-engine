@@ -33,6 +33,14 @@ class Settings(BaseSettings):
     cv_profile_max_bytes: int = 64 * 1024  # corps JSON d'un profil validé
     cv_max_concurrent_parses: int = 2  # chaque analyse lance un processus : on borne la charge
 
+    # --- Anonymisation (partie 4). DÉSACTIVÉE par défaut : décision humaine après mesure.
+    # Quand elle est désactivée, le modèle de langue n'est même pas chargé (≈ 300-500 Mo).
+    anonymization_preview_enabled: bool = False
+    anonymization_model: str = "fr_core_news_md"
+    anonymization_max_chars: int = 50_000  # plafond avant tout traitement
+    anonymization_timeout_s: float = 5.0  # délai maximal par requête
+    anonymization_preview_per_minute: int = 5  # par utilisateur, compteur EN MÉMOIRE (voir ADR)
+
     # --- Base de données (Neon, Frankfurt). Voir .env.example pour pooled vs direct.
     database_url: SecretStr | None = None
     # Connexion directe (sans pooler), utilisée seulement par Alembic (migrations).

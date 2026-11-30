@@ -5,12 +5,13 @@ Les frameworks (Starlette inclus) écrivent dans un fichier temporaire les envoi
 au-delà d'un seuil. Lire le corps brut nous garantit qu'aucun octet du CV ne touche le disque (R1).
 """
 
+import asyncio
 import logging
 import threading
 import time
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, ValidationError
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
@@ -19,9 +20,11 @@ from app.adapters.cv.skills import SkillMatcher
 from app.core.config import Settings, get_settings
 from app.core.db import get_db
 from app.core.errors import ApiError
+from app.core.rate_limit import RateLimiter
 from app.core.security import CurrentUser
 from app.domain.cv import CvParseResult, CvProfile
 from app.domain.models import CvProfileRecord
+from app.interfaces.anonymizer import AnonymizationError, AnonymizedText, Anonymizer
 from app.interfaces.cv import CvError, CvParser
 from app.routers.deps import require_onboarded
 from app.services import cv_profiles as service
@@ -111,6 +114,59 @@ async def parse_cv(
         "cv_parsed",
         extra={"event": "cv_parsed", "duration_ms": round((time.perf_counter() - started) * 1000)},
     )
+    return result
+
+
+_ANON_STATUS = {
+    "anonymization_too_long": (422, "The CV text is too long to be anonymised"),
+    "anonymization_timeout": (504, "The anonymisation took too long"),
+    "anonymization_failed": (500, "The anonymisation failed"),
+}
+
+
+@router.post("/anonymize-preview", response_model=AnonymizedText)
+async def anonymize_preview(
+    request: Request,
+    response: Response,
+    user: CurrentUser = Depends(require_onboarded),
+    settings: Settings = Depends(get_settings),
+) -> AnonymizedText:
+    """Montre ce qui serait envoyé à une IA : le texte du CV avec les masques. Ne stocke RIEN
+    (ni PDF, ni texte, ni résultat) et n'appelle aucune IA. Désactivé par défaut."""
+    if not settings.anonymization_preview_enabled:
+        raise ApiError(404, "feature_disabled", "This feature is not enabled")
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Pragma"] = "no-cache"
+    limiter: RateLimiter = request.app.state.preview_limiter
+    if not limiter.allow(user.user_id):
+        raise ApiError(429, "rate_limited", "Too many previews, retry in a minute")
+    content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    if content_type != "application/pdf":
+        raise _fail("cv_not_pdf")
+    slots = _get_slots(settings)
+    if not slots.acquire(blocking=False):
+        raise ApiError(429, "cv_busy", "Too many analyses in progress, retry shortly")
+    anonymizer: Anonymizer = request.app.state.anonymizer
+    try:
+        data = await _read_body(request, settings.cv_max_bytes)
+        text = await run_in_threadpool(request.app.state.cv_parser.extract_text, data)
+        try:
+            result = await asyncio.wait_for(
+                run_in_threadpool(anonymizer.anonymize, text), settings.anonymization_timeout_s + 1
+            )
+        except TimeoutError:
+            raise AnonymizationError("anonymization_timeout") from None
+    except CvError as exc:
+        logger.info("anonymize_preview_failed", extra={"event": f"cv_parse_failed_{exc.code}"})
+        raise _fail(exc.code if exc.code in _STATUS else "cv_unreadable") from None
+    except AnonymizationError as exc:
+        code = exc.code if exc.code in _ANON_STATUS else "anonymization_failed"
+        logger.info("anonymize_preview_failed", extra={"event": code})
+        status, message = _ANON_STATUS[code]
+        raise ApiError(status, code, message) from None
+    finally:
+        slots.release()
+    logger.info("anonymize_preview", extra={"event": "anonymize_preview"})
     return result
 
 

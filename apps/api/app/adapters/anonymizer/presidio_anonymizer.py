@@ -147,9 +147,9 @@ class PresidioAnonymizer:
             start, line = lines[i]
             street = re.search(STREET, prev)
             if street and prev[street.end() :].strip() == "":
-                m = re.search(POSTCODE_CITY, line)
-                if m:
-                    spans.append(_Span(start, start + m.end(), "addresses"))
+                pc = re.search(POSTCODE_CITY, line)
+                if pc:
+                    spans.append(_Span(start, start + pc.end(), "addresses"))
                 elif line.strip():
                     spans.append(_Span(start, start + len(line.rstrip()), "addresses"))
         return spans
