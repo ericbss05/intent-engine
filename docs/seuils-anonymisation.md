@@ -1,6 +1,6 @@
-# Seuils de la porte P4 (anonymisation) et choix techniques — PROPOSITION
+# Seuils de la porte P4 (anonymisation) et choix techniques — VALIDÉS le 30 nov. 2026
 
-> **Statut : proposition, rien n'est mesuré.** Ce document est écrit **avant** toute mesure (règle CLAUDE.md §8 et `docs/07`). Les seuils sont aussi dans `data/eval/anonymization/thresholds.json`, lu par le script de mesure. Une fois validés, ils ne changent plus pour cette mesure.
+> **Statut : seuils validés par l'utilisateur le 30 nov. 2026, avant toute mesure** (les sections ci-dessous gardent leur rédaction de proposition ; le §8 consigne les décisions). Rien n'est mesuré à ce stade. Ce document est écrit **avant** toute mesure (règle CLAUDE.md §8 et `docs/07`). Les seuils sont aussi dans `data/eval/anonymization/thresholds.json`, lu par le script de mesure. Une fois validés, ils ne changent plus pour cette mesure.
 > **Le mode IA reste désactivé** : le script affichera PASS/FAIL mais n'active rien. L'ouverture de la porte est une décision humaine, prise après lecture du rapport.
 
 ## 1. Ce qui est mesuré et comment
@@ -98,3 +98,19 @@ Un **élément** = une information personnelle annotée dans un CV synthétique 
 4. **Ville seule non masquée** (§6).
 5. **Limitation de débit par utilisateur de l'aperçu** : en mémoire, par processus (5 requêtes/minute, configurable). Elle ne protège pas bien si l'API tourne sur plusieurs instances ; acceptable tant que l'aperçu est désactivé par défaut.
 6. **Correctif hors périmètre déjà fait** : le `Dockerfile` de la partie 3 ne copiait pas `data/skills_dictionary.json` : l'image **plantait au démarrage** (le job CI `docker` ne fait que construire l'image). Corrigé en une ligne, plus un démarrage à blanc ajouté au job CI. À mentionner dans la PR.
+
+## 8. Décisions de l'utilisateur (30 nov. 2026) et ajouts
+
+1. **Modèle `md`**, repli `sm`, `lg` écarté. **Règle ajoutée** : « NOM Prénom » en majuscules (`DURAND Camille`), que `md` prend pour une organisation.
+2. **`faker` en dépendance de dev**, graine fixe, **identités commitées** (la mesure ne dépend pas de la version de Faker).
+3. **Seuils du §2 validés, dont 0 fuite d'e-mail et de téléphone.** Mesures ajoutées :
+   - **Taux de CV dont l'identité DU CANDIDAT (nom, e-mail, téléphone) fuit au moins une fois** ; **cible : 0 sur le jeu de test gelé**. C'est la mesure la plus parlante : un seul morceau d'identité qui reste suffit à identifier la personne.
+   - **Intervalles de confiance de Wilson (95 %)** donnés en plus des nombres bruts, pour chaque rappel.
+   - **PASS sur CV fictifs = condition nécessaire, pas suffisante.** Les identités Faker sont plus « propres » que de vrais CV (fautes, abréviations, mises en page exotiques). **Avant toute activation pour de vrais utilisateurs : contrôle manuel sur 3 à 5 vrais CV de volontaires** (consentement explicite), **en local, jamais dans Git**, en relisant le texte anonymisé à la main.
+   - **Mémoire cible : 800 Mo**, à aligner sur la mémoire réelle de l'hébergeur final (non connue aujourd'hui).
+4. **Ville de résidence masquée dans le bloc de contact de l'en-tête** ; les villes ailleurs (expériences, formations) restent. Heuristique et **limites** :
+   - Le « bloc de contact » = les lignes situées **avant le premier titre de rubrique** et contenant un e-mail, un téléphone, un code postal ou un motif d'adresse, plus les lignes de **la même zone** qui ne sont qu'une ville (éventuellement suivie d'un arrondissement : « Paris 11e », « Lyon 3 »).
+   - **Limites** : une ville écrite seule sur une ligne d'en-tête sans autre coordonnée voisine peut être **manquée** ; une ville d'un titre de poste dans l'en-tête (« Étudiant à Lyon ») peut être **masquée à tort** ou **gardée à tort** ; en mise en page à colonnes, l'ordre de lecture peut éloigner la ville du reste du bloc ; les noms de villes rares ou composés dépendent de la liste/règle utilisée. La mesure rapporte ces cas (adresses et sur-masquage).
+5. **Limite de débit en mémoire acceptée tant que l'aperçu est désactivé.** **Condition d'activation** (à reprendre dans le rapport) : si l'API tourne sur **plusieurs instances**, remplacer le compteur par un **compteur partagé** (base de données ou cache) avant d'activer l'aperçu.
+6. **Presidio : on ne charge que nos détecteurs** (aucun détecteur prédéfini, donc pas de `tldextract`). **Test qui interdit toute connexion réseau pendant le démarrage ET le traitement.**
+7. **Attributions** : fichier `THIRD_PARTY_NOTICES.md` à la racine (Presidio et spaCy MIT, modèle `fr_core_news_md` LGPL-LR, WikiNER CC BY 4.0, etc.).
