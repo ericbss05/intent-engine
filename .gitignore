@@ -19,6 +19,9 @@ data/raw/
 data/*.csv
 cv/
 cvs/
+# Exceptions : code du parseur et CV de test SYNTHÉTIQUES (json uniquement ; *.pdf reste ignoré)
+!apps/api/app/adapters/cv/
+!data/eval/cv/
 uploads/
 
 # Python

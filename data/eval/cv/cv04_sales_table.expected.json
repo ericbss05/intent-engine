@@ -1,0 +1,42 @@
+{
+ "skills": [
+  "prospecting",
+  "negotiation",
+  "salesforce",
+  "crm",
+  "excel",
+  "b2b_sales",
+  "retail",
+  "b2c_sales"
+ ],
+ "skills_out_of_dictionary": [],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "B2"
+  },
+  {
+   "lang": "es",
+   "level": "A2"
+  }
+ ],
+ "certifications": [],
+ "education_count": 1,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Hugo Petit"
+  ],
+  "emails": [
+   "hugo.petit@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 04"
+  ],
+  "addresses": []
+ }
+}

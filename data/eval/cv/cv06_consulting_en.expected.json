@@ -1,0 +1,47 @@
+{
+ "skills": [
+  "excel",
+  "powerpoint",
+  "tableau",
+  "sql",
+  "financial_modeling",
+  "market_research",
+  "project_management",
+  "scrum",
+  "agile",
+  "data_analysis"
+ ],
+ "skills_out_of_dictionary": [],
+ "languages": [
+  {
+   "lang": "en",
+   "level": "natif"
+  },
+  {
+   "lang": "fr",
+   "level": "C1"
+  },
+  {
+   "lang": "es",
+   "level": "B1"
+  }
+ ],
+ "certifications": [
+  "IELTS",
+  "Scrum Master"
+ ],
+ "education_count": 2,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Thomas Wright"
+  ],
+  "emails": [
+   "thomas.wright@example.test"
+  ],
+  "phones": [
+   "+33 6 00 00 00 06"
+  ],
+  "addresses": []
+ }
+}

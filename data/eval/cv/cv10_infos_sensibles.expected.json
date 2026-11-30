@@ -1,0 +1,36 @@
+{
+ "skills": [
+  "real_estate",
+  "property_mgmt",
+  "re_valuation",
+  "litigation",
+  "legal",
+  "word"
+ ],
+ "skills_out_of_dictionary": [
+  "droit locatif"
+ ],
+ "languages": [
+  {
+   "lang": "en",
+   "level": "B2"
+  }
+ ],
+ "certifications": [],
+ "education_count": 1,
+ "experience_count": 1,
+ "pii": {
+  "names": [
+   "Julie Fontaine"
+  ],
+  "emails": [
+   "julie.fontaine@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 10"
+  ],
+  "addresses": [
+   "5 rue Victor Hugo, 59000 Lille"
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "cv11_dev_2col_en",
+ "layout": "two_columns",
+ "header": [
+  "Adam Leroy",
+  "adam.leroy@example.test | 06 00 00 00 11"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCE",
+   "lines": [
+    "Software engineering intern - Doctolib",
+    "February 2025 - July 2025",
+    "- Built REST APIs with Java and Spring Boot, deployed with Docker on AWS",
+    "- Front-end in React and TypeScript, CI/CD with GitHub Actions",
+    "Web developer - Freelance",
+    "June 2024 - September 2024",
+    "- Node.js back-end and PostgreSQL database for an e-commerce site"
+   ],
+   "column": 0
+  },
+  {
+   "title": "EDUCATION",
+   "lines": [
+    "Master Digital Business - Business and Tech School",
+    "2023 - 2025"
+   ],
+   "column": 0
+  },
+  {
+   "title": "TECHNICAL SKILLS",
+   "lines": [
+    "Java, Spring",
+    "TypeScript, React",
+    "Node.js",
+    "Docker, AWS",
+    "SQL",
+    "Git, CI/CD",
+    "REST API",
+    "Agile"
+   ],
+   "column": 1
+  },
+  {
+   "title": "LANGUAGES",
+   "lines": [
+    "French: native",
+    "English: C1"
+   ],
+   "column": 1
+  },
+  {
+   "title": "CERTIFICATIONS",
+   "lines": [
+    "AWS Certified Cloud Practitioner"
+   ],
+   "column": 1
+  }
+ ]
+}

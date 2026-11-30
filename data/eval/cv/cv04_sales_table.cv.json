@@ -1,0 +1,48 @@
+{
+ "id": "cv04_sales_table",
+ "layout": "table",
+ "header": [
+  "Hugo Petit",
+  "hugo.petit@example.test - 06 00 00 00 04",
+  "École de commerce - alternance Business Developer"
+ ],
+ "sections": [
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Prospection commerciale|Négociation",
+    "CRM Salesforce|Excel",
+    "Vente B2B|Phoning"
+   ],
+   "column": 0
+  },
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Commercial terrain - Orange Business",
+    "Septembre 2024 - Août 2025",
+    "- Prospection de 40 PME par mois, rendez-vous qualifiés",
+    "- Suivi du portefeuille dans Salesforce",
+    "Vendeur - Decathlon",
+    "Juin 2023 - Septembre 2023",
+    "- Vente en magasin, merchandising du rayon"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Programme Grande École - École de Management de Normandie",
+    "2023 - 2026"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français natif, Anglais professionnel, Espagnol scolaire"
+   ],
+   "column": 0
+  }
+ ]
+}

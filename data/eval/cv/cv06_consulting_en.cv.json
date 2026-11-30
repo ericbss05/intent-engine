@@ -1,0 +1,67 @@
+{
+ "id": "cv06_consulting_en",
+ "layout": "single",
+ "header": [
+  "Thomas Wright",
+  "thomas.wright@example.test | +33 6 00 00 00 06",
+  "MSc Management student - looking for a 6-month internship"
+ ],
+ "sections": [
+  {
+   "title": "EDUCATION",
+   "lines": [
+    "MSc in Management - Business School of Toulouse",
+    "2024 - 2026",
+    "BSc in Economics - University of Leeds",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "WORK EXPÉRIENCE",
+   "lines": [
+    "Strategy intern - Capgemini Invent",
+    "June 2025 - December 2025",
+    "- Built a financial model (DCF) and market research for a retail client",
+    "- Produced PowerPoint decks for the steering committee, data analysis with SQL and Tableau",
+    "Project assistant - Local NGO",
+    "July 2024 - August 2024",
+    "- Project management of a 3-person team, Agile sprints"
+   ],
+   "column": 0
+  },
+  {
+   "title": "SKILLS",
+   "lines": [
+    "Excel, PowerPoint, Tableau, SQL",
+    "Financial modeling, Market research, Project management",
+    "Scrum"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUAGES",
+   "lines": [
+    "English: native",
+    "French: C1",
+    "Spanish: intermediate"
+   ],
+   "column": 0
+  },
+  {
+   "title": "CERTIFICATIONS",
+   "lines": [
+    "IELTS 8.0",
+    "Scrum Master (PSM I)"
+   ],
+   "column": 0
+  },
+  {
+   "title": "INTERESTS",
+   "lines": [
+    "Rugby, chess, photography"
+   ],
+   "column": 0
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "cv05_supply_accents",
+ "layout": "raw_winansi",
+ "header": [
+  "Zoé Lefèvre",
+  "zoe.lefevre@example.test - 06 00 00 00 05",
+  "Étudiante - Master Supply Chain"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCE PROFESSIONNELLE",
+   "lines": [
+    "Stagiaire Approvisionnement - Groupe Cœur d'Alsace",
+    "Février 2025 - Juillet 2025",
+    "- Gestion des stocks sur SAP, suivi d'un budget achats de 2 M€",
+    "- Démarche Lean : réduction des ruptures de 15 %, Incoterms et douane",
+    "Assistante logistique - Transports Rhône",
+    "Juillet 2024 - Août 2024",
+    "- Préparation de commandes, planification des tournées"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Supply Chain et Achats - Université de Strasbourg",
+    "2024 - 2026",
+    "BTS Commerce international - Lycée Kléber",
+    "2022 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "SAP, Excel, Lean management",
+    "Gestion des stocks, Achats, Supply chain",
+    "Incoterms, Commerce international"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1",
+    "Allemand : B2"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Cuisine, escalade, bénévolat"
+   ],
+   "column": 0
+  }
+ ]
+}

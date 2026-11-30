@@ -1,0 +1,52 @@
+{
+ "skills": [
+  "excel",
+  "powerpoint",
+  "sap",
+  "bloomberg",
+  "accounting",
+  "financial_analysis",
+  "management_control",
+  "vba",
+  "budgeting",
+  "tax",
+  "dashboarding"
+ ],
+ "skills_out_of_dictionary": [
+  "rapprochements bancaires"
+ ],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "C1"
+  },
+  {
+   "lang": "es",
+   "level": "B1"
+  }
+ ],
+ "certifications": [
+  "TOEIC",
+  "Bloomberg Market Concepts"
+ ],
+ "education_count": 2,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Camille Durand"
+  ],
+  "emails": [
+   "camille.durand@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 01"
+  ],
+  "addresses": [
+   "12 rue des Lilas, 69003 Lyon"
+  ]
+ }
+}

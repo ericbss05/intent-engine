@@ -1,0 +1,48 @@
+{
+ "id": "cv08_rh_atypique",
+ "layout": "single",
+ "header": [
+  "Sarah Martin",
+  "sarah.martin@example.test - 06 00 00 00 08"
+ ],
+ "sections": [
+  {
+   "title": "PARCOURS PROFESSIONNEL",
+   "lines": [
+    "Assistante RH - Groupe Atlantic",
+    "Octobre 2024 - Mars 2025",
+    "- Recrutement : sourcing LinkedIn, tri de 200 candidatures",
+    "- Administration du personnel et suivi de la paie sur le SIRH",
+    "Chargé de formation (stage) - Mairie de Nantes",
+    "Mai 2024 - Juillet 2024",
+    "- Plan de formation, GPEC"
+   ],
+   "column": 0
+  },
+  {
+   "title": "SAVOIR-FAIRE",
+   "lines": [
+    "Recrutement, Marque employeur, Droit du travail",
+    "Excel, Word, Google Workspace",
+    "Organisation, rigueur"
+   ],
+   "column": 0
+  },
+  {
+   "title": "ÉTUDES",
+   "lines": [
+    "Master Ressources Humaines - IAE Nantes",
+    "2023 - 2025"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Anglais : B2",
+    "Espagnol : B1"
+   ],
+   "column": 0
+  }
+ ]
+}

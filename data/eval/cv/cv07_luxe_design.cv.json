@@ -1,0 +1,59 @@
+{
+ "id": "cv07_luxe_design",
+ "layout": "design",
+ "header": [
+  "Margaux Roy",
+  "margaux.roy@example.test",
+  "06 00 00 00 07",
+  "Étudiante en ecole de commerce - Mode et Luxe"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCE",
+   "lines": [
+    "Assistante communication - Maison Aurore (joaillerie)",
+    "Mars 2025 - Août 2025",
+    "- Création de visuels (Photoshop, InDesign), relations presse",
+    "- Animation des réseaux sociaux, merchandising visuel en boutique",
+    "Conseillere de vente - Galeries Lafayette",
+    "Juillet 2024 - Septembre 2024",
+    "- Vente conseil, clienteling"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Photoshop, Illustrator, InDesign",
+    "Canva, Branding",
+    "Communication, Community management",
+    "Luxe, Mode"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management du Luxe - École de Commerce de Reims",
+    "2024 - 2026"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : bilingue",
+    "Italien : B1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "ASSOCIATIF",
+   "lines": [
+    "Trésorière du BDE - gestion du budget sur Excel, SEO du site de l'association"
+   ],
+   "column": 0
+  }
+ ]
+}

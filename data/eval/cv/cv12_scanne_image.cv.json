@@ -1,0 +1,17 @@
+{
+ "id": "cv12_scanne_image",
+ "layout": "image_only",
+ "header": [
+  "(image uniquement)"
+ ],
+ "sections": [
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Excel, Python, SQL",
+    "Pas de texte extractible : le PDF ne contient qu'une image."
+   ],
+   "column": 0
+  }
+ ]
+}

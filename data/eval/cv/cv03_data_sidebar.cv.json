@@ -1,0 +1,73 @@
+{
+ "id": "cv03_data_sidebar",
+ "layout": "sidebar",
+ "header": [
+  "Ines Moreau",
+  "ines.moreau@example.test",
+  "06 00 00 00 03",
+  "Paris 11e"
+ ],
+ "sections": [
+  {
+   "title": "CONTACT",
+   "lines": [
+    "ines.moreau@example.test",
+    "06 00 00 00 03",
+    "Paris 11e"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Python (pandas, numpy)",
+    "SQL (PostgreSQL)",
+    "Power BI",
+    "Tableau",
+    "Git",
+    "R",
+    "Machine learning"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1",
+    "Italien : notions"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Data Science et Business Analytics - École de Commerce de Paris",
+    "2024 - 2026",
+    "Licence MIASHS - Université Paris Cite",
+    "2021 - 2024"
+   ],
+   "column": 1
+  },
+  {
+   "title": "EXPÉRIENCE",
+   "lines": [
+    "Data analyst stagiaire - Fnac Darty",
+    "Avril 2025 - Septembre 2025",
+    "- Tableaux de bord Power BI pour le suivi des ventes, requetes SQL sur PostgreSQL",
+    "- Modele de prévision des ventes en Python (scikit-learn)",
+    "Assistante de recherche - Laboratoire d'econometrie",
+    "Juin 2024 - Juillet 2024",
+    "- Nettoyage de données avec pandas, regressions en R"
+   ],
+   "column": 1
+  },
+  {
+   "title": "CERTIFICATIONS",
+   "lines": [
+    "Google Analytics Certification"
+   ],
+   "column": 1
+  }
+ ]
+}
