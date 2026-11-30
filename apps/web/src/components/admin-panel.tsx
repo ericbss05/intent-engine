@@ -4,6 +4,7 @@ import { useAuth } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
 
 import { Alert } from "@/components/ui/alert";
+import { Loading } from "@/components/ui/loading";
 import { getAdminStatus } from "@/lib/account-api";
 
 type State = "loading" | "allowed" | "denied" | "error";
@@ -28,12 +29,7 @@ export function AdminPanel() {
     };
   }, [getToken]);
 
-  if (state === "loading")
-    return (
-      <p role="status" className="text-ink-soft">
-        Chargement…
-      </p>
-    );
+  if (state === "loading") return <Loading />;
   if (state === "denied")
     return (
       <Alert variant="warning" role="alert">

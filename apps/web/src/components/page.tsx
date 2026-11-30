@@ -1,12 +1,14 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-// Gabarit commun des pages : colonne de lecture alignée à gauche, une seule apparition (settle).
-function PageMain({ className, ...props }: ComponentProps<"main">) {
+// Gabarit commun des pages : colonne de lecture alignée à gauche. `wide` : page à deux colonnes
+// (questionnaire + récapitulatif). Aucune animation d'entrée ici : seule la page d'accueil en a une.
+function PageMain({ className, wide, ...props }: ComponentProps<"main"> & { wide?: boolean }) {
   return (
     <main
       className={cn(
-        "settle mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 py-12",
+        "mx-auto flex w-full flex-1 flex-col gap-10 px-6 pt-8 pb-24",
+        wide ? "max-w-5xl" : "max-w-2xl",
         className,
       )}
       {...props}
@@ -14,9 +16,9 @@ function PageMain({ className, ...props }: ComponentProps<"main">) {
   );
 }
 
-// Titre de page : 32 px / 600 (DESIGN.md §4).
+// Titre de page : serif fin (h1 de globals.css), sans taille imposée ici.
 function PageTitle({ className, ...props }: ComponentProps<"h1">) {
-  return <h1 className={cn("text-[2rem] tracking-tight", className)} {...props} />;
+  return <h1 className={className} {...props} />;
 }
 
 export { PageMain, PageTitle };

@@ -7,8 +7,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ErrorState } from "@/components/error-state";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { FieldError, Hint, Label } from "@/components/ui/label";
+import { Loading } from "@/components/ui/loading";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -35,8 +37,8 @@ type Stage = "loading" | "home" | "uploading" | "edit" | "saving" | "error";
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 border-t border-line pt-6">
-      <h2 className="text-xl">{title}</h2>
+    <section className="flex flex-col gap-4">
+      <h2>{title}</h2>
       {hint ? <Hint>{hint}</Hint> : null}
       {children}
     </section>
@@ -127,7 +129,7 @@ export function CvFlow() {
     setNewSkill("");
   }
 
-  if (stage === "loading") return <p className="text-ink-soft">Chargement…</p>;
+  if (stage === "loading") return <Loading />;
   if (stage === "error")
     return <ErrorState>{error ?? "Impossible de charger votre profil."}</ErrorState>;
 
@@ -145,7 +147,7 @@ export function CvFlow() {
             {error.includes("inscription") ? (
               <>
                 {" "}
-                <Link href="/onboarding" className="underline">
+                <Link href="/onboarding" className="link">
                   Reprendre l&apos;inscription
                 </Link>
               </>
@@ -159,7 +161,7 @@ export function CvFlow() {
             {saved.profile.experiences.length} expérience(s).
           </Alert>
         ) : null}
-        <div className="flex flex-col gap-2">
+        <div className="field">
           <Label htmlFor="cv-file">{saved ? "Mettre à jour avec un nouveau CV" : "Votre CV"}</Label>
           <Input
             id="cv-file"
@@ -167,11 +169,11 @@ export function CvFlow() {
             type="file"
             accept="application/pdf,.pdf"
             disabled={busy}
-            className="h-auto py-2"
+            className="h-auto py-3 file:mr-4 file:rounded-full file:border-0 file:bg-mist file:px-4 file:py-2 file:text-sm file:font-medium file:text-ink"
             onChange={(e) => void onFile(e.target.files?.[0])}
           />
           <Hint>PDF avec du texte (pas un scan), 4 Mo et 5 pages maximum.</Hint>
-          {busy ? <p role="status">Analyse du CV en cours…</p> : null}
+          {busy ? <Loading className="text-ink">Analyse du CV en cours…</Loading> : null}
         </div>
         <div className="flex flex-wrap gap-3">
           {saved ? (
@@ -195,7 +197,7 @@ export function CvFlow() {
   const saving = stage === "saving";
   return (
     <form
-      className="flex flex-col gap-8"
+      className="flex flex-col gap-12"
       onSubmit={(e) => {
         e.preventDefault();
         void onSave();
@@ -217,11 +219,11 @@ export function CvFlow() {
       ) : null}
 
       <Section title="Compétences" hint={`${CV_LIMITS.skills} maximum.`}>
-        <ul className="flex flex-col divide-y divide-line">
+        <ul className="rows">
           {values.skills.map((s, i) => {
             const via = foundVia(s.label, evidence);
             return (
-              <li key={`${s.label}-${i}`} className="flex items-center justify-between gap-3 py-2">
+              <li key={`${s.label}-${i}`} className="row grid-cols-[minmax(0,1fr)_auto] py-3">
                 <span>
                   {s.label}
                   {via ? (
@@ -241,8 +243,8 @@ export function CvFlow() {
             );
           })}
         </ul>
-        {values.skills.length === 0 ? <Hint>Aucune compétence détectée.</Hint> : null}
-        <div className="flex gap-2">
+        {values.skills.length === 0 ? <EmptyState>Aucune compétence détectée.</EmptyState> : null}
+        <div className="flex gap-3">
           <Input
             aria-label="Nouvelle compétence"
             placeholder="Ajouter une compétence"
@@ -264,7 +266,7 @@ export function CvFlow() {
 
       <Section title="Langues" hint="Le niveau est une proposition : corrigez-le si besoin.">
         {values.languages.map((l, i) => (
-          <div key={i} className="flex flex-wrap items-center gap-2">
+          <div key={i} className="flex flex-wrap items-center gap-3">
             <Select
               aria-label="Langue"
               className="w-40"
@@ -328,7 +330,7 @@ export function CvFlow() {
 
       <Section title="Certifications">
         {values.certifications.map((c, i) => (
-          <div key={i} className="flex gap-2">
+          <div key={i} className="flex gap-3">
             <Input
               aria-label={`Certification ${i + 1}`}
               value={c}
@@ -365,7 +367,7 @@ export function CvFlow() {
 
       <Section title="Formation" hint="Dates : AAAA ou AAAA-MM.">
         {values.education.map((e, i) => (
-          <div key={i} className="flex flex-col gap-2 border-l-2 border-line pl-4">
+          <div key={i} className="card flex flex-col gap-3 p-5 sm:p-6">
             <Input
               aria-label={`Diplôme ${i + 1}`}
               placeholder="Diplôme"
@@ -390,7 +392,7 @@ export function CvFlow() {
                 })
               }
             />
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <Input
                 aria-label={`Début de la formation ${i + 1}`}
                 placeholder="Début (2023)"
@@ -448,7 +450,7 @@ export function CvFlow() {
           N&apos;incluez pas de noms de personnes (collègues, tuteurs, clients) dans les résumés.
         </Alert>
         {values.experiences.map((x, i) => (
-          <div key={i} className="flex flex-col gap-2 border-l-2 border-line pl-4">
+          <div key={i} className="card flex flex-col gap-3 p-5 sm:p-6">
             <Input
               aria-label={`Intitulé ${i + 1}`}
               placeholder="Intitulé du poste"
@@ -473,7 +475,7 @@ export function CvFlow() {
                 })
               }
             />
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <Input
                 aria-label={`Début de l'expérience ${i + 1}`}
                 placeholder="Début (2024-06)"
@@ -565,7 +567,7 @@ export function CvFlow() {
         </Alert>
       ) : null}
 
-      <div className="flex flex-wrap gap-3 border-t border-line pt-6">
+      <div className="flex flex-wrap gap-3 pt-4">
         <Button type="submit" disabled={saving}>
           {saving ? "Enregistrement…" : "Enregistrer mon profil"}
         </Button>

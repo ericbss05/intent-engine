@@ -77,7 +77,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       signInFallbackRedirectUrl="/account"
     >
       <html lang="fr" className={`${cormorant.variable} h-full antialiased`}>
-        <body className="min-h-full flex flex-col">{children}</body>
+        <body className="min-h-full flex flex-col">
+          {/* Suspense : la zone « connecté / déconnecté » de Clerk est dynamique. La réserve de
+              5 rem évite que la page saute quand l'en-tête apparaît. */}
+          <Suspense fallback={<div className="h-20" />}>
+            <SiteHeader />
+          </Suspense>
+          {children}
+        </body>
       </html>
     </ClerkProvider>
   );

@@ -41,11 +41,11 @@ export function BackendStatus() {
   }[status];
 
   return (
-    <p role="status" data-status={status} className="text-lg">
+    <p role="status" data-status={status} className="text-sm">
       État du service :{" "}
       <Badge
         variant={status === "ok" ? "success" : status === "error" ? "danger" : "neutral"}
-        className="text-lg text-ink"
+        className="text-sm text-ink"
       >
         <strong>{label}</strong>
       </Badge>

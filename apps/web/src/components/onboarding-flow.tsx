@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Icon } from "@/components/ui/icon";
 import { Illustration } from "@/components/ui/illustration";
+import { Loading } from "@/components/ui/loading";
 import { Stepper } from "@/components/ui/stepper";
 import { confirmAdult } from "@/lib/account-api";
 import { getConsentTexts, setConsent, type ConsentTexts } from "@/lib/preferences-api";
@@ -24,9 +25,8 @@ const STEPS: { id: Step; label: string }[] = [
   { id: "ai", label: "Analyse IA" },
 ];
 
-// Texte courant : justifié, avec césure automatique (hyphens-auto, nécessite lang="fr" sur <html>)
-// pour éviter les grands espaces entre les mots. Les titres restent centrés, non justifiés.
-const BODY_TEXT = "w-full text-justify hyphens-auto";
+// Texte courant : aligné à gauche (plus lisible que justifié), lignes limitées à 56 caractères par p.
+const BODY_TEXT = "w-full";
 
 // Zone de texte défilante. Appelle onReachedEnd une seule fois, dès que le bas du texte a été
 // atteint (ou tout de suite si le texte tient sans défiler). Tolérance de 8 px pour les arrondis
@@ -72,7 +72,7 @@ function ScrollToRead({
       role="region"
       aria-label={label}
       tabIndex={0}
-      className="max-h-64 w-full overflow-y-auto overscroll-contain pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+      className="card max-h-72 w-full overflow-y-auto overscroll-contain p-6 sm:p-8"
     >
       <div>{children}</div>
     </div>
@@ -136,21 +136,14 @@ export function OnboardingFlow() {
 
   if (loadError) {
     return (
-      <div className="text-center">
-        <ErrorState>Impossible de charger les informations. Réessayez dans un instant.</ErrorState>
-      </div>
+      <ErrorState>Impossible de charger les informations. Réessayez dans un instant.</ErrorState>
     );
   }
-  if (!texts)
-    return (
-      <p role="status" className="text-center text-ink-soft">
-        Chargement…
-      </p>
-    );
+  if (!texts) return <Loading />;
 
   return (
-    <div className="flex flex-col items-center gap-8 text-center">
-      <div className="flex w-full justify-center">
+    <div className="flex flex-col gap-10">
+      <div>
         <Stepper
           label="Étapes"
           steps={STEPS.map((s) => s.label)}
@@ -160,18 +153,18 @@ export function OnboardingFlow() {
 
       {step === "info" && (
         <section
-          className="flex w-full flex-col items-center gap-4"
+          className="flex w-full flex-col items-start gap-6"
           aria-label="Information sur vos données"
         >
-          <Illustration name="confidentialite" className="mx-auto max-w-[260px]" />
-          <h2 className="text-2xl">{texts.privacy_notice.title}</h2>
+          <Illustration name="confidentialite" className="max-w-[260px]" />
+          <h2>{texts.privacy_notice.title}</h2>
           <ScrollToRead label="Texte d'information sur vos données" onReachedEnd={markRead}>
             <p className={`${BODY_TEXT} whitespace-pre-line text-sm`}>
               {texts.privacy_notice.text}
             </p>
           </ScrollToRead>
           {!hasReadAll && (
-            <p id="read-hint" className="text-xs text-ink-soft">
+            <p id="read-hint" className="text-sm text-ink-soft">
               Faites défiler jusqu&apos;en bas du texte pour continuer.
             </p>
           )}
@@ -189,10 +182,10 @@ export function OnboardingFlow() {
       {step === "adult" && (
         // min-h : la section occupe plus de place ; mt-auto pousse le bloc de suppression en bas.
         <section
-          className="flex min-h-[30rem] w-full flex-col items-center gap-6"
+          className="flex min-h-[30rem] w-full flex-col items-start gap-6"
           aria-label="Majorité"
         >
-          <h2 className="text-2xl">Avez-vous 18 ans ou plus ?</h2>
+          <h2>Avez-vous 18 ans ou plus ?</h2>
           <p className={`${BODY_TEXT} text-ink-soft`}>
             Ce service est réservé aux personnes majeures (18 ans ou plus).
           </p>
@@ -202,7 +195,7 @@ export function OnboardingFlow() {
           <Button disabled={!adult} onClick={() => setStep("ai")}>
             Continuer
           </Button>
-          <div className="mt-auto flex w-full flex-col items-center gap-2 border-t border-line pt-6">
+          <div className="card card-tile mt-auto flex w-full flex-col items-start gap-3">
             <p className={`${BODY_TEXT} text-sm text-ink-soft`}>
               Vous avez moins de 18 ans, ou vous ne souhaitez pas continuer ? Vous pouvez supprimer
               votre compte.
@@ -214,10 +207,10 @@ export function OnboardingFlow() {
 
       {step === "ai" && (
         <section
-          className="flex w-full flex-col items-center gap-4"
+          className="flex w-full flex-col items-start gap-6"
           aria-label="Choix de l'analyse du CV"
         >
-          <h2 className="text-2xl">{texts.ai_assist.title}</h2>
+          <h2>{texts.ai_assist.title}</h2>
           <p className={`${BODY_TEXT} whitespace-pre-line text-sm`}>{texts.ai_assist.text}</p>
           <Checkbox checked={aiChoice} onChange={(e) => setAiChoice(e.target.checked)}>
             J&apos;accepte l&apos;analyse de mon CV assistée par IA (facultatif).
@@ -226,7 +219,7 @@ export function OnboardingFlow() {
             Terminer
           </Button>
           {error && (
-            <div className="w-full text-left">
+            <div className="w-full">
               <Alert variant="danger" role="alert">
                 {error}
               </Alert>
