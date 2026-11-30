@@ -5,6 +5,7 @@ from app.core.db import get_db
 from app.core.errors import ApiError
 from app.core.security import CurrentUser, get_current_user
 from app.interfaces.identity import IdentityProvider
+from app.services import preferences as preferences_service
 from app.services import user_data
 
 
@@ -18,6 +19,16 @@ def require_adult(
     """
     if not user_data.is_adult_confirmed(db, user.user_id):
         raise ApiError(403, "adult_confirmation_required", "Age confirmation required")
+    return user
+
+
+def require_onboarded(
+    user: CurrentUser = Depends(require_adult), db: Session = Depends(get_db)
+) -> CurrentUser:
+    """Onboarding terminé = 18 ans confirmé + questionnaire enregistré. Requis pour le CV :
+    le profil CV n'a de sens qu'une fois les préférences de recherche connues."""
+    if preferences_service.get_preferences(db, user.user_id) is None:
+        raise ApiError(403, "onboarding_required", "Complete the questionnaire first")
     return user
 
 
