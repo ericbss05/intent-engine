@@ -15,7 +15,9 @@ _LOW = "a-zà-ÿœ"
 _WORD = r"[\wÀ-ÿŒœ'’\-]"
 _URL_STOP = r"""\s<>"'()|,;"""
 
-EMAIL = r"[\w.%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+"
+# Toutes les répétitions sont BORNÉES (RFC : local ≤ 64, étiquette ≤ 63) : un `+` sans borne
+# rend la recherche quadratique sur une longue suite de caractères sans « @ » (ReDoS).
+EMAIL = r"[\w.%+\-]{1,64}@[A-Za-z0-9\-]{1,63}(?:\.[A-Za-z0-9\-]{1,63}){1,5}"
 
 # 1) schéma explicite ; 2) sites de profils connus ; 3) domaine nu ; 4) identifiant « @pseudo ».
 _PROFILE_SITES = (
@@ -23,13 +25,14 @@ _PROFILE_SITES = (
     r"facebook\.com|behance\.net|dribbble\.com|medium\.com|malt\.fr|kaggle\.com|youtube\.com|"
     r"tiktok\.com|stackoverflow\.com|welcometothejungle\.com"
 )
-URL_SCHEME = rf"(?i)\b(?:https?://|www\.)[^{_URL_STOP}]*[^{_URL_STOP}.:!?]"
+URL_SCHEME = rf"(?i)\b(?:https?://|www\.)[^{_URL_STOP}]{{0,300}}[^{_URL_STOP}.:!?]"
 URL_PROFILE = (
-    rf"(?i)\b(?:[a-z0-9\-]+\.)?(?:{_PROFILE_SITES})(?:/[^{_URL_STOP}]*[^{_URL_STOP}.:!?])?"
+    rf"(?i)\b(?:[a-z0-9\-]{{1,30}}\.)?(?:{_PROFILE_SITES})"
+    rf"(?:/[^{_URL_STOP}]{{0,300}}[^{_URL_STOP}.:!?])?"
 )
 URL_BARE = (
     rf"(?i)(?<![\w@.\-])[a-z0-9][a-z0-9\-]{{1,60}}\.(?:fr|com|io|me|dev|eu|org|co|app)"
-    rf"(?:/[^{_URL_STOP}]*[^{_URL_STOP}.:!?])?(?![\w@])"
+    rf"(?:/[^{_URL_STOP}]{{0,300}}[^{_URL_STOP}.:!?])?(?![\w@])"
 )
 URL_HANDLE = r"(?<![\w.@])@[A-Za-z0-9_]{3,30}\b"
 
@@ -50,9 +53,7 @@ IBAN = r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b"
 # Date de naissance : uniquement avec un indice (« né le », « date de naissance »), sinon on
 # masquerait toutes les dates du CV. Le lieu de naissance (« à Lille ») est masqué avec.
 _DATE = r"(?:\d{1,2}(?:er)?\s+[a-zéû]+\.?\s+\d{4}|\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4})"
-_BIRTHPLACE = (
-    rf"(?:\s+(?:à|a|in)\s+[{_UP}][\wÀ-ÿŒœ'’\-]*(?:[ \-][{_UP}{_LOW}][\wÀ-ÿŒœ'’\-]*){{0,2}})?"
-)
+_BIRTHPLACE = rf"(?:\s+(?:à|a|in)\s+[{_UP}][\wÀ-ÿŒœ'’\-]{{0,40}}(?:[ \-][{_UP}{_LOW}][\wÀ-ÿŒœ'’\-]{{0,40}}){{0,2}})?"
 BIRTH_DATE = [
     rf"(?i)\b(?:n[ée]e?|born)(?:\s+(?:le|on))?\s+{_DATE}{_BIRTHPLACE}",
     rf"(?i)\b(?:date\s+de\s+naissance|date\s+of\s+birth|dob)\s*:?\s*{_DATE}",
@@ -70,23 +71,33 @@ STREET = (
 STREET_NO_NUMBER = (
     rf"(?i)\b(?:{_STREET_TYPES})\s+(?:de\s+la|de\s+l'|des|du|de|d')\s*[{_UP}][^\n,;|\d]{{1,40}}"
 )
-_CITY_EXTRA = rf"(?:[ \-]+(?:[{_UP}][\wÀ-ÿŒœ'’\-]*|sur|sous|en|de|la|le|les|du|lès|aux|d'|l'))"
+# Métropole : 01xxx-95xxx ; outre-mer : 971xx-976xx, 984xx-989xx.
+_POSTCODE = r"(?:(?:0[1-9]|[1-8]\d|9[0-5])\d{3}|(?:97[1-6]|98[4-9])\d{2})"
+_CITY_EXTRA = (
+    rf"(?:[ \-]{{1,3}}(?:[{_UP}][\wÀ-ÿŒœ'’\-]{{0,40}}|sur|sous|en|de|la|le|les|du|lès|aux|d'|l'))"
+)
 POSTCODE_CITY = (
-    rf"(?<!\d)(?:0[1-9]|[1-8]\d|9[0-5]|97[1-6]|98[4-9])\d{{3}}[ \t]+[{_UP}][\wÀ-ÿŒœ'’\-]*"
+    rf"(?<!\d){_POSTCODE}[ \t]+[{_UP}][\wÀ-ÿŒœ'’\-]{{0,40}}"
     rf"(?:{_CITY_EXTRA}){{0,3}}(?:[ \t]+CEDEX(?:[ \t]*\d{{1,2}})?)?"
 )
-PO_BOX = rf"(?i)\b(?:BP|CS|TSA)\s?\d{{2,5}}\b(?:\s+\d{{5}}\s+[{_UP}][\wÀ-ÿŒœ'’\-]+)?"
-LONE_POSTCODE = r"(?<![\d/.])(?:0[1-9]|[1-8]\d|9[0-5]|97[1-6]|98[4-9])\d{3}(?![\d/])"
+PO_BOX = rf"(?i)\b(?:BP|CS|TSA)\s?\d{{2,5}}\b(?:\s+\d{{5}}\s+[{_UP}][\wÀ-ÿŒœ'’\-]{{1,40}})?"
+LONE_POSTCODE = rf"(?<![\d/.]){_POSTCODE}(?![\d/])"
 
-# Titres de civilité / mots-indices : le mot qui SUIT est un nom de personne.
+# Mots-indices : le mot qui SUIT est un nom de personne (tuteur, encadré par, sous la direction de…).
+CUE_WORDS = (
+    r"(?i:\b(?:tuteur|tutrice|responsable|r[ée]f[ée]rent|r[ée]f[ée]rente|manager|encadrant|"
+    r"encadrante|ma[iî]tre\s+de\s+stage|contact|recommand[ée]e?\s+par|encadr[ée]e?\s+par|"
+    r"supervis[ée]e?\s+par|sous\s+la\s+direction\s+de|superviseur|"
+    r"M\.|Mme|Mlle|Mr|Monsieur|Madame)\b)"
+)
+_NAME_WORD = (
+    rf"(?:[{_UP}][\wÀ-ÿŒœ'’\-]{{1,40}}|(?:de|du|des|la|le|van|von|den|el|al|ben|d'|l')"
+    rf"(?=[ \t]+[{_UP}]))"
+)
 NAME_CUE = (
-    rf"(?i:\b(?:tuteur|tutrice|responsable|r[ée]f[ée]rent|r[ée]f[ée]rente|manager|encadrant|"
-    rf"encadrante|ma[iî]tre\s+de\s+stage|contact|recommand[ée]\s+par|superviseur|"
-    rf"M\.|Mme|Mlle|Mr|Monsieur|Madame)\b)[ \t]*(?:de\s+stage\s*|hi[ée]rarchique\s*)?:?[ \t]*"
+    rf"{CUE_WORDS}[ \t]*(?:de\s+stage\s*|hi[ée]rarchique\s*)?:?[ \t]*"
     rf"(?i:(?:M\.|Mme|Mlle|Mr|Monsieur|Madame)[ \t]+)?"
-    rf"((?:[{_UP}][\wÀ-ÿŒœ'’\-]+|(?:de|du|des|la|le|van|von|den|el|al|ben|d'|l')(?=[ \t]+[{_UP}]))"
-    rf"(?:[ \t]+(?:[{_UP}][\wÀ-ÿŒœ'’\-]+|(?:de|du|des|la|le|van|von|den|el|al|ben|d'|l')"
-    rf"(?=[ \t]+[{_UP}]))){{0,3}})"
+    rf"({_NAME_WORD}(?:[ \t]+{_NAME_WORD}){{0,3}})"
 )
 
 PATTERNS: dict[str, list[str]] = {

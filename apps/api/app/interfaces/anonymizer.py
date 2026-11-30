@@ -17,8 +17,9 @@ class AnonymizationError(Exception):
     """Échec de l'anonymisation. Message FIXE : jamais de texte du CV ni de valeur détectée.
     L'appelant doit échouer « fermé » : en cas d'erreur, rien ne part vers un LLM."""
 
-    def __init__(self) -> None:
-        super().__init__("anonymization_failed")
+    def __init__(self, code: str = "anonymization_failed") -> None:
+        super().__init__(code)
+        self.code = code  # « anonymization_failed » | « anonymization_too_long » | « anonymization_timeout »
 
 
 class Anonymizer(Protocol):

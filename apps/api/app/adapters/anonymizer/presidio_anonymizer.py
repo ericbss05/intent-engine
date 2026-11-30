@@ -5,6 +5,7 @@ fois (au démarrage de l'application) puis réutilisé.
 """
 
 import re
+import time
 from dataclasses import dataclass
 
 import spacy
@@ -12,6 +13,7 @@ from spacy.language import Language
 
 from app.adapters.anonymizer.allowlist import AllowList
 from app.adapters.anonymizer.patterns import (
+    CUE_WORDS,
     NAME_CUE,
     POSTCODE_CITY,
     STREET,
@@ -37,7 +39,7 @@ _UP = "A-ZÀ-ÝŒ"
 _PARTICLES = {"de", "du", "des", "la", "le", "van", "von", "den", "el", "al", "ben", "d'", "l'"}
 _WORD = re.compile(r"[\wÀ-ÿŒœ'’\-]+")
 _CITY_LINE = re.compile(
-    rf"^\W*[{_UP}][\wÀ-ÿŒœ'’\-]+(?:[ \-]+[{_UP}\w][\wÀ-ÿŒœ'’\-]*){{0,2}}(?:\s+\d{{1,2}}(?:e|er|ème)?)?\W*$"  # noqa: E501
+    rf"^[^\w\n]*[{_UP}][\wÀ-ÿŒœ'’\-]+(?:[ \-]+[{_UP}\w][\wÀ-ÿŒœ'’\-]*){{0,2}}(?:\s+\d{{1,2}}(?:e|er|ème)?)?[^\w\n]*$"  # noqa: E501
 )
 
 
@@ -59,7 +61,15 @@ def _looks_like_name(line: str, allow: AllowList) -> bool:
 
 
 class PresidioAnonymizer:
-    def __init__(self, model: str = DEFAULT_MODEL, allow_terms: set[str] | None = None) -> None:
+    def __init__(
+        self,
+        model: str = DEFAULT_MODEL,
+        allow_terms: set[str] | None = None,
+        max_chars: int = 50_000,
+        timeout_s: float = 5.0,
+    ) -> None:
+        self._max_chars = max_chars  # un CV de 4 Mo de PDF donne bien moins de 50 000 caractères
+        self._timeout_s = timeout_s
         self._nlp: Language = spacy.load(
             model, exclude=["lemmatizer", "parser", "morphologizer", "attribute_ruler", "senter"]
         )
@@ -68,21 +78,35 @@ class PresidioAnonymizer:
 
     # --- API publique -------------------------------------------------------------------
     def anonymize(self, text: str) -> AnonymizedText:
+        if len(text) > self._max_chars:  # refusé AVANT tout traitement
+            raise AnonymizationError("anonymization_too_long")
+        self._deadline = time.monotonic() + self._timeout_s
         try:
             return self._anonymize(text)
+        except AnonymizationError:
+            raise
         except Exception:  # noqa: BLE001 - le message d'origine pourrait contenir du texte du CV
             raise AnonymizationError() from None
 
     # --- implémentation ----------------------------------------------------------------
+    def _check_time(self) -> None:
+        """Délai COOPÉRATIF : vérifié entre les étapes (une regex déjà lancée ne s'interrompt pas,
+        d'où les répétitions bornées dans patterns.py et le plafond de longueur)."""
+        if time.monotonic() > self._deadline:
+            raise AnonymizationError("anonymization_timeout")
+
     def _anonymize(self, text: str) -> AnonymizedText:
         lines = self._lines(text)
         header_end = self._header_end(lines)
         spans = self._pattern_spans(text)
+        self._check_time()
         spans += self._address_fragments(lines, header_end)
         names = self._name_spans(text, lines, header_end)
+        self._check_time()
         spans += names
         spans += self._propagated_names(text, names)
         spans += self._header_cities(lines, header_end, spans)
+        self._check_time()
         return self._apply(text, spans)
 
     @staticmethod
@@ -112,6 +136,12 @@ class PresidioAnonymizer:
     def _address_fragments(self, lines: list[tuple[int, str]], header_end: int) -> list[_Span]:
         """Adresse coupée sur deux lignes : « 96 rue » / « Faivre, 75863 Ville »."""
         spans = []
+        for i in range(header_end):  # code postal : le RESTE du segment est la ville
+            start, line = lines[i]
+            for m in re.finditer(POSTCODE_CITY, line):
+                tail = re.match(r"[^|,;\n@\d]*", line[m.end() :])
+                end = m.end() + (len(tail.group().rstrip()) if tail else 0)
+                spans.append(_Span(start + m.start(), start + end, "addresses"))
         for i in range(1, header_end):
             prev_start, prev = lines[i - 1]
             start, line = lines[i]
@@ -145,14 +175,30 @@ class PresidioAnonymizer:
                 spans.append(_Span(m.start(1), m.end(1), "names"))
         # 3) NER, ligne par ligne (les entités ne doivent pas franchir un saut de ligne)
         docs = self._nlp.pipe([line for _, line in lines])
-        for (start, _), doc in zip(lines, docs, strict=True):
+        for i, ((start, line), doc) in enumerate(zip(lines, docs, strict=True)):
+            self._check_time()
             for ent in doc.ents:
                 if ent.label_ != "PER" or not re.search(rf"[{_UP}]", ent.text):
                     continue
                 if re.search(r"\d", ent.text) or self._allow.covers(ent.text):
                     continue
+                if self._is_employer_position(line, ent.start_char, in_header=i < header_end):
+                    continue
                 spans.append(_Span(start + ent.start_char, start + ent.end_char, "names"))
         return spans
+
+    @staticmethod
+    def _is_employer_position(line: str, ent_start: int, *, in_header: bool) -> bool:
+        """Hors en-tête, un « nom » juste après « - », « | », « @ » ou « chez » est presque
+        toujours un employeur ou une école (« Stagiaire - Maison Dupont »), pas une personne.
+        Exception : un mot-indice avant lui sur la ligne (« tutrice », « encadré par »…).
+        Risque accepté (docs/adr) : un tiers nommé dans cette position n'est pas masqué."""
+        if in_header:
+            return False
+        before = line[:ent_start]
+        if not re.search(r"(?:[-–—|@]|\bchez|\bat)\s*$", before, re.IGNORECASE):
+            return False
+        return re.search(CUE_WORDS, before) is None
 
     @staticmethod
     def _has_upper_word(line: str) -> bool:
