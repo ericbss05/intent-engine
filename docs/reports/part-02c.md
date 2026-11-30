@@ -1,7 +1,7 @@
 # Rapport — Partie 02c : refonte de l'interface (design v5 « Hinode »)
 
 ## Résumé
-L'interface du front suit maintenant le design v5 : fond blanc cassé, tuiles pêche, titres serif/sans, soleil animé sur l'accueil, un seul en-tête partout. **La logique n'a pas changé** (routes, appels API, Clerk, validations Zod) ; seuls la présentation, les composants visuels et quelques classes ont changé. **Aucune dépendance ajoutée.** Lint, types, tests (116) et build sont verts en local. **La CI n'a pas encore tourné** (branche poussée en dernier). Les rendus de Clerk (`/sign-in`, `/sign-up`) et les parcours au clavier restent à vérifier à la main (voir plus bas).
+L'interface du front suit maintenant le design v5 : fond blanc cassé, tuiles pêche, titres serif/sans, soleil animé sur l'accueil, un seul en-tête partout. **La logique n'a pas changé** (routes, appels API, Clerk, validations Zod) ; seuls la présentation, les composants visuels et quelques classes ont changé. **Aucune dépendance ajoutée.** Lint, types, tests (116) et build sont verts en local. **CI de la PR n°5 : api, docker et web verts** (Cormorant s'est donc aussi téléchargée au build sur la CI). Les rendus de Clerk (`/sign-in`, `/sign-up`) et les parcours au clavier restent à vérifier à la main (voir plus bas).
 
 ## Ce qui est fait (en mots simples)
 - **Tokens** (`src/app/tokens.css`) : les couleurs, formes et durées du design sont des « variables » CSS ; Tailwind et shadcn les lisent (`--background`, `--card`, `--primary`, `--radius`…). Aucune couleur hexadécimale en dur dans les composants (un test le vérifie).
@@ -39,7 +39,6 @@ Les 59 tests existants passent **sans changement d'assertion** : les textes et r
 - **En-tête connecté** (bouton du compte Clerk) : non capturé (nécessite une session). Vu seulement déconnecté sur l'accueil.
 - **Captures des écrans connectés** : faites **sans session**, avec des données fictives. Méthode : les vrais composants sont rendus dans les tests (Clerk et API simulés), le HTML obtenu est servi avec le CSS du vrai build, puis capturé avec Chrome (sans l'en-tête). L'accueil est capturé sur le vrai serveur (le bandeau « Service indisponible » vient de l'API non lancée). Le script temporaire n'est pas commité.
 - **Parcours clavier** : pas de bibliothèque de simulation de touches (pas de dépendance nouvelle). Les tests vérifient que les contrôles sont focusables et se commandent comme des contrôles natifs ; la navigation réelle est à faire à la main (liste ci-dessous).
-- **CI** : pas encore lancée.
 - **Cormorant** : le rendu a été confirmé dans Chrome (polices 400 et 500 chargées) ; non comparé à vos références.
 - **Mouvement réduit** : non testé avec le réglage système ; la règle CSS est celle du pack.
 - **Lecteur d'écran** : non testé.
