@@ -7,6 +7,7 @@ import { ErrorState } from "@/components/error-state";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Loading } from "@/components/ui/loading";
 import { getConsentTexts, getConsents, setConsent, type ConsentTexts } from "@/lib/preferences-api";
 
 type State =
@@ -59,25 +60,20 @@ export function AiConsentPanel() {
     setBusy(false);
   }
 
-  if (state.kind === "loading")
-    return (
-      <p role="status" className="text-ink-soft">
-        Chargement…
-      </p>
-    );
+  if (state.kind === "loading") return <Loading />;
   if (state.kind === "error") {
     return <ErrorState>Impossible de charger vos choix pour le moment.</ErrorState>;
   }
   return (
-    <section className="flex flex-col gap-3 border-t border-line pt-8">
-      <h2 className="text-2xl">Analyse du CV assistée par IA</h2>
+    <section className="card flex flex-col items-start gap-4">
+      <h2>Analyse du CV assistée par IA</h2>
       <p>
         État actuel :{" "}
         <Badge variant={state.granted ? "success" : "neutral"} className="text-sm text-ink">
           <strong>{state.granted ? "activée" : "désactivée (analyse simple)"}</strong>
         </Badge>
       </p>
-      <Button variant="secondary" className="self-start" disabled={busy} onClick={onToggle}>
+      <Button variant="secondary" disabled={busy} onClick={onToggle}>
         {state.granted ? "Retirer mon accord" : "Activer l'analyse assistée par IA"}
       </Button>
       {error && (

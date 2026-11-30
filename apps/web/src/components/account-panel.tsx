@@ -12,6 +12,7 @@ import { ErrorState } from "@/components/error-state";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { Loading } from "@/components/ui/loading";
 import { exportMyData, getMe, type Me } from "@/lib/account-api";
 
 type State = { kind: "loading" } | { kind: "error" } | { kind: "ready"; me: Me };
@@ -59,33 +60,25 @@ export function AccountPanel() {
     URL.revokeObjectURL(url);
   }
 
-  if (state.kind === "loading")
-    return (
-      <p role="status" className="text-ink-soft">
-        Chargement…
-      </p>
-    );
+  if (state.kind === "loading") return <Loading />;
   if (state.kind === "error") {
     return <ErrorState>Impossible de charger votre compte pour le moment.</ErrorState>;
   }
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-8">
       <p>
         Compte actif.{" "}
-        <Link
-          href="/preferences"
-          className="underline decoration-orange-500 decoration-2 underline-offset-4"
-        >
+        <Link href="/preferences" className="link">
           Modifier ma recherche
         </Link>
       </p>
       <AiConsentPanel />
-      <section className="flex flex-col gap-3 border-t border-line pt-8">
-        <h2 className="text-2xl">Mes données</h2>
+      <section className="card flex flex-col items-start gap-4">
+        <h2>Mes données</h2>
         <p className="text-sm text-ink-soft">
           Téléchargez toutes les données que nous conservons sur vous (format JSON).
         </p>
-        <Button variant="secondary" onClick={onExport} className="self-start">
+        <Button variant="secondary" onClick={onExport}>
           <Icon name="download" className="size-4" />
           Exporter mes données
         </Button>
@@ -95,8 +88,8 @@ export function AccountPanel() {
           </Alert>
         )}
       </section>
-      <section className="flex flex-col gap-3 border-t border-line pt-8">
-        <h2 className="text-2xl">Supprimer mon compte</h2>
+      <section className="card flex flex-col items-start gap-4">
+        <h2>Supprimer mon compte</h2>
         <DeleteAccountButton />
       </section>
     </div>

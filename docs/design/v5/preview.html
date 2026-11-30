@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste — design v5 « Hinode »</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>/* Piste — tokens v5 « Hinode » (soleil levant) : blanc cassé, orange, serif fine + sans neutre. */
+:root {
+  /* Surfaces & encre (relevés sur les références) */
+  --paper:#fafafc; --surface:#ffffff; --tile:#ffefe0; --mist:#f3f2f6; --line:#ebe9ef;
+  --ink:#1c1c1e; --ink-soft:#6e6e73; --border-input:#8e8e93;
+
+  /* Orange (identique à la v4) */
+  --orange-50:#fff6ec; --orange-100:#ffe9d2; --orange-200:#ffd3ad; --orange-300:#ffb57a; --orange-400:#ff9345;
+  --orange-500:#ff6b1a; --orange-600:#e8530a;
+  --orange-text:#b83f06;          /* orange lisible en petit texte : 5,0:1 sur la tuile */
+
+  --success:#1f7a4d; --success-bg:#e3f4ea; --danger:#b3261e; --danger-bg:#fde8e6; --warning:#7a4f00; --warning-bg:#fff1c9;
+
+  /* Typographie : un serif fin à fort contraste (titres) + une sans neutre (tout le reste) */
+  --font-serif:"Cormorant","Cormorant Garamond","Didot","Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;
+  --font-sans:"Helvetica Neue",Helvetica,"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --text-xs:.8125rem; --text-sm:.875rem; --text-base:1rem; --text-lg:1.1875rem; --text-xl:1.75rem; --text-2xl:2.5rem; --text-3xl:3.75rem; --text-4xl:6.5rem;
+  --leading-body:1.7; --tracking-display:-0.025em;
+
+  /* Formes : grands arrondis partout, pilules, cercles */
+  --r-tile:28px; --r-sm:14px; --r-md:20px; --r-pill:999px;
+  --r-lg:var(--r-tile); --r-xl:var(--r-tile);
+
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px; --space-24:96px; --space-32:128px;
+
+  /* Ombres : presque absentes. Le seul vrai « relief » est le halo du soleil. */
+  --shadow-rgb:28 28 30;
+  --sh-1:0 1px 1px rgb(var(--shadow-rgb)/.03),0 6px 16px -10px rgb(var(--shadow-rgb)/.12);
+  --sh-2:0 1px 2px rgb(var(--shadow-rgb)/.04),0 14px 30px -14px rgb(var(--shadow-rgb)/.18);
+  --sh-3:0 2px 4px rgb(var(--shadow-rgb)/.04),0 28px 60px -22px rgb(var(--shadow-rgb)/.26);
+  --glow:0 0 80px 10px rgb(255 147 69/.35);
+
+  --ease-out:cubic-bezier(.22,.8,.24,1); --ease-inout:cubic-bezier(.65,0,.35,1); --ease-spring:cubic-bezier(.34,1.45,.64,1);
+  --t-fast:140ms; --t-base:240ms; --t-slow:420ms; --t-long:700ms; --t-sun:2200ms;
+
+  /* Correspondance shadcn / Tailwind 4 */
+  --background:var(--paper); --foreground:var(--ink); --card:var(--surface); --card-foreground:var(--ink);
+  --popover:var(--surface); --popover-foreground:var(--ink); --muted:var(--mist); --muted-foreground:var(--ink-soft);
+  --border:var(--line); --input:var(--border-input); --ring:var(--ink); --primary:var(--ink); --primary-foreground:#fff;
+  --secondary:var(--tile); --secondary-foreground:var(--ink); --accent:var(--orange-50); --accent-foreground:var(--ink);
+  --destructive:var(--danger); --radius:var(--r-md);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{font-family:var(--font-sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;line-height:var(--leading-body);font-size:var(--text-base)}
+::selection{background:var(--orange-100)}
+h1,h2,h3{margin:0;font-weight:400;letter-spacing:var(--tracking-display)}
+h1{font-size:clamp(3.25rem,10vw,var(--text-4xl));line-height:.95}
+h2{font-size:var(--text-xl);line-height:1.15;font-family:var(--font-serif);font-weight:500}
+h3{font-size:var(--text-lg);font-weight:500;line-height:1.3}
+p{margin:0;max-width:56ch}
+
+/* Titre mixte : une ligne en serif, une ligne en sans — la signature du système */
+.serif{font-family:var(--font-serif);font-weight:400;letter-spacing:-.03em}
+.sans{font-family:var(--font-sans);font-weight:400}
+.orange{color:var(--orange-600)}               /* grands titres seulement (≥ 24 px) : 3,6:1 */
+.vertical{writing-mode:vertical-rl;font-size:var(--text-xs);letter-spacing:.04em;color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* Mode sombre : non défini en v5. */
+
+/* Piste — composants v4 « Ma ». Peu d'éléments, de grands arrondis, l'ombre comme seul relief, l'orange en détail. */
+
+/* ---------- Animations (états finaux neutres : sûres en mouvement réduit) ---------- */
+@keyframes rise      { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes line-rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes pop       { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+@keyframes breathe   { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.72); opacity: .55; } }
+@keyframes fade      { from { opacity: 0; } to { opacity: 1; } }
+@keyframes step-in   { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes toast-in  { from { opacity: 0; transform: translate(-50%, 16px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes drain     { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes draw      { from { stroke-dashoffset: var(--len, 40); } to { stroke-dashoffset: 0; } }
+
+/* Entrée de page : UNE séquence, au chargement, pas sur chaque section. */
+[data-enter] { animation: rise var(--t-long) var(--ease-out) both; animation-delay: calc(var(--d, 0) * 90ms); }
+.line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.line > span { display: inline-block; animation: line-rise 900ms var(--ease-out) both; animation-delay: calc(var(--d, 0) * 90ms); }
+.dot-end { display: inline-block; width: .15em; height: .15em; margin-left: .07em; border-radius: 50%; background: var(--orange-500);
+  animation: pop var(--t-slow) var(--ease-spring) both; animation-delay: 850ms; }
+
+/* ---------- Boutons : pilule, un seul plein (encre) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 44px; padding: 0 24px; border: 0;
+  border-radius: var(--r-pill); font: 500 .9375rem/1 var(--font-sans); text-decoration: none; cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-base) var(--ease-out),
+              background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out), opacity var(--t-base) var(--ease-out); }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.97); transition-duration: 80ms; }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #3a3a3d; }
+.btn-secondary { background: var(--mist); color: var(--ink); }
+.btn-secondary:hover { background: #ebeaef; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--mist); }
+.btn-danger { background: var(--mist); color: var(--danger); }
+.btn-danger:hover { background: #ebeaef; }
+.btn-sm { height: 36px; padding: 0 18px; font-size: var(--text-sm); }
+.btn-lg { height: 52px; padding: 0 32px; font-size: var(--text-base); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn[aria-busy="true"] { pointer-events: none; }
+.btn[aria-busy="true"]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange-500);
+  animation: breathe 1.4s var(--ease-inout) infinite; }
+
+/* Lien : le soulignement orange est le seul détail de couleur */
+.link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange-300); text-decoration-thickness: 1.5px;
+  text-underline-offset: .28em; transition: text-decoration-color var(--t-base) var(--ease-out); }
+.link:hover { text-decoration-color: var(--orange-500); }
+.link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Champs ---------- */
+.field { display: grid; gap: 8px; }
+.label { font: 500 var(--text-sm)/1.3 var(--font-sans); }
+.hint { font-size: var(--text-xs); line-height: 1.5; color: var(--ink-soft); }
+.input, .select, .textarea { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 18px; font: 400 var(--text-base)/1.4 var(--font-sans);
+  color: var(--ink); background: var(--surface); border: 1px solid var(--border-input); border-radius: var(--r-md);
+  transition: border-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
+.textarea { padding: 13px 18px; min-height: 112px; resize: vertical; }
+.input::placeholder, .textarea::placeholder { color: var(--ink-soft); }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--ink); }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink);
+  box-shadow: 0 0 0 7px var(--orange-100); }
+.input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--danger); }
+.select { appearance: none; padding-right: 48px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231f1d1b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 18px center; background-size: 16px; }
+.error { display: flex; align-items: center; gap: 8px; font-size: var(--text-xs); line-height: 1.5; color: var(--danger); animation: fade var(--t-base) var(--ease-out) both; }
+.error::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--danger); }
+
+/* ---------- Choix : pastilles ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { position: relative; display: inline-flex; align-items: center; padding: 10px 18px; border-radius: var(--r-pill);
+  background: var(--mist); font: 400 var(--text-base)/1.2 var(--font-sans); cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out); }
+.chip::before { content: ""; width: 0; height: 8px; border-radius: 50%; background: var(--orange-500); margin-right: 0;
+  transition: width var(--t-base) var(--ease-spring), margin var(--t-base) var(--ease-spring); }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip:hover { transform: translateY(-1px); background: #ebeaef; }
+.chip:has(input:checked) { background: var(--tile); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.chip:has(input:checked)::before { width: 8px; margin-right: 10px; }
+.chip:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.chip:has(input:disabled) { opacity: .45; cursor: not-allowed; transform: none; }
+.chip:has(input:disabled) input { cursor: not-allowed; }
+
+/* ---------- Segments (2 ou 3 options) : le curseur glisse ---------- */
+.seg { --n: 2; --i: 0; position: relative; display: inline-grid; grid-template-columns: repeat(var(--n), 1fr); padding: 4px;
+  background: var(--mist); border-radius: var(--r-pill); isolation: isolate; }
+.seg[data-n="3"] { --n: 3; }
+.seg::before { content: ""; position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n));
+  background: var(--surface); border-radius: var(--r-pill); box-shadow: var(--sh-1);
+  transform: translateX(calc(var(--i) * 100%)); transition: transform var(--t-slow) var(--ease-spring); }
+.seg:has(label:nth-of-type(2) input:checked) { --i: 1; }
+.seg:has(label:nth-of-type(3) input:checked) { --i: 2; }
+.seg label { position: relative; display: grid; place-items: center; height: 40px; padding: 0 26px; border-radius: var(--r-pill);
+  font: 500 .9375rem/1 var(--font-sans); color: var(--ink-soft); cursor: pointer; transition: color var(--t-base) var(--ease-out); }
+.seg label:has(input:checked) { color: var(--ink); }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Case à cocher : la coche se dessine ---------- */
+.check { display: flex; gap: 14px; align-items: flex-start; font-size: var(--text-base); line-height: 1.6; cursor: pointer; }
+.check input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+.check .box { position: relative; flex: none; width: 24px; height: 24px; margin-top: 2px; display: grid; place-items: center; border-radius: 9px;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-input);
+  transition: background-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.check:hover .box { box-shadow: inset 0 0 0 1px var(--ink); }
+.check .box svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset var(--t-slow) var(--ease-out) 60ms; --len: 16; }
+.check input:checked + .box { background: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.check input:checked + .box svg { stroke-dashoffset: 0; }
+.check input:active + .box { transform: scale(.92); }
+.check input:focus-visible + .box { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Interrupteur ---------- */
+.switch { appearance: none; position: relative; flex: none; width: 52px; height: 30px; margin: 0; border-radius: var(--r-pill); cursor: pointer;
+  background: var(--mist); box-shadow: inset 0 0 0 1px var(--border-input); transition: background-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
+.switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface);
+  box-shadow: var(--sh-1); transition: transform var(--t-slow) var(--ease-spring); }
+.switch::before { content: ""; position: absolute; z-index: 1; top: 12px; left: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--orange-500);
+  transform: translateX(0) scale(0); transition: transform var(--t-slow) var(--ease-spring); }
+.switch:checked { background: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.switch:checked::after { transform: translateX(22px); }
+.switch:checked::before { transform: translateX(22px) scale(1); }
+.switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Surfaces ---------- */
+.card { background: var(--surface); border-radius: var(--r-tile); box-shadow: var(--sh-1); padding: var(--space-8); }
+.card-tile { background: var(--tile); box-shadow: none; }
+.card-lift { transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
+.card-lift:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
+
+/* Étiquettes : texte simple + un point */
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-xs); font-weight: 500; color: var(--ink-soft); }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange-500); }
+.tag-neutral::before { background: var(--border-input); }
+.tag-success { color: var(--success); } .tag-success::before { background: var(--success); }
+.tag-danger { color: var(--danger); }   .tag-danger::before { background: var(--danger); }
+
+/* Bandeaux : lavis doux, pas de contour */
+.alert { display: flex; gap: 14px; padding: 16px 22px; border-radius: var(--r-tile); background: var(--mist); font-size: var(--text-sm); line-height: 1.6; animation: fade var(--t-base) var(--ease-out) both; }
+.alert::before { content: ""; width: 8px; height: 8px; flex: none; margin-top: .55em; border-radius: 50%; background: var(--orange-500); }
+.alert-success { background: var(--success-bg); color: var(--success); } .alert-success::before { background: var(--success); }
+.alert-danger  { background: var(--danger-bg);  color: var(--danger); }  .alert-danger::before  { background: var(--danger); }
+.alert-warning { background: var(--warning-bg); color: var(--warning); } .alert-warning::before { background: var(--warning); }
+
+/* Notification : surgit, puis se retire */
+.toast { position: fixed; z-index: 50; left: 50%; bottom: 32px; display: flex; align-items: center; gap: 14px; padding: 16px 26px;
+  background: var(--surface); border-radius: var(--r-md); box-shadow: var(--sh-3); font-size: var(--text-sm); overflow: hidden;
+  animation: toast-in var(--t-slow) var(--ease-spring) both; }
+.toast::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange-500); }
+.toast::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--orange-300); transform-origin: left;
+  animation: drain 3.2s linear forwards; }
+.toast.is-out { opacity: 0; transform: translate(-50%, 10px); transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); }
+
+/* ---------- Progression ---------- */
+.stepper { display: flex; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.stepper li { width: 8px; height: 8px; border-radius: var(--r-pill); background: var(--line);
+  transition: width var(--t-slow) var(--ease-spring), background-color var(--t-base) var(--ease-out); }
+.stepper li[data-done] { background: var(--ink); }
+.stepper li[aria-current="step"] { width: 32px; background: var(--orange-500); }
+
+/* Score en galets : toujours accompagné d'un mot */
+.pebbles { display: inline-flex; align-items: center; gap: 5px; }
+.pebbles i { width: 10px; height: 10px; border-radius: 50%; background: var(--mist); box-shadow: inset 0 0 0 1px #d8d4ce; }
+.pebbles i.on { background: var(--orange-500); box-shadow: none; animation: pop var(--t-base) var(--ease-spring) both; animation-delay: calc(var(--k, 0) * 70ms); }
+.score { display: inline-flex; align-items: center; gap: 12px; font-size: var(--text-sm); color: var(--ink-soft); }
+
+/* ---------- Liste de résultats : une grande surface, des lignes sans trait ---------- */
+.rows { display: grid; gap: 2px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-8); align-items: center; padding: 22px 24px; border-radius: var(--r-tile);
+  transition: background-color var(--t-base) var(--ease-out); }
+.row:hover { background: var(--tile); }
+.row-title { font-weight: 500; font-size: var(--text-base); line-height: 1.4; }
+.row-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 4px; font-size: var(--text-sm); color: var(--ink-soft); }
+.row-side { display: flex; align-items: center; gap: var(--space-6); }
+@media (max-width: 640px) { .row { grid-template-columns: 1fr; } .row-side { justify-content: space-between; } }
+
+/* Ouverture douce (« Pourquoi ce score ? ») */
+.why { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-slow) var(--ease-out); grid-column: 1 / -1; }
+.why[data-open="true"] { grid-template-rows: 1fr; }
+.why > div { overflow: hidden; min-height: 0; }
+.why p { padding-top: 8px; font-size: var(--text-sm); color: var(--ink-soft); opacity: 0; transform: translateY(-4px);
+  transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); }
+.why[data-open="true"] p { opacity: 1; transform: none; }
+
+/* ---------- Attente ---------- */
+.loader { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--orange-500); animation: breathe 1.6s var(--ease-inout) infinite; }
+.skeleton { display: block; height: 14px; border-radius: var(--r-pill); background: var(--mist); animation: breathe 1.8s var(--ease-inout) infinite; transform-origin: left; }
+
+/* Succès : un anneau et une coche se dessinent */
+.done-mark { width: 72px; height: 72px; }
+.done-mark circle { fill: none; stroke: var(--orange-500); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 189; --len: 189;
+  animation: draw 700ms var(--ease-out) both; transform: rotate(-90deg); transform-origin: center; }
+.done-mark path { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 34; --len: 34;
+  animation: draw 420ms var(--ease-out) 520ms both; }
+
+/* Transition entre étapes d'un parcours */
+.panel-in { animation: step-in var(--t-slow) var(--ease-out) both; }
+.panel-out { opacity: 0; transform: translateX(-14px); transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
+
+/* =====================================================================
+   v5 « Hinode » — éléments propres à ce système
+   ===================================================================== */
+@keyframes sun-rise    { from { transform: translateY(50%); } to { transform: none; } }
+@keyframes sun-reflect { from { transform: translateY(-50%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes glow-in     { from { opacity: 0; } to { opacity: 1; } }
+@keyframes glow-breathe{ from { scale: 1; } to { scale: 1.08; } }
+@keyframes line-grow   { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes node-in     { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* ---------- Le soleil : demi-disque net, reflet flou, halo qui respire ---------- */
+.sun { --s: min(300px, 56vw); position: relative; width: min(calc(var(--s) * 2.6), 100%); height: var(--s); margin-inline: auto; pointer-events: none; }
+.sun-glow { position: absolute; z-index: 0; left: 50%; top: 50%; width: min(calc(var(--s) * 2.3), 100%); height: calc(var(--s) * 1.5);
+  transform: translate(-50%, -50%); filter: blur(30px); animation: glow-in 2200ms cubic-bezier(.22,.8,.24,1) 300ms both; }
+.sun-glow::before { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(closest-side, rgb(255 147 69 / .40), rgb(255 147 69 / .15) 58%, transparent);
+  animation: glow-breathe 8s ease-in-out 2.5s infinite alternate; }
+.sun-top, .sun-reflect { position: absolute; z-index: 1; left: 50%; width: var(--s); height: calc(var(--s) / 2); margin-left: calc(var(--s) / -2); overflow: hidden; }
+.sun-top { top: 0; }
+.sun-reflect { top: 50%; filter: blur(16px); opacity: .85;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .55) 55%, transparent 96%); mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .55) 55%, transparent 96%);
+  animation: sun-reflect var(--t-sun) var(--ease-out) 500ms both; }
+.sun-disc { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); border-radius: 50%;
+  background: linear-gradient(180deg, var(--orange-400), var(--orange-300)); }
+.sun-top .sun-disc { animation: sun-rise var(--t-sun) var(--ease-out) 200ms both; }
+.sun-reflect .sun-disc { top: -100%; background: linear-gradient(180deg, var(--orange-300), var(--orange-200)); }
+
+/* ---------- Mise en page d'accueil ---------- */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-6) 0; font-size: var(--text-sm); }
+.nav a { position: relative; color: var(--ink); text-decoration: none; padding-bottom: 6px; }
+.nav a::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--orange-500);
+  transform: scale(0); transition: transform var(--t-base) var(--ease-spring); }
+.nav a:hover::after, .nav a[aria-current="page"]::after { transform: scale(1); }
+.nav a[aria-current="page"] { color: var(--orange-text); }
+.nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.brand { font: 500 1.125rem/1 var(--font-sans); letter-spacing: -.02em; }
+.brand i { color: var(--orange-500); font-style: normal; }
+
+.hero5 { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr auto; column-gap: var(--space-8); min-height: min(100vh, 880px); overflow-x: clip; padding-bottom: 0; }
+.hero5 > .nav { grid-column: 1 / -1; }
+.hero5-title { grid-column: 1; grid-row: 2; padding-top: var(--space-12); }
+.hero5-title span { display: block; }
+.hero5-title .serif { margin-left: -.02em; }
+.hero5-copy { grid-column: 1; grid-row: 3; align-self: center; margin-top: var(--space-12); max-width: 36ch; font-size: var(--text-sm); color: var(--ink-soft); line-height: 1.75; }
+.hero5-vert { grid-column: 2; grid-row: 2 / span 2; align-self: center; justify-self: center; padding-top: var(--space-12); }
+.hero5 .sun { grid-column: 1 / -1; grid-row: 4; margin-top: var(--space-8); }
+@media (max-width: 640px) { .hero5-copy { grid-column: 1 / -1; } .hero5-vert { display: none; } .hero5 { column-gap: var(--space-4); } .nav { gap: var(--space-3); } }
+
+/* Entrée du titre ligne par ligne (uniquement la page d'accueil) */
+.hero5-title span, .hero5-copy, .hero5-vert { animation: rise 1100ms var(--ease-out) both; animation-delay: calc(var(--d, 0) * 140ms + 100ms); }
+
+/* ---------- Tuiles roses (un libellé en bas, une précision en haut) ---------- */
+.tile { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 148px; padding: var(--space-6); border: 0; text-align: left;
+  background: var(--tile); border-radius: var(--r-tile); color: var(--orange-text); font-family: var(--font-sans); cursor: pointer;
+  transition: transform var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out); }
+.tile:hover { transform: translateY(-3px); background: #ffe6cf; }
+.tile:active { transform: translateY(0) scale(.99); transition-duration: 80ms; }
+.tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.tile small { font-size: var(--text-xs); line-height: 1.4; }
+.tile b { font-size: 1.5rem; font-weight: 400; letter-spacing: -.02em; line-height: 1.1; }
+.tile[aria-pressed="true"] { background: var(--orange-500); color: var(--ink); }
+.tile[aria-pressed="true"] small { color: var(--ink); }
+.tile[aria-pressed="true"] b { color: var(--ink); }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+
+/* Panneau orange : résumé, grands chiffres en blanc, petit texte en encre */
+.panel-orange { background: var(--orange-500); color: var(--ink); border-radius: var(--r-tile); padding: var(--space-8); display: grid; gap: var(--space-4); }
+.panel-orange small { color: var(--ink); font-size: var(--text-sm); }
+.panel-orange .big { font: 400 var(--text-2xl)/1 var(--font-serif); letter-spacing: -.02em; }
+.panel-orange .btn { background: #fff; color: var(--ink); }
+.panel-orange .btn:hover { background: var(--paper); }
+.panel-orange .btn:focus-visible { outline-color: var(--ink); }
+
+/* Cercle : monogramme d'entreprise (pas de photo en v5) */
+.orb { display: grid; place-items: center; flex: none; width: 88px; aspect-ratio: 1; border-radius: 50%; background: var(--tile); color: var(--orange-text);
+  font: 400 2.25rem/1 var(--font-serif); }
+.orb-lg { width: 148px; font-size: 3.5rem; }
+.orb-sun { background: linear-gradient(180deg, var(--orange-400), var(--orange-300)); color: #fff; }
+
+/* ---------- Frise : une ligne, des points, de grandes dates ---------- */
+.timeline { --col: 24px; list-style: none; margin: 0; padding: 0; display: grid; }
+.timeline li { display: grid; grid-template-columns: minmax(80px, 150px) var(--col) 1fr; column-gap: var(--space-6); padding-bottom: var(--space-12); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline .when { justify-self: end; font: 400 var(--text-2xl)/1 var(--font-serif); letter-spacing: -.03em; color: var(--orange-600); }
+.timeline .track { position: relative; }
+.timeline .node { position: absolute; z-index: 1; left: 50%; top: 11px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--orange-500); }
+.timeline .rail { position: absolute; left: 50%; top: 29px; bottom: calc(var(--space-12) * -1); width: 2px; margin-left: -1px; background: var(--orange-500); transform-origin: top; }
+.timeline li:last-child .rail { display: none; }
+.timeline h3 { font-size: var(--text-xl); font-weight: 400; letter-spacing: -.025em; line-height: 1.1; }
+.timeline .what p { margin-top: 6px; font-size: var(--text-sm); color: var(--ink-soft); }
+.js .timeline .node { transform: scale(0); } .js .timeline .rail { transform: scaleY(0); }
+.js .timeline.is-in .node { animation: node-in var(--t-slow) var(--ease-spring) both; animation-delay: calc(var(--k, 0) * 380ms); }
+.js .timeline.is-in .rail { animation: line-grow 380ms var(--ease-out) both; animation-delay: calc(var(--k, 0) * 380ms + 200ms); }
+@media (max-width: 640px) {
+  .timeline li { grid-template-columns: var(--col) 1fr; }
+  .timeline .when { grid-column: 2; grid-row: 1; justify-self: start; font-size: var(--text-xl); margin-bottom: 4px; }
+  .timeline .track { grid-column: 1; grid-row: 1 / span 2; } .timeline .node { top: 6px; } .timeline .rail { top: 24px; }
+  .timeline .what { grid-column: 2; grid-row: 2; }
+}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--space-6)}
+section.demo{padding:var(--space-16) 0;display:grid;gap:var(--space-8)}
+.demo-h{display:grid;gap:8px}.demo-h p{color:var(--ink-soft);font-size:var(--text-sm)}
+.grid{display:grid;gap:var(--space-8);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.stack{display:grid;gap:var(--space-4)}
+.inline{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--space-4)}
+.sw{border-radius:var(--r-tile);padding:var(--space-8) var(--space-4) var(--space-4);font-size:var(--text-xs);display:grid;gap:2px;min-height:112px;align-content:end;box-shadow:inset 0 0 0 1px var(--line)}
+.type-demo{display:grid;gap:var(--space-8)}
+.type-demo .d1{font-size:clamp(3rem,8vw,5.5rem);line-height:.95;letter-spacing:-.03em}
+.type-demo .d1 span{display:block}
+.shapes{display:flex;gap:var(--space-6);flex-wrap:wrap;align-items:center}
+.shapes i{display:block;background:var(--tile)}
+.illus svg{width:100%;max-width:360px;height:auto}
+.horizon{padding:var(--space-8) 0 var(--space-16);overflow-x:clip}
+footer{padding:var(--space-16) 0 var(--space-32);color:var(--ink-soft);font-size:var(--text-sm)}
+.stage{min-height:300px;display:grid;align-content:start;gap:var(--space-6)}
+.stage h3{margin:0}
+.split{display:grid;gap:var(--space-8);grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero5">
+  <nav class="nav" aria-label="Principale">
+    <a class="brand" href="#">Piste<i>.</i></a>
+    <a href="#explorer">Explorer</a><a href="#plan" aria-current="page">Mon plan</a><a href="#apropos">À propos</a>
+  </nav>
+  <h1 class="hero5-title"><span class="sans" style="--d:1">Trouvez</span><span class="serif" style="--d:2">votre place</span></h1>
+  <p class="hero5-copy" style="--d:4">Piste lit votre CV, le rend anonyme, puis vous propose des entreprises de stage et d'alternance à votre mesure. Calmement, sans bruit.</p>
+  <div class="hero5-vert vertical" style="--d:5">Votre parcours</div>
+  <div class="sun" aria-hidden="true"><i class="sun-glow"></i><div class="sun-top"><i class="sun-disc"></i></div><div class="sun-reflect"><i class="sun-disc"></i></div></div>
+</header>
+
+<section class="demo" id="explorer">
+  <div class="demo-h"><h2>Couleur</h2><p>Un blanc cassé, un orange, une tuile pêche. L'orange est l'accent ; l'encre fait le travail.</p></div>
+  <div class="swatches">
+    <div class="sw" style="background:var(--paper)"><b>paper</b>#FAFAFC</div>
+    <div class="sw" style="background:var(--tile)"><b>tile</b>#FFEFE0</div>
+    <div class="sw" style="background:var(--orange-400)"><b>soleil</b>#FF9345</div>
+    <div class="sw" style="background:var(--orange-500);color:var(--ink)"><b>orange</b>#FF6B1A</div>
+    <div class="sw" style="background:var(--orange-600);color:#fff"><b>titre</b>#E8530A</div>
+    <div class="sw" style="background:var(--orange-text);color:#fff"><b>texte orange</b>#B83F06</div>
+    <div class="sw" style="background:var(--ink);color:#fff"><b>ink</b>#1C1C1E</div>
+  </div>
+
+  <div class="demo-h" style="margin-top:var(--space-12)"><h2>Titres : serif et sans, une ligne chacun</h2><p>Un serif fin à fort contraste (Cormorant) pour les mots qui comptent, une sans neutre (Helvetica Neue) pour le reste.</p></div>
+  <div class="type-demo">
+    <div class="d1"><span class="serif">Explorer</span><span class="sans">les entreprises</span></div>
+    <div class="d1"><span class="sans orange">Vous irez</span><span class="serif orange">à Lyon</span></div>
+  </div>
+  <div class="demo-h" style="margin-top:var(--space-8)"><h2>Formes</h2><p>Grands arrondis, pilules, cercles. Presque aucune ombre : le halo du soleil donne le relief.</p></div>
+  <div class="shapes"><i style="width:120px;height:120px;border-radius:var(--r-tile)"></i><i style="width:200px;height:56px;border-radius:var(--r-pill)"></i><i style="width:120px;height:120px;border-radius:50%"></i><i style="width:120px;height:120px;border-radius:var(--r-sm)"></i></div>
+</section>
+
+<section class="demo" id="plan">
+  <div class="demo-h"><h2>Tuiles et panneau</h2><p>Un mot en bas, une précision en haut. Cliquez pour choisir.</p></div>
+  <div class="split">
+    <div class="tiles">
+      <button class="tile" aria-pressed="true"><small>Du 1er mars au 31 août</small><b>Durée</b></button>
+      <button class="tile" aria-pressed="false"><small>Conseil, tech, luxe</small><b>Secteurs</b></button>
+      <button class="tile" aria-pressed="false"><small>Stage ou alternance</small><b>Contrat</b></button>
+      <button class="tile" aria-pressed="false"><small>Lyon, 30 km</small><b>Lieu</b></button>
+    </div>
+    <aside class="panel-orange">
+      <small>Ma sélection</small><div class="big">3 offres</div><small>Estimation du temps de candidature : 2 h</small>
+      <div class="inline"><button class="btn btn-sm">Tout préparer</button></div>
+    </aside>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="demo-h"><h2>Boutons et liens</h2><p>Un seul bouton plein (encre) par écran, les autres en gris doux.</p></div>
+  <div class="inline">
+    <button class="btn btn-primary">Enregistrer</button><button class="btn btn-secondary">Annuler</button><button class="btn btn-ghost">Plus tard</button>
+    <button class="btn btn-danger">Supprimer mon compte</button><button class="btn btn-primary" aria-busy="true">Analyse</button><button class="btn btn-primary" disabled>Indisponible</button>
+  </div>
+  <p>Besoin d'un détail ? <a class="link" href="#">Lire comment sont traitées vos données</a>.</p>
+</section>
+
+<section class="demo">
+  <div class="demo-h"><h2>Champs et choix</h2><p>Le focus : contour encre et halo orange.</p></div>
+  <div class="grid">
+    <div class="stack">
+      <div class="field"><label class="label" for="v">Ville</label><input id="v" class="input" placeholder="Lyon"><span class="hint">Une ville ou une région.</span></div>
+      <div class="field"><label class="label" for="e">Adresse e-mail</label><input id="e" class="input" value="nom@" aria-invalid="true"><span class="error">Il manque le domaine, par exemple nom@ecole.fr.</span></div>
+      <div class="field"><label class="label" for="s">Durée</label><select id="s" class="select"><option>4 à 6 mois</option><option>12 mois</option></select></div>
+    </div>
+    <div class="stack">
+      <div class="field"><span class="label">Type de contrat</span>
+        <div class="seg" role="radiogroup" aria-label="Type de contrat" data-n="2"><label><input type="radio" name="c" checked>Stage</label><label><input type="radio" name="c">Alternance</label></div></div>
+      <div class="field"><span class="label">Secteurs</span>
+        <div class="chips"><label class="chip"><input type="checkbox" checked>Conseil</label><label class="chip"><input type="checkbox">Finance</label><label class="chip"><input type="checkbox" checked>Tech</label><label class="chip"><input type="checkbox">Luxe</label><label class="chip"><input type="checkbox">Santé</label></div></div>
+      <label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>J'ai lu l'information sur mes données</span></label>
+      <label class="inline" style="justify-content:space-between"><span>Alertes par e-mail</span><input type="checkbox" class="switch"></label>
+    </div>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="demo-h"><h2>Frise de candidature</h2><p>La ligne se trace, les points apparaissent un à un quand la frise entre à l'écran.</p></div>
+  <ol class="timeline" id="tl">
+    <li style="--k:0"><span class="when">12 mars</span><span class="track"><i class="node"></i><i class="rail"></i></span><div class="what"><h3>Candidature envoyée</h3><p>Atelier Nord, Lyon</p></div></li>
+    <li style="--k:1"><span class="when">19 mars</span><span class="track"><i class="node"></i><i class="rail"></i></span><div class="what"><h3>Relance par e-mail</h3><p>Message prêt à relire, rien n'est envoyé sans vous.</p></div></li>
+    <li style="--k:2"><span class="when">2 avril</span><span class="track"><i class="node"></i><i class="rail"></i></span><div class="what"><h3>Entretien</h3><p>Visioconférence, 30 minutes.</p></div></li>
+  </ol>
+</section>
+
+<section class="demo">
+  <div class="demo-h"><h2>Parcours</h2><p>Les étapes glissent, les points se transforment.</p></div>
+  <div class="card card-tile stage" id="flow">
+    <ol class="stepper" aria-label="Étapes"><li aria-current="step"></li><li></li><li></li></ol>
+    <div id="panel" class="panel-in"></div>
+    <div class="inline"><button class="btn btn-ghost" id="back" disabled>Retour</button><button class="btn btn-primary" id="next">Continuer</button></div>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="demo-h"><h2>Résultats</h2><p>Pas de cadre : une liste, un cercle, un survol pêche. Le score a toujours un mot.</p></div>
+  <div class="rows">
+    <div class="row"><div class="inline" style="gap:20px;flex-wrap:nowrap"><span class="orb">A</span><div><div class="row-title">Chargé de marketing produit</div><div class="row-meta"><span>Atelier Nord</span><span>Lyon</span><span>6 mois</span></div></div></div>
+      <div class="row-side"><span class="score"><span class="pebbles"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><i class="on" style="--k:3"></i><i></i></span>Très proche</span><button class="btn btn-secondary btn-sm" data-why="w1">Pourquoi ?</button></div>
+      <div class="why" id="w1"><div><p>Trois compétences de votre CV correspondent : Excel, analyse de marché, SQL.</p></div></div></div>
+    <div class="row"><div class="inline" style="gap:20px;flex-wrap:nowrap"><span class="orb">M</span><div><div class="row-title">Assistant stratégie commerciale</div><div class="row-meta"><span>Maison Rive</span><span>Dijon</span><span>Alternance</span></div></div></div>
+      <div class="row-side"><span class="score"><span class="pebbles"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><i></i><i></i></span>Proche</span><button class="btn btn-secondary btn-sm" data-why="w2">Pourquoi ?</button></div>
+      <div class="why" id="w2"><div><p>Le poste demande du CRM, absent de votre CV. Le reste correspond.</p></div></div></div>
+    <div class="row"><div class="inline" style="gap:20px;flex-wrap:nowrap"><span class="orb">C</span><div><div class="row-title">Analyste junior données</div><div class="row-meta"><span>Cobalt</span><span>Paris</span><span>6 mois</span></div></div></div>
+      <div class="row-side"><span class="score"><span class="pebbles"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i></i><i></i><i></i></span>À explorer</span><button class="btn btn-secondary btn-sm" data-why="w3">Pourquoi ?</button></div>
+      <div class="why" id="w3"><div><p>Python et statistiques sont demandés ; votre CV mentionne surtout Excel.</p></div></div></div>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="demo-h"><h2>Retours</h2><p>Bandeaux plats, notification, attente qui respire.</p></div>
+  <div class="stack">
+    <div class="alert">Votre CV est lu sur cet appareil et n'est jamais enregistré en fichier.</div>
+    <div class="alert alert-success">Profil enregistré.</div>
+    <div class="alert alert-warning">Votre compte sera supprimé dans 30 jours sans connexion.</div>
+    <div class="alert alert-danger">Le fichier dépasse 5 Mo. Choisissez un PDF plus léger.</div>
+  </div>
+  <div class="inline"><button class="btn btn-secondary" id="toast">Afficher une notification</button><span class="loader" aria-label="Chargement"></span><span class="skeleton" style="width:160px"></span></div>
+  <div class="inline"><span class="tag">À vérifier</span><span class="tag tag-neutral">Brouillon</span><span class="tag tag-success">Prêt</span><span class="tag tag-danger">Expiré</span></div>
+  <div class="card card-tile inline" style="gap:24px"><svg class="done-mark" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><path d="M24 37l8 8 16-18"/></svg><div><h3>Candidature enregistrée</h3><p>Retrouvez-la dans votre liste.</p></div></div>
+</section>
+
+<section class="demo">
+  <div class="demo-h"><h2>Illustration d'onboarding</h2><p>La seule conservée, sur l'écran de confidentialité.</p></div>
+  <div class="illus"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-label="Un CV dont le nom et la photo sont masqués, protégé par un bouclier"><g transform="translate(96 30) rotate(-3)"><rect x="0" y="0" width="196" height="250" rx="16" fill="#fff" stroke="#E7E4DF" stroke-width="2" /><circle cx="46" cy="50" r="22" fill="#1C1C1E"/><rect x="84" y="34" width="92" height="14" rx="7.0" fill="#1C1C1E"/><rect x="84" y="58" width="62" height="12" rx="6.0" fill="#1C1C1E"/><rect x="26" y="104" width="66" height="12" rx="6.0" fill="#FF6B1A"/><rect x="26" y="130" width="144" height="9" rx="4.5" fill="#E7E4DF"/><rect x="26" y="150" width="120" height="9" rx="4.5" fill="#E7E4DF"/><rect x="26" y="170" width="134" height="9" rx="4.5" fill="#E7E4DF"/><rect x="26" y="204" width="66" height="12" rx="6.0" fill="#FF6B1A"/><rect x="26" y="228" width="110" height="9" rx="4.5" fill="#E7E4DF"/></g><g transform="translate(332 190)"><path d="M0 -50L46 -32V6C46 36 24 54 0 64C-24 54 -46 36 -46 6V-32Z" fill="#1C1C1E"/><path d="M-18 4L-4 18L22 -14" fill="none" stroke="#FF6B1A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+</div>
+</section>
+
+<div class="horizon" aria-hidden="true"><div class="sun"><i class="sun-glow"></i><div class="sun-top"><i class="sun-disc"></i></div><div class="sun-reflect"><i class="sun-disc"></i></div></div></div>
+<footer>Piste — design v5 « Hinode ». Avec « mouvement réduit », tout s'affiche directement, sans animation.</footer>
+</main>
+<script>
+const steps=[["Votre recherche","Stage ou alternance, et dans quelle ville ?"],["Vos secteurs","Choisissez ceux qui vous parlent. Vous pourrez changer."],["Votre CV","Il est lu ici, anonymisé, puis supprimé."]];
+let i=0;const panel=document.getElementById('panel'),dots=[...document.querySelectorAll('.stepper li')],back=document.getElementById('back'),next=document.getElementById('next');
+function show(){panel.className='panel-in';panel.innerHTML=`<h3>${steps[i][0]}</h3><p>${steps[i][1]}</p>`;
+dots.forEach((d,k)=>{k<i?d.setAttribute('data-done',''):d.removeAttribute('data-done');k===i?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current')});
+back.disabled=i===0;next.textContent=i===steps.length-1?'Terminer':'Continuer'}
+function go(n){if(n<0||n>=steps.length)return;panel.className='panel-out';setTimeout(()=>{i=n;void panel.offsetWidth;show()},180)}
+next.onclick=()=>{i===steps.length-1?(i=0,show()):go(i+1)};back.onclick=()=>go(i-1);show();
+document.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{const w=document.getElementById(b.dataset.why);const o=w.dataset.open==='true';w.dataset.open=!o;b.textContent=o?'Pourquoi ?':'Masquer'});
+document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true'));
+document.getElementById('toast').onclick=()=>{document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent='Préférences enregistrées';document.body.appendChild(t);setTimeout(()=>t.classList.add('is-out'),3000);setTimeout(()=>t.remove(),3300)};
+const tl=document.getElementById('tl');if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){tl.classList.add('is-in');o.disconnect()}},{threshold:.35}).observe(tl)}else{tl.classList.add('is-in')}
+</script>
+</body></html>

@@ -3,7 +3,7 @@ import { PreferencesForm } from "@/components/preferences-form";
 
 export default function PreferencesPage() {
   return (
-    <PageMain>
+    <PageMain wide>
       <PageTitle>Ma recherche</PageTitle>
       <PreferencesForm />
     </PageMain>

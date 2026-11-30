@@ -1,34 +1,35 @@
 import { cn } from "@/lib/utils";
 
-// Étapes : un galet par étape, reliés par des pointillés. Fait = encre, en cours = orange,
-// à venir = filet. Le texte de chaque étape est toujours visible (pas seulement la couleur).
-function Stepper({ steps, current, label }: { steps: string[]; current: number; label: string }) {
+// Étapes : un point par étape ; fait = encre, en cours = pilule orange, à venir = filet.
+// L'information n'est pas portée par la couleur seule : « Étape 2 sur 4 · Nom » est écrit en clair.
+function Stepper({
+  steps,
+  current,
+  label,
+  className,
+}: {
+  steps: string[];
+  current: number;
+  label: string;
+  className?: string;
+}) {
   return (
-    <ol aria-label={label} className="flex flex-wrap items-center gap-3 text-sm text-ink-soft">
-      {steps.map((name, index) => (
-        <li
-          key={name}
-          aria-current={index === current ? "step" : undefined}
-          className={cn("flex items-center gap-3", index === current && "font-medium text-ink")}
-        >
-          <span className="flex items-center gap-2">
-            <span
-              aria-hidden
-              className={cn(
-                "h-2 w-2.5 rounded-full",
-                index < current && "bg-ink",
-                index === current && "bg-orange-500",
-                index > current && "bg-line",
-              )}
-            />
-            {name}
-          </span>
-          {index < steps.length - 1 && (
-            <span aria-hidden className="w-6 border-t border-dotted border-input" />
-          )}
-        </li>
-      ))}
-    </ol>
+    <div className={cn("flex flex-wrap items-center gap-4", className)}>
+      <ol className="stepper" aria-label={label}>
+        {steps.map((name, index) => (
+          <li
+            key={name}
+            data-done={index < current ? "" : undefined}
+            aria-current={index === current ? "step" : undefined}
+          >
+            <span className="sr-only">{name}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="text-sm text-ink-soft">
+        Étape {current + 1} sur {steps.length} · {steps[current]}
+      </p>
+    </div>
   );
 }
 

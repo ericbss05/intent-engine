@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
+import { Loading } from "@/components/ui/loading";
 import { Hint, Label } from "@/components/ui/label";
 import {
   checkFile,
@@ -31,11 +32,11 @@ function MaskedText({ text }: { text: string }) {
   return (
     <pre
       aria-label="Texte du CV tel qu'il serait envoyé, informations personnelles masquées"
-      className="max-h-96 overflow-auto whitespace-pre-wrap border border-line p-4 text-sm leading-relaxed"
+      className="max-h-96 overflow-auto whitespace-pre-wrap rounded-[var(--r-md)] bg-mist p-5 text-sm leading-relaxed"
     >
       {parts.map((part, i) =>
         /^\[[A-Z_]+\]$/.test(part) ? (
-          <mark key={i} className="bg-transparent font-medium text-orange-500 underline">
+          <mark key={i} className="bg-transparent font-medium text-orange-text underline">
             {part}
           </mark>
         ) : (
@@ -72,8 +73,8 @@ export function AnonymizationPreview() {
   const found = preview ? Object.entries(preview.counts).filter(([, n]) => n > 0) : [];
 
   return (
-    <section className="flex flex-col gap-3 border-t border-line pt-6">
-      <h2 className="text-xl">Voici ce qui serait envoyé à une IA</h2>
+    <section className="card flex flex-col gap-4">
+      <h2>Voici ce qui serait envoyé à une IA</h2>
       <Hint>
         Aperçu seulement : rien n&apos;est envoyé, rien n&apos;est enregistré. Le masquage réduit le
         risque mais ne le supprime pas : relisez, des informations peuvent rester (par exemple un
@@ -86,10 +87,10 @@ export function AnonymizationPreview() {
         type="file"
         accept="application/pdf,.pdf"
         disabled={busy}
-        className="h-auto py-2"
+        className="h-auto py-3 file:mr-4 file:rounded-full file:border-0 file:bg-mist file:px-4 file:py-2 file:text-sm file:font-medium file:text-ink"
         onChange={(e) => void onFile(e.target.files?.[0])}
       />
-      {busy ? <p role="status">Masquage en cours…</p> : null}
+      {busy ? <Loading className="text-ink">Masquage en cours…</Loading> : null}
       {error ? (
         <Alert variant="danger" role="alert">
           {error}

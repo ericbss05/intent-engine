@@ -1,30 +1,40 @@
-/* Piste — tokens v3 : blanc, minimal, Inter.
-   Copie de docs/design/tokens.css, adaptée : (1) la police vient de next/font (voir layout.tsx et
-   globals.css), (2) les règles sur html/h1/p et prefers-reduced-motion sont dans globals.css,
-   car du CSS hors « layer » écraserait les classes Tailwind. */
+/* Piste — tokens v5 « Hinode ». Copie de docs/design/v5/tokens.css, adaptée :
+   (1) Cormorant vient de next/font (variable --font-cormorant, voir layout.tsx) ;
+   (2) cinq valeurs qui étaient écrites en dur dans components.css du pack ont maintenant un nom
+       (--white, --ink-hover, --mist-hover, --tile-hover, --pebble-ring), pour que les composants
+       n'aient aucun hexadécimal : tout passe par les tokens ;
+   (3) les règles sur html/h1/p sont dans globals.css (@layer base), sinon du CSS hors « layer »
+       écraserait les classes Tailwind. Le test tests/contrast.test.ts lit CE fichier. */
 
 :root {
-  /* Neutres */
-  --ink: #141414;
-  --ink-soft: #6b665f; /* texte secondaire (5.7:1 sur blanc) */
-  --bg: #ffffff;
-  --bg-subtle: #f7f6f4; /* aplats très rares */
-  --line: #e5e3df; /* filet décoratif */
-  --border-input: #8f8981; /* contour des champs (3.5:1, WCAG 1.4.11) */
+  /* Surfaces & encre */
+  --paper: #fafafc;
+  --surface: #ffffff;
+  --tile: #ffefe0;
+  --mist: #f3f2f6;
+  --line: #ebe9ef;
+  --ink: #1c1c1e;
+  --ink-soft: #6e6e73;
+  --border-input: #8e8e93;
+  --white: #ffffff;
 
-  /* Orange : détails uniquement */
+  /* États au survol (pack : valeurs en dur) */
+  --ink-hover: #3a3a3d;
+  --mist-hover: #ebeaef;
+  --tile-hover: #ffe6cf;
+  --pebble-ring: #d8d4ce;
+
+  /* Orange. Texte : jamais de blanc dessus (2,85:1). --orange-text pour le petit texte,
+     --orange-600 pour les grands titres seulement. */
   --orange-50: #fff6ec;
   --orange-100: #ffe9d2;
   --orange-200: #ffd3ad;
-  --orange-300: #ffb57a; /* surlignage */
+  --orange-300: #ffb57a;
   --orange-400: #ff9345;
-  --orange-500: #ff6b1a; /* Braise : points, galets, repères */
+  --orange-500: #ff6b1a;
   --orange-600: #e8530a;
-  --orange-700: #b83f06; /* Rouille : seul orange autorisé pour du texte */
-  --orange-800: #8a2f05;
-  --orange-900: #571d03;
+  --orange-text: #b83f06;
 
-  /* Sémantiques */
   --success: #1f7a4d;
   --success-bg: #e3f4ea;
   --danger: #b3261e;
@@ -32,25 +42,32 @@
   --warning: #7a4f00;
   --warning-bg: #fff1c9;
 
-  /* Typo */
-  --text-xs: 0.75rem; /* 12 */
-  --text-sm: 0.875rem; /* 14 */
-  --text-base: 1rem; /* 16 */
-  --text-lg: 1.125rem; /* 18 */
-  --text-xl: 1.25rem; /* 20 */
-  --text-2xl: 1.5rem; /* 24 */
-  --text-3xl: 2rem; /* 32 */
-  --text-4xl: 2.75rem; /* 44 */
-  --text-5xl: 4rem; /* 64 */
-  --tracking-tight: -0.022em;
-  --tracking-display: -0.035em;
+  /* Typographie */
+  --font-serif:
+    var(--font-cormorant), "Cormorant", "Cormorant Garamond", "Didot", "Bodoni 72", Georgia,
+    "Times New Roman", serif;
+  --font-sans:
+    "Helvetica Neue", Helvetica, "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Arial, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 3.75rem;
+  --text-4xl: 6.5rem;
+  --leading-body: 1.7;
+  --tracking-display: -0.025em;
 
-  /* Rayons */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-pill: 999px;
+  /* Formes */
+  --r-tile: 28px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-pill: 999px;
+  --r-lg: var(--r-tile);
+  --r-xl: var(--r-tile);
 
-  /* Espacement (base 4) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -60,35 +77,41 @@
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
+  --space-32: 128px;
 
-  --focus: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --duration: 160ms;
+  /* Ombres : presque absentes (curseur du segment, interrupteur, notification, champ actif). */
+  --shadow-rgb: 28 28 30;
+  --sh-1: 0 1px 1px rgb(var(--shadow-rgb) / 0.03), 0 6px 16px -10px rgb(var(--shadow-rgb) / 0.12);
+  --sh-2: 0 1px 2px rgb(var(--shadow-rgb) / 0.04), 0 14px 30px -14px rgb(var(--shadow-rgb) / 0.18);
+  --sh-3: 0 2px 4px rgb(var(--shadow-rgb) / 0.04), 0 28px 60px -22px rgb(var(--shadow-rgb) / 0.26);
 
-  /* Mapping shadcn/ui (HSL non utilisé : valeurs directes) */
-  --background: var(--bg);
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --t-fast: 140ms;
+  --t-base: 240ms;
+  --t-slow: 420ms;
+  --t-long: 700ms;
+  --t-sun: 2200ms;
+
+  /* Correspondance shadcn / Tailwind 4 */
+  --background: var(--paper);
   --foreground: var(--ink);
-  --muted: var(--bg-subtle);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --muted: var(--mist);
   --muted-foreground: var(--ink-soft);
   --border: var(--line);
   --input: var(--border-input);
   --ring: var(--ink);
   --primary: var(--ink);
-  --primary-foreground: #fff;
-  --accent: var(--orange-100);
+  --primary-foreground: var(--white);
+  --secondary: var(--tile);
+  --secondary-foreground: var(--ink);
+  --accent: var(--orange-50);
   --accent-foreground: var(--ink);
   --destructive: var(--danger);
-  --radius: var(--radius-sm);
-}
-
-.dark {
-  --ink: #f5f4f2;
-  --ink-soft: #a8a39b;
-  --bg: #121212;
-  --bg-subtle: #1a1a1a;
-  --line: #2a2a2a;
-  --border-input: #7a756e;
-  --focus: 0 0 0 2px #121212, 0 0 0 4px #f5f4f2;
-  --primary: #f5f4f2;
-  --primary-foreground: #141414;
+  --radius: var(--r-md);
 }

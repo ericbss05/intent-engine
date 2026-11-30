@@ -1,28 +1,33 @@
-import { Suspense } from "react";
-
 import { BackendStatus } from "@/components/backend-status";
-import { PageMain } from "@/components/page";
-import { SiteHeader } from "@/components/site-header";
-import { Illustration } from "@/components/ui/illustration";
+import { Sun } from "@/components/ui/sun";
 
+// Accueil : l'unique entrée animée de l'application (titre ligne par ligne, puis lever du soleil).
+// Les lignes du titre sont des <span> animés par .hero5-title ; --d règle le décalage de chacune.
 export default function Home() {
   return (
-    <>
-      <Suspense fallback={<div className="h-16" />}>
-        <SiteHeader />
-      </Suspense>
-
-      <PageMain className="min-h-[calc(100dvh-4rem)] items-center justify-center gap-6 py-16 text-center sm:py-24">
-        <Illustration name="bienvenue" className="mx-auto w-full max-w-sm" />
-        <h1 className="text-balance text-[2.75rem] leading-[1.1] tracking-[-0.035em] sm:text-6xl">
-          Trouve ta piste de <span className="marker">stage</span>.
+    <main className="mx-auto w-full max-w-5xl flex-1 px-6">
+      <div className="hero5">
+        <h1 className="hero5-title">
+          <span className="sans" style={{ "--d": 1 } as React.CSSProperties}>
+            Trouvez
+          </span>
+          <span className="serif" style={{ "--d": 2 } as React.CSSProperties}>
+            votre place
+          </span>
         </h1>
-        <p className="max-w-prose text-balance text-ink-soft">
-          Aide à la recherche de stage et d&apos;alternance. Le service est en cours de
-          construction.
-        </p>
-        <BackendStatus />
-      </PageMain>
-    </>
+        <div className="hero5-copy grid gap-4" style={{ "--d": 4 } as React.CSSProperties}>
+          <p>
+            Piste vous aide à préparer votre recherche de stage ou d&apos;alternance. Le service est
+            en cours de construction : vous pouvez déjà créer votre compte, indiquer votre recherche
+            et préparer votre profil à partir de votre CV.
+          </p>
+          <BackendStatus />
+        </div>
+        <div className="hero5-vert vertical" style={{ "--d": 5 } as React.CSSProperties}>
+          Stage · alternance
+        </div>
+        <Sun />
+      </div>
+    </main>
   );
 }

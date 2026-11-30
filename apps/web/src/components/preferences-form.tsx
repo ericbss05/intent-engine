@@ -9,10 +9,11 @@ import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { ErrorState } from "@/components/error-state";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Radio } from "@/components/ui/checkbox";
+import { Tile, Tiles } from "@/components/ui/tile";
+import { Chip, Chips } from "@/components/ui/chip";
 import { Icon } from "@/components/ui/icon";
-import { Illustration } from "@/components/ui/illustration";
 import { Input } from "@/components/ui/input";
+import { Loading } from "@/components/ui/loading";
 import { FieldError, Hint, Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Stepper } from "@/components/ui/stepper";
@@ -87,14 +88,7 @@ function Panel({
       className={active ? "flex flex-col gap-8" : "hidden"}
     >
       <div className="flex flex-col gap-1.5">
-        <p className="text-sm text-ink-soft">
-          Étape {index + 1} sur {STEPS.length}
-        </p>
-        <h2
-          id={`step-${step.id}`}
-          tabIndex={-1}
-          className="text-2xl font-semibold tracking-tight outline-none"
-        >
+        <h2 id={`step-${step.id}`} tabIndex={-1} className="outline-none">
           {step.label}
         </h2>
         <p className="text-sm text-ink-soft">{step.description}</p>
@@ -104,29 +98,12 @@ function Panel({
   );
 }
 
-// Pastille à cocher (choix multiples). La case native est masquée mais reste focusable au clavier :
-// l'état coché se voit au contour noir, au fond orange très clair et au petit point orange.
-function Chip({ input, children }: { input: ReactNode; children: ReactNode }) {
-  return (
-    <label className="group/opt inline-flex cursor-pointer items-center gap-2 rounded-full border border-line px-4 py-2 text-sm transition-colors hover:bg-[var(--bg-subtle)] has-[:checked]:border-[var(--ink)] has-[:checked]:bg-[var(--orange-50)] has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--ink)]">
-      {input}
-      <span
-        aria-hidden="true"
-        className="size-1.5 rounded-full bg-transparent group-has-[:checked]/opt:bg-[var(--orange-500)]"
-      />
-      {children}
-    </label>
-  );
-}
-
 // Une ligne du récapitulatif.
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-1 border-b border-line py-3.5 last:border-b-0">
-      <dt className="text-xs text-ink-soft">{label}</dt>
-      <dd className={value ? "text-sm font-medium" : "text-sm text-ink-soft"}>
-        {value || "À compléter"}
-      </dd>
+    <div className="flex flex-col gap-0.5 py-2">
+      <dt className="text-xs">{label}</dt>
+      <dd className="text-sm font-medium">{value || "À compléter"}</dd>
     </div>
   );
 }
@@ -216,12 +193,7 @@ export function PreferencesForm() {
     setSave(result?.ok ? "saved" : "error");
   }
 
-  if (load === "loading")
-    return (
-      <p role="status" className="text-ink-soft">
-        Chargement…
-      </p>
-    );
+  if (load === "loading") return <Loading />;
   if (load === "error") {
     return <ErrorState>Impossible de charger le questionnaire pour le moment.</ErrorState>;
   }
@@ -295,21 +267,20 @@ export function PreferencesForm() {
             <Panel index={0} current={step}>
               <fieldset className="flex flex-col gap-3">
                 <legend className="mb-3 text-sm font-medium">Type de contrat</legend>
-                <div className="grid grid-cols-2 gap-3">
+                <Tiles>
                   {CONTRACT_TYPES.map((c) => (
-                    <label
+                    <Tile
                       key={c.value}
-                      className="flex h-14 min-w-0 cursor-pointer items-center gap-3 rounded-lg border border-line px-4 text-[0.9375rem] transition-colors hover:bg-[var(--bg-subtle)] has-[:checked]:border-[var(--ink)] has-[:checked]:bg-[var(--orange-50)]"
-                    >
-                      <Radio value={c.value} className="mt-0" {...register("contract_type")} />
-                      {c.label}
-                    </label>
+                      value={c.value}
+                      title={c.label}
+                      {...register("contract_type")}
+                    />
                   ))}
-                </div>
+                </Tiles>
                 <FieldError message={errors.contract_type?.message} />
               </fieldset>
 
-              <div className="flex flex-col gap-2">
+              <div className="field">
                 <Label htmlFor="duration">Durée (en mois)</Label>
                 <Input
                   id="duration"
@@ -320,7 +291,7 @@ export function PreferencesForm() {
                 <FieldError message={errors.duration_months?.message} />
               </div>
 
-              <div className="flex flex-col gap-2">
+              <div className="field">
                 <Label htmlFor="role">Métier visé</Label>
                 <Input
                   id="role"
@@ -335,30 +306,21 @@ export function PreferencesForm() {
               <fieldset className="flex flex-col gap-4">
                 <legend className="sr-only">Secteurs ({MAX_SECTORS} maximum)</legend>
                 <p aria-live="polite" className="flex items-center gap-2 text-sm text-ink-soft">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 rounded-full bg-[var(--orange-500)]"
-                  />
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-orange-500" />
                   {selectedSectors.length} sur {MAX_SECTORS}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <Chips>
                   {sectors.map((s) => (
                     <Chip
                       key={s.id}
-                      input={
-                        <input
-                          type="checkbox"
-                          value={s.id}
-                          className="sr-only"
-                          disabled={atLimit && !selectedSectors.includes(String(s.id))}
-                          {...register("sectors")}
-                        />
-                      }
+                      value={s.id}
+                      disabled={atLimit && !selectedSectors.includes(String(s.id))}
+                      {...register("sectors")}
                     >
                       {s.label}
                     </Chip>
                   ))}
-                </div>
+                </Chips>
                 <FieldError message={errors.sectors?.message} />
               </fieldset>
             </Panel>
@@ -367,11 +329,11 @@ export function PreferencesForm() {
               <fieldset className="flex flex-col gap-2">
                 <legend className="sr-only">Zone de recherche</legend>
                 <div className="grid gap-6 sm:grid-cols-2">
-                  <div className="flex flex-col gap-2">
+                  <div className="field">
                     <Label htmlFor="location">Code postal ou département</Label>
                     <Input id="location" placeholder="75011 ou 75" {...register("zone_location")} />
                   </div>
-                  <div className="flex flex-col gap-2">
+                  <div className="field">
                     <Label htmlFor="radius">Rayon</Label>
                     <Select id="radius" {...register("zone_radius_km")}>
                       {RADIUS_OPTIONS.map((r) => (
@@ -391,23 +353,13 @@ export function PreferencesForm() {
             <Panel index={3} current={step}>
               <fieldset className="flex flex-col gap-3">
                 <legend className="mb-3 text-sm font-medium">Taille d&apos;entreprise</legend>
-                <div className="flex flex-wrap gap-2">
+                <Chips>
                   {COMPANY_SIZES.map((c) => (
-                    <Chip
-                      key={c.value}
-                      input={
-                        <input
-                          type="checkbox"
-                          value={c.value}
-                          className="sr-only"
-                          {...register("company_size")}
-                        />
-                      }
-                    >
+                    <Chip key={c.value} value={c.value} {...register("company_size")}>
                       {c.label}
                     </Chip>
                   ))}
-                </div>
+                </Chips>
                 <FieldError message={errors.company_size?.message} />
               </fieldset>
 
@@ -416,27 +368,17 @@ export function PreferencesForm() {
                   Ce qui compte le plus{" "}
                   <span className="font-normal text-ink-soft">(facultatif)</span>
                 </legend>
-                <div className="flex flex-wrap gap-2">
+                <Chips>
                   {PRIORITIES.map((p) => (
-                    <Chip
-                      key={p.value}
-                      input={
-                        <input
-                          type="checkbox"
-                          value={p.value}
-                          className="sr-only"
-                          {...register("priorities")}
-                        />
-                      }
-                    >
+                    <Chip key={p.value} value={p.value} {...register("priorities")}>
                       {p.label}
                     </Chip>
                   ))}
-                </div>
+                </Chips>
                 <FieldError message={errors.priorities?.message} />
               </fieldset>
 
-              <div className="flex flex-col gap-2">
+              <div className="field">
                 <Label htmlFor="excluded">
                   Entreprises déjà contactées{" "}
                   <span className="font-normal text-ink-soft">(facultatif)</span>
@@ -452,12 +394,9 @@ export function PreferencesForm() {
           </div>
 
           {save === "saved" && (
-            <div className="flex items-center gap-4">
-              <Illustration name="succes" className="w-28 shrink-0" />
-              <Alert variant="success" role="status">
-                Préférences enregistrées.
-              </Alert>
-            </div>
+            <Alert variant="success" role="status">
+              Préférences enregistrées.
+            </Alert>
           )}
           {save === "error" && (
             <Alert variant="danger" role="alert">
@@ -465,12 +404,9 @@ export function PreferencesForm() {
             </Alert>
           )}
 
-          <div className="flex items-center justify-between gap-4 border-t border-line pt-6">
+          <div className="flex items-center justify-between gap-4 pt-4">
             {step === 0 ? (
-              <Link
-                href="/account"
-                className="whitespace-nowrap text-sm text-ink-soft underline decoration-orange-500 decoration-2 underline-offset-4 hover:text-[var(--ink)]"
-              >
+              <Link href="/account" className="link whitespace-nowrap text-sm">
                 Retour à mon compte
               </Link>
             ) : (
@@ -498,13 +434,10 @@ export function PreferencesForm() {
         </form>
 
         {/* Récapitulatif en direct (masqué sur petit écran) */}
-        <aside className="hidden h-fit rounded-xl bg-[var(--bg-subtle)] p-6 @4xl:sticky @4xl:top-8 @4xl:block">
-          <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--orange-500)]" />
-            Ma recherche en bref
-          </h2>
-          <p className="mt-1 text-sm text-ink-soft">Mis à jour pendant que vous répondez.</p>
-          <dl className="mt-4">
+        <aside className="panel-orange hidden h-fit @4xl:sticky @4xl:top-8 @4xl:grid">
+          <h2>Ma recherche en bref</h2>
+          <small>Mis à jour pendant que vous répondez.</small>
+          <dl>
             {summary.map((r) => (
               <SummaryRow key={r.label} label={r.label} value={r.value} />
             ))}

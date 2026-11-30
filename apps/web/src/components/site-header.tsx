@@ -4,14 +4,16 @@ import Link from "next/link";
 
 import { NavLink } from "@/components/nav-link";
 
+// En-tête unique, posé dans le layout racine : marque à gauche, liens à droite, menu du compte
+// tout à droite. Le style (.nav : point orange sous le lien survolé ou courant) vient de components.css.
 export function SiteHeader() {
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between px-6">
-        <Link href="/" aria-label="Piste, accueil">
+    <header className="mx-auto w-full max-w-5xl px-6">
+      <div className="nav">
+        <Link href="/" className="brand" aria-label="Piste, accueil">
           <Image src="/brand/logo/piste-lockup.svg" alt="" width={112} height={28} priority />
         </Link>
-        <nav className="flex items-center gap-5 sm:gap-8">
+        <nav aria-label="Principale" className="flex items-center gap-5 sm:gap-8">
           <Show when="signed-in">
             <NavLink href="/cv">Mon CV</NavLink>
             <NavLink href="/account">Mon compte</NavLink>
