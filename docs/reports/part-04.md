@@ -34,7 +34,7 @@ R1 (rien stocké : test base + logs), R5 (logs sans donnée personnelle), R9 (ja
 ## Limites connues et risques
 - **Jeux synthétiques, n = 8** : intervalles de confiance larges ; le contrôle sur 3–5 vrais CV de volontaires reste à faire.
 - Tiers sans mot-indice dans les lignes d'expérience, noms rares/étrangers, villes rares : voir ADR 0016.
-- **Image Docker : 1,65 Go** (651 Mo avant). Le `.venv` n'augmente que de ≈ 390 Mo (541 Mo) ; la couche `uv sync` pèse 1,04 Go (probablement bytecode compilé + cache : **non investigué**, ma prévision « +400–500 Mo » était fausse pour l'image totale). Avec le modèle chargé, démarrage ≈ 5,9 s dans le conteneur (seuil 10 s).
+- **Image Docker** : 1,65 Go au premier build, dont 452 Mo de cache de téléchargement de `uv` resté dans la couche (aucune dépendance GPU : pas de torch, nvidia, cuda ni triton). Corrigé par `UV_NO_CACHE=1` : **1,02 Go** (contre 651 Mo avant la partie 4 ; `.venv` 541 Mo dont spaCy 134, modèle 63, phonenumbers 46, numpy 67). Démarrage avec modèle : 3,3–4,4 s sur 10 lancements locaux, 3,8–4,4 s dans Docker.
 - Mémoire ≈ 417 Mo (seuil 800 Mo, à aligner sur l'hébergeur final, inconnu).
 - Le délai est coopératif (une regex lancée ne s'interrompt pas).
 - La comparaison sm/md n'a pas été refaite après la modification des règles.
