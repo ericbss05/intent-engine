@@ -1,0 +1,64 @@
+/* Piste — tokens v5 « Hinode » (soleil levant) : blanc cassé, orange, serif fine + sans neutre. */
+:root {
+  /* Surfaces & encre (relevés sur les références) */
+  --paper:#fafafc; --surface:#ffffff; --tile:#ffefe0; --mist:#f3f2f6; --line:#ebe9ef;
+  --ink:#1c1c1e; --ink-soft:#6e6e73; --border-input:#8e8e93;
+
+  /* Orange (identique à la v4) */
+  --orange-50:#fff6ec; --orange-100:#ffe9d2; --orange-200:#ffd3ad; --orange-300:#ffb57a; --orange-400:#ff9345;
+  --orange-500:#ff6b1a; --orange-600:#e8530a;
+  --orange-text:#b83f06;          /* orange lisible en petit texte : 5,0:1 sur la tuile */
+
+  --success:#1f7a4d; --success-bg:#e3f4ea; --danger:#b3261e; --danger-bg:#fde8e6; --warning:#7a4f00; --warning-bg:#fff1c9;
+
+  /* Typographie : un serif fin à fort contraste (titres) + une sans neutre (tout le reste) */
+  --font-serif:"Cormorant","Cormorant Garamond","Didot","Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;
+  --font-sans:"Helvetica Neue",Helvetica,"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --text-xs:.8125rem; --text-sm:.875rem; --text-base:1rem; --text-lg:1.1875rem; --text-xl:1.75rem; --text-2xl:2.5rem; --text-3xl:3.75rem; --text-4xl:6.5rem;
+  --leading-body:1.7; --tracking-display:-0.025em;
+
+  /* Formes : grands arrondis partout, pilules, cercles */
+  --r-tile:28px; --r-sm:14px; --r-md:20px; --r-pill:999px;
+  --r-lg:var(--r-tile); --r-xl:var(--r-tile);
+
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px; --space-24:96px; --space-32:128px;
+
+  /* Ombres : presque absentes. Le seul vrai « relief » est le halo du soleil. */
+  --shadow-rgb:28 28 30;
+  --sh-1:0 1px 1px rgb(var(--shadow-rgb)/.03),0 6px 16px -10px rgb(var(--shadow-rgb)/.12);
+  --sh-2:0 1px 2px rgb(var(--shadow-rgb)/.04),0 14px 30px -14px rgb(var(--shadow-rgb)/.18);
+  --sh-3:0 2px 4px rgb(var(--shadow-rgb)/.04),0 28px 60px -22px rgb(var(--shadow-rgb)/.26);
+  --glow:0 0 80px 10px rgb(255 147 69/.35);
+
+  --ease-out:cubic-bezier(.22,.8,.24,1); --ease-inout:cubic-bezier(.65,0,.35,1); --ease-spring:cubic-bezier(.34,1.45,.64,1);
+  --t-fast:140ms; --t-base:240ms; --t-slow:420ms; --t-long:700ms; --t-sun:2200ms;
+
+  /* Correspondance shadcn / Tailwind 4 */
+  --background:var(--paper); --foreground:var(--ink); --card:var(--surface); --card-foreground:var(--ink);
+  --popover:var(--surface); --popover-foreground:var(--ink); --muted:var(--mist); --muted-foreground:var(--ink-soft);
+  --border:var(--line); --input:var(--border-input); --ring:var(--ink); --primary:var(--ink); --primary-foreground:#fff;
+  --secondary:var(--tile); --secondary-foreground:var(--ink); --accent:var(--orange-50); --accent-foreground:var(--ink);
+  --destructive:var(--danger); --radius:var(--r-md);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{font-family:var(--font-sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;line-height:var(--leading-body);font-size:var(--text-base)}
+::selection{background:var(--orange-100)}
+h1,h2,h3{margin:0;font-weight:400;letter-spacing:var(--tracking-display)}
+h1{font-size:clamp(3.25rem,10vw,var(--text-4xl));line-height:.95}
+h2{font-size:var(--text-xl);line-height:1.15;font-family:var(--font-serif);font-weight:500}
+h3{font-size:var(--text-lg);font-weight:500;line-height:1.3}
+p{margin:0;max-width:56ch}
+
+/* Titre mixte : une ligne en serif, une ligne en sans — la signature du système */
+.serif{font-family:var(--font-serif);font-weight:400;letter-spacing:-.03em}
+.sans{font-family:var(--font-sans);font-weight:400}
+.orange{color:var(--orange-600)}               /* grands titres seulement (≥ 24 px) : 3,6:1 */
+.vertical{writing-mode:vertical-rl;font-size:var(--text-xs);letter-spacing:.04em;color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* Mode sombre : non défini en v5. */
