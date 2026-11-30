@@ -52,7 +52,11 @@ afterEach(() => {
 });
 
 async function toAiStep() {
-  fireEvent.click(await screen.findByRole("button", { name: /J'ai lu cette information/ }));
+  // Le bouton reste désactivé tant que le texte n'est pas lu jusqu'en bas (dans jsdom, sans mise en
+  // page, c'est immédiat mais asynchrone) : on attend qu'il soit actif avant de cliquer.
+  const read = await screen.findByRole("button", { name: /J'ai lu cette information/ });
+  await waitFor(() => expect((read as HTMLButtonElement).disabled).toBe(false));
+  fireEvent.click(read);
   const button = screen.getByRole("button", { name: "Continuer" }) as HTMLButtonElement;
   expect(button.disabled).toBe(true); // 18+ obligatoire
   fireEvent.click(screen.getByRole("checkbox"));

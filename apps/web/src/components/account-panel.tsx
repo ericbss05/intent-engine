@@ -8,7 +8,10 @@ import Link from "next/link";
 
 import { AiConsentPanel } from "@/components/ai-consent-panel";
 import { DeleteAccountButton } from "@/components/delete-account-button";
+import { ErrorState } from "@/components/error-state";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { exportMyData, getMe, type Me } from "@/lib/account-api";
 
 type State = { kind: "loading" } | { kind: "error" } | { kind: "ready"; me: Me };
@@ -56,39 +59,44 @@ export function AccountPanel() {
     URL.revokeObjectURL(url);
   }
 
-  if (state.kind === "loading") return <p role="status">Chargement…</p>;
-  if (state.kind === "error") {
+  if (state.kind === "loading")
     return (
-      <p role="alert" className="text-destructive">
-        Impossible de charger votre compte pour le moment.
+      <p role="status" className="text-ink-soft">
+        Chargement…
       </p>
     );
+  if (state.kind === "error") {
+    return <ErrorState>Impossible de charger votre compte pour le moment.</ErrorState>;
   }
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-12">
       <p>
         Compte actif.{" "}
-        <Link href="/preferences" className="underline">
+        <Link
+          href="/preferences"
+          className="underline decoration-orange-500 decoration-2 underline-offset-4"
+        >
           Modifier ma recherche
         </Link>
       </p>
       <AiConsentPanel />
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-medium">Mes données</h2>
-        <p className="text-sm text-muted-foreground">
+      <section className="flex flex-col gap-3 border-t border-line pt-8">
+        <h2 className="text-2xl">Mes données</h2>
+        <p className="text-sm text-ink-soft">
           Téléchargez toutes les données que nous conservons sur vous (format JSON).
         </p>
-        <Button variant="outline" onClick={onExport} className="self-start">
+        <Button variant="secondary" onClick={onExport} className="self-start">
+          <Icon name="download" className="size-4" />
           Exporter mes données
         </Button>
         {exportError && (
-          <p role="alert" className="text-sm text-destructive">
+          <Alert variant="danger" role="alert">
             L&apos;export a échoué. Réessayez.
-          </p>
+          </Alert>
         )}
       </section>
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-medium">Supprimer mon compte</h2>
+      <section className="flex flex-col gap-3 border-t border-line pt-8">
+        <h2 className="text-2xl">Supprimer mon compte</h2>
         <DeleteAccountButton />
       </section>
     </div>

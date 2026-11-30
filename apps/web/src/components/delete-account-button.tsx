@@ -3,7 +3,9 @@
 import { useAuth, useClerk } from "@clerk/nextjs";
 import { useState } from "react";
 
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { deleteMyAccount } from "@/lib/account-api";
 
 // Deux clics volontaires : la suppression est définitive.
@@ -39,13 +41,14 @@ export function DeleteAccountButton({ label = "Supprimer mon compte" }: { label?
 
   if (!confirming) {
     return (
-      <Button variant="destructive" onClick={() => setConfirming(true)}>
+      <Button variant="destructive" className="self-start" onClick={() => setConfirming(true)}>
+        <Icon name="trash" className="size-4" />
         {label}
       </Button>
     );
   }
   return (
-    <div className="flex flex-col gap-2" role="alertdialog" aria-label="Confirmer la suppression">
+    <div className="flex flex-col gap-3" role="alertdialog" aria-label="Confirmer la suppression">
       <p className="text-sm">
         Cette action supprime définitivement votre compte et toutes vos données. Elle est
         irréversible.
@@ -54,14 +57,14 @@ export function DeleteAccountButton({ label = "Supprimer mon compte" }: { label?
         <Button variant="destructive" disabled={busy} onClick={onConfirm}>
           Oui, tout supprimer
         </Button>
-        <Button variant="outline" disabled={busy} onClick={() => setConfirming(false)}>
+        <Button variant="secondary" disabled={busy} onClick={() => setConfirming(false)}>
           Annuler
         </Button>
       </div>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <Alert variant="danger" role="alert">
           {error}
-        </p>
+        </Alert>
       )}
     </div>
   );

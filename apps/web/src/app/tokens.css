@@ -1,0 +1,94 @@
+/* Piste — tokens v3 : blanc, minimal, Inter.
+   Copie de docs/design/tokens.css, adaptée : (1) la police vient de next/font (voir layout.tsx et
+   globals.css), (2) les règles sur html/h1/p et prefers-reduced-motion sont dans globals.css,
+   car du CSS hors « layer » écraserait les classes Tailwind. */
+
+:root {
+  /* Neutres */
+  --ink: #141414;
+  --ink-soft: #6b665f; /* texte secondaire (5.7:1 sur blanc) */
+  --bg: #ffffff;
+  --bg-subtle: #f7f6f4; /* aplats très rares */
+  --line: #e5e3df; /* filet décoratif */
+  --border-input: #8f8981; /* contour des champs (3.5:1, WCAG 1.4.11) */
+
+  /* Orange : détails uniquement */
+  --orange-50: #fff6ec;
+  --orange-100: #ffe9d2;
+  --orange-200: #ffd3ad;
+  --orange-300: #ffb57a; /* surlignage */
+  --orange-400: #ff9345;
+  --orange-500: #ff6b1a; /* Braise : points, galets, repères */
+  --orange-600: #e8530a;
+  --orange-700: #b83f06; /* Rouille : seul orange autorisé pour du texte */
+  --orange-800: #8a2f05;
+  --orange-900: #571d03;
+
+  /* Sémantiques */
+  --success: #1f7a4d;
+  --success-bg: #e3f4ea;
+  --danger: #b3261e;
+  --danger-bg: #fde8e6;
+  --warning: #7a4f00;
+  --warning-bg: #fff1c9;
+
+  /* Typo */
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.875rem; /* 14 */
+  --text-base: 1rem; /* 16 */
+  --text-lg: 1.125rem; /* 18 */
+  --text-xl: 1.25rem; /* 20 */
+  --text-2xl: 1.5rem; /* 24 */
+  --text-3xl: 2rem; /* 32 */
+  --text-4xl: 2.75rem; /* 44 */
+  --text-5xl: 4rem; /* 64 */
+  --tracking-tight: -0.022em;
+  --tracking-display: -0.035em;
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* Espacement (base 4) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --focus: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 160ms;
+
+  /* Mapping shadcn/ui (HSL non utilisé : valeurs directes) */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --muted: var(--bg-subtle);
+  --muted-foreground: var(--ink-soft);
+  --border: var(--line);
+  --input: var(--border-input);
+  --ring: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #fff;
+  --accent: var(--orange-100);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --radius: var(--radius-sm);
+}
+
+.dark {
+  --ink: #f5f4f2;
+  --ink-soft: #a8a39b;
+  --bg: #121212;
+  --bg-subtle: #1a1a1a;
+  --line: #2a2a2a;
+  --border-input: #7a756e;
+  --focus: 0 0 0 2px #121212, 0 0 0 4px #f5f4f2;
+  --primary: #f5f4f2;
+  --primary-foreground: #141414;
+}

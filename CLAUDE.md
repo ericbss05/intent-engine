@@ -57,6 +57,7 @@ Le développement est découpé en **16 parties (0 à 15)**, validées une par u
 - Heure : toujours UTC en base ; conversion à l'affichage (Europe/Paris).
 - Commentaires : expliquer le **pourquoi** des choix non évidents, pas le quoi.
 - Dépendances : choisir des paquets maintenus ; **demander avant d'ajouter** une dépendance lourde ; figer via lockfile.
+- **Interface** : toute modification d'interface respecte `docs/design/DESIGN.md` (tokens, composants `components/ui/`, aucune ombre ni dégradé, un seul bouton plein par zone, orange limité à 2–5 touches par écran).
 
 ## 6. Règles RGPD non négociables (appliquées dans le code)
 
@@ -128,3 +129,14 @@ Demande (en listant 2–3 options, avantages/inconvénients, et ta recommandatio
 - [ ] `docs/reports/part-NN.md` écrit, avec « à savoir expliquer en entretien ».
 - [ ] ADR créés si décision structurante.
 - [ ] Plan mis à jour. **Attente de la validation de l'utilisateur.**
+
+## 14. Fin de partie
+
+Après `/finish-part N` (lint + tests verts, rapport écrit) :
+
+1. **Pousse la branche de travail** (`git push -u origin part-NN-nom`). Jamais `main`, jamais de `--force` (les permissions de `.claude/settings.json` les refusent de toute façon).
+2. **Ouvre la PR** avec `gh pr create` (base `main`) : titre en anglais (Conventional Commits), description en français reprenant le rapport `docs/reports/part-NN.md`.
+3. **Attends la CI** avec `gh pr checks --watch` (commande longue : lance-la en arrière-plan ou avec un délai, ne bloque pas la session).
+4. **Corrige les échecs** : lis les logs (`gh run view --log-failed`), corrige la cause réelle, commit, push, relance l'attente. **3 essais maximum**, puis **arrête-toi** et explique : ce qui échoue, ce que tu as essayé, ta piste suivante. Interdit de désactiver ou d'affaiblir un test pour faire passer la CI (§11).
+5. **Écris le compte rendu** final (ce qui est fait, état de la CI, limites, « à savoir expliquer en entretien ») avec **le lien de la PR**.
+6. **Ne fusionne jamais** (`gh pr merge` est interdit) : attends la validation explicite de l'utilisateur. Ne commence pas la partie N+1 (§3).
