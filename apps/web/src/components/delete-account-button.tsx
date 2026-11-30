@@ -41,7 +41,7 @@ export function DeleteAccountButton({ label = "Supprimer mon compte" }: { label?
 
   if (!confirming) {
     return (
-      <Button variant="destructive" className="self-start" onClick={() => setConfirming(true)}>
+      <Button variant="danger" className="self-start" onClick={() => setConfirming(true)}>
         <Icon name="trash" className="size-4" />
         {label}
       </Button>
@@ -54,7 +54,7 @@ export function DeleteAccountButton({ label = "Supprimer mon compte" }: { label?
         irréversible.
       </p>
       <div className="flex gap-2">
-        <Button variant="destructive" disabled={busy} onClick={onConfirm}>
+        <Button variant="danger" disabled={busy} onClick={onConfirm}>
           Oui, tout supprimer
         </Button>
         <Button variant="secondary" disabled={busy} onClick={() => setConfirming(false)}>

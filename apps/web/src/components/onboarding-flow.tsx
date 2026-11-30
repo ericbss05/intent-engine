@@ -196,10 +196,9 @@ export function OnboardingFlow() {
           <p className={`${BODY_TEXT} text-ink-soft`}>
             Ce service est réservé aux personnes majeures (18 ans ou plus).
           </p>
-          <label className="flex w-full items-center justify-center gap-3 rounded-lg border border-line p-5 text-left text-base leading-normal">
-            <Checkbox checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-            <span>Je confirme avoir 18 ans ou plus.</span>
-          </label>
+          <Checkbox checked={adult} onChange={(e) => setAdult(e.target.checked)}>
+            Je confirme avoir 18 ans ou plus.
+          </Checkbox>
           <Button disabled={!adult} onClick={() => setStep("ai")}>
             Continuer
           </Button>
@@ -220,10 +219,9 @@ export function OnboardingFlow() {
         >
           <h2 className="text-2xl">{texts.ai_assist.title}</h2>
           <p className={`${BODY_TEXT} whitespace-pre-line text-sm`}>{texts.ai_assist.text}</p>
-          <label className="flex items-start justify-center gap-2.5 text-left text-sm leading-normal">
-            <Checkbox checked={aiChoice} onChange={(e) => setAiChoice(e.target.checked)} />
-            <span>J&apos;accepte l&apos;analyse de mon CV assistée par IA (facultatif).</span>
-          </label>
+          <Checkbox checked={aiChoice} onChange={(e) => setAiChoice(e.target.checked)}>
+            J&apos;accepte l&apos;analyse de mon CV assistée par IA (facultatif).
+          </Checkbox>
           <Button disabled={busy} onClick={onFinish}>
             Terminer
           </Button>

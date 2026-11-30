@@ -9,9 +9,8 @@ import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { ErrorState } from "@/components/error-state";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Radio } from "@/components/ui/checkbox";
+import { Tile, Tiles } from "@/components/ui/tile";
 import { Icon } from "@/components/ui/icon";
-import { Illustration } from "@/components/ui/illustration";
 import { Input } from "@/components/ui/input";
 import { FieldError, Hint, Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -295,17 +294,16 @@ export function PreferencesForm() {
             <Panel index={0} current={step}>
               <fieldset className="flex flex-col gap-3">
                 <legend className="mb-3 text-sm font-medium">Type de contrat</legend>
-                <div className="grid grid-cols-2 gap-3">
+                <Tiles>
                   {CONTRACT_TYPES.map((c) => (
-                    <label
+                    <Tile
                       key={c.value}
-                      className="flex h-14 min-w-0 cursor-pointer items-center gap-3 rounded-lg border border-line px-4 text-[0.9375rem] transition-colors hover:bg-[var(--bg-subtle)] has-[:checked]:border-[var(--ink)] has-[:checked]:bg-[var(--orange-50)]"
-                    >
-                      <Radio value={c.value} className="mt-0" {...register("contract_type")} />
-                      {c.label}
-                    </label>
+                      value={c.value}
+                      title={c.label}
+                      {...register("contract_type")}
+                    />
                   ))}
-                </div>
+                </Tiles>
                 <FieldError message={errors.contract_type?.message} />
               </fieldset>
 
@@ -452,12 +450,9 @@ export function PreferencesForm() {
           </div>
 
           {save === "saved" && (
-            <div className="flex items-center gap-4">
-              <Illustration name="succes" className="w-28 shrink-0" />
-              <Alert variant="success" role="status">
-                Préférences enregistrées.
-              </Alert>
-            </div>
+            <Alert variant="success" role="status">
+              Préférences enregistrées.
+            </Alert>
           )}
           {save === "error" && (
             <Alert variant="danger" role="alert">
