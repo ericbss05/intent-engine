@@ -1,4 +1,4 @@
-"""Jeu de test GELÉ : empreintes vérifiées, et planchers de non-régression (mesure du 30 nov. 2026)."""
+"""Jeu de test GELÉ : empreintes vérifiées et planchers de non-régression (mesure du 30/11/2026)."""
 
 import hashlib
 from pathlib import Path
