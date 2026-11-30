@@ -1,0 +1,1796 @@
+{
+  "version": "2026-11-30-draft1",
+  "status": "brouillon : à relire et valider par l'utilisateur avant d'être figé (partie 3)",
+  "note": "Clé = identifiant stable (anglais, snake_case). Le libellé (label) est ce que voit l'étudiant ; le label en minuscules compte aussi comme synonyme. Les synonymes sont en minuscules, comparés sans accents ni casse, sur des mots entiers. 'ambiguous_terms' = termes (déjà normalisés) qui sont aussi des mots courants ou trop courts (C, R, Go, ML, Communication, Audit…) : comptés seulement dans une section compétences, jamais dans le texte libre. L'écran de validation affiche le terme trouvé (ex. « SQL, trouvé via PostgreSQL »).",
+  "skills": {
+    "python": {
+      "label": "Python",
+      "category": "programming",
+      "synonyms": [
+        "py",
+        "python3"
+      ]
+    },
+    "javascript": {
+      "label": "JavaScript",
+      "category": "programming",
+      "synonyms": [
+        "ecmascript",
+        "js"
+      ]
+    },
+    "typescript": {
+      "label": "TypeScript",
+      "category": "programming",
+      "synonyms": [
+        "ts"
+      ],
+      "ambiguous_terms": [
+        "ts"
+      ]
+    },
+    "java": {
+      "label": "Java",
+      "category": "programming",
+      "synonyms": []
+    },
+    "csharp": {
+      "label": "C#",
+      "category": "programming",
+      "synonyms": [
+        "c sharp",
+        "c-sharp"
+      ]
+    },
+    "cpp": {
+      "label": "C++",
+      "category": "programming",
+      "synonyms": [
+        "cpp"
+      ]
+    },
+    "c_lang": {
+      "label": "C",
+      "category": "programming",
+      "synonyms": [],
+      "ambiguous_terms": [
+        "c"
+      ]
+    },
+    "r_lang": {
+      "label": "R",
+      "category": "programming",
+      "synonyms": [
+        "langage r",
+        "rstudio"
+      ],
+      "ambiguous_terms": [
+        "r"
+      ]
+    },
+    "go_lang": {
+      "label": "Go",
+      "category": "programming",
+      "synonyms": [
+        "golang"
+      ],
+      "ambiguous_terms": [
+        "go"
+      ]
+    },
+    "php": {
+      "label": "PHP",
+      "category": "programming",
+      "synonyms": []
+    },
+    "ruby": {
+      "label": "Ruby",
+      "category": "programming",
+      "synonyms": []
+    },
+    "swift": {
+      "label": "Swift",
+      "category": "programming",
+      "synonyms": []
+    },
+    "kotlin": {
+      "label": "Kotlin",
+      "category": "programming",
+      "synonyms": []
+    },
+    "rust": {
+      "label": "Rust",
+      "category": "programming",
+      "synonyms": []
+    },
+    "matlab": {
+      "label": "MATLAB",
+      "category": "programming",
+      "synonyms": []
+    },
+    "vba": {
+      "label": "VBA",
+      "category": "programming",
+      "synonyms": [
+        "macros excel",
+        "visual basic for applications"
+      ]
+    },
+    "bash": {
+      "label": "Bash",
+      "category": "programming",
+      "synonyms": [
+        "shell",
+        "shell script"
+      ]
+    },
+    "sas": {
+      "label": "SAS",
+      "category": "programming",
+      "synonyms": [
+        "sas base"
+      ]
+    },
+    "scala": {
+      "label": "Scala",
+      "category": "programming",
+      "synonyms": []
+    },
+    "sql": {
+      "label": "SQL",
+      "category": "data",
+      "synonyms": [
+        "mysql",
+        "pl/sql",
+        "postgres",
+        "postgresql",
+        "sqlite",
+        "t-sql"
+      ]
+    },
+    "nosql": {
+      "label": "NoSQL",
+      "category": "data",
+      "synonyms": [
+        "mongodb",
+        "redis"
+      ]
+    },
+    "pandas": {
+      "label": "Pandas",
+      "category": "data",
+      "synonyms": []
+    },
+    "numpy": {
+      "label": "NumPy",
+      "category": "data",
+      "synonyms": []
+    },
+    "scikit_learn": {
+      "label": "scikit-learn",
+      "category": "data",
+      "synonyms": [
+        "scikit learn",
+        "sklearn"
+      ]
+    },
+    "machine_learning": {
+      "label": "Machine Learning",
+      "category": "data",
+      "synonyms": [
+        "apprentissage automatique",
+        "ml"
+      ],
+      "ambiguous_terms": [
+        "ml"
+      ]
+    },
+    "deep_learning": {
+      "label": "Deep Learning",
+      "category": "data",
+      "synonyms": [
+        "apprentissage profond"
+      ]
+    },
+    "nlp": {
+      "label": "NLP",
+      "category": "data",
+      "synonyms": [
+        "natural language processing",
+        "traitement du langage naturel"
+      ]
+    },
+    "data_analysis": {
+      "label": "Analyse de données",
+      "category": "data",
+      "synonyms": [
+        "analyse de donnees",
+        "data analysis"
+      ]
+    },
+    "data_science": {
+      "label": "Data Science",
+      "category": "data",
+      "synonyms": [
+        "science des données"
+      ]
+    },
+    "data_engineering": {
+      "label": "Data Engineering",
+      "category": "data",
+      "synonyms": [
+        "ingénierie des données"
+      ]
+    },
+    "etl": {
+      "label": "ETL",
+      "category": "data",
+      "synonyms": []
+    },
+    "statistics": {
+      "label": "Statistiques",
+      "category": "data",
+      "synonyms": [
+        "statistical analysis",
+        "statistics",
+        "statistiques descriptives"
+      ]
+    },
+    "econometrics": {
+      "label": "Économétrie",
+      "category": "data",
+      "synonyms": [
+        "econometrics",
+        "econometrie"
+      ]
+    },
+    "spark": {
+      "label": "Apache Spark",
+      "category": "data",
+      "synonyms": [
+        "pyspark",
+        "spark"
+      ]
+    },
+    "hadoop": {
+      "label": "Hadoop",
+      "category": "data",
+      "synonyms": []
+    },
+    "airflow": {
+      "label": "Apache Airflow",
+      "category": "data",
+      "synonyms": [
+        "airflow"
+      ]
+    },
+    "dbt": {
+      "label": "dbt",
+      "category": "data",
+      "synonyms": []
+    },
+    "snowflake": {
+      "label": "Snowflake",
+      "category": "data",
+      "synonyms": []
+    },
+    "bigquery": {
+      "label": "BigQuery",
+      "category": "data",
+      "synonyms": [
+        "google bigquery"
+      ]
+    },
+    "tensorflow": {
+      "label": "TensorFlow",
+      "category": "data",
+      "synonyms": []
+    },
+    "pytorch": {
+      "label": "PyTorch",
+      "category": "data",
+      "synonyms": []
+    },
+    "jupyter": {
+      "label": "Jupyter",
+      "category": "data",
+      "synonyms": [
+        "jupyter notebook"
+      ]
+    },
+    "web_scraping": {
+      "label": "Web scraping",
+      "category": "data",
+      "synonyms": [
+        "scraping",
+        "web crawling"
+      ]
+    },
+    "power_bi": {
+      "label": "Power BI",
+      "category": "bi",
+      "synonyms": [
+        "power-bi",
+        "powerbi"
+      ]
+    },
+    "tableau": {
+      "label": "Tableau",
+      "category": "bi",
+      "synonyms": [
+        "tableau software"
+      ]
+    },
+    "looker": {
+      "label": "Looker Studio",
+      "category": "bi",
+      "synonyms": [
+        "data studio",
+        "looker"
+      ]
+    },
+    "qlik": {
+      "label": "Qlik",
+      "category": "bi",
+      "synonyms": [
+        "qlik sense",
+        "qlikview"
+      ]
+    },
+    "dashboarding": {
+      "label": "Tableaux de bord",
+      "category": "bi",
+      "synonyms": [
+        "dashboarding",
+        "dashboards",
+        "reporting"
+      ]
+    },
+    "google_analytics": {
+      "label": "Google Analytics",
+      "category": "bi",
+      "synonyms": [
+        "ga4"
+      ]
+    },
+    "html_css": {
+      "label": "HTML/CSS",
+      "category": "web",
+      "synonyms": [
+        "css",
+        "css3",
+        "html",
+        "html5"
+      ]
+    },
+    "react": {
+      "label": "React",
+      "category": "web",
+      "synonyms": [
+        "react.js",
+        "reactjs"
+      ]
+    },
+    "nextjs": {
+      "label": "Next.js",
+      "category": "web",
+      "synonyms": [
+        "nextjs"
+      ]
+    },
+    "vue": {
+      "label": "Vue.js",
+      "category": "web",
+      "synonyms": [
+        "vue",
+        "vuejs"
+      ]
+    },
+    "angular": {
+      "label": "Angular",
+      "category": "web",
+      "synonyms": [
+        "angularjs"
+      ]
+    },
+    "nodejs": {
+      "label": "Node.js",
+      "category": "web",
+      "synonyms": [
+        "node",
+        "nodejs"
+      ]
+    },
+    "django": {
+      "label": "Django",
+      "category": "web",
+      "synonyms": []
+    },
+    "flask": {
+      "label": "Flask",
+      "category": "web",
+      "synonyms": []
+    },
+    "fastapi": {
+      "label": "FastAPI",
+      "category": "web",
+      "synonyms": []
+    },
+    "spring": {
+      "label": "Spring",
+      "category": "web",
+      "synonyms": [
+        "spring boot"
+      ]
+    },
+    "laravel": {
+      "label": "Laravel",
+      "category": "web",
+      "synonyms": []
+    },
+    "wordpress": {
+      "label": "WordPress",
+      "category": "web",
+      "synonyms": []
+    },
+    "shopify": {
+      "label": "Shopify",
+      "category": "web",
+      "synonyms": []
+    },
+    "prestashop": {
+      "label": "PrestaShop",
+      "category": "web",
+      "synonyms": []
+    },
+    "rest_api": {
+      "label": "API REST",
+      "category": "web",
+      "synonyms": [
+        "api rest",
+        "apis",
+        "rest api",
+        "restful"
+      ]
+    },
+    "graphql": {
+      "label": "GraphQL",
+      "category": "web",
+      "synonyms": []
+    },
+    "tailwind": {
+      "label": "Tailwind CSS",
+      "category": "web",
+      "synonyms": [
+        "tailwind"
+      ]
+    },
+    "git": {
+      "label": "Git",
+      "category": "devops",
+      "synonyms": [
+        "bitbucket",
+        "github",
+        "gitlab"
+      ]
+    },
+    "docker": {
+      "label": "Docker",
+      "category": "devops",
+      "synonyms": []
+    },
+    "kubernetes": {
+      "label": "Kubernetes",
+      "category": "devops",
+      "synonyms": [
+        "k8s"
+      ]
+    },
+    "linux": {
+      "label": "Linux",
+      "category": "devops",
+      "synonyms": [
+        "debian",
+        "ubuntu"
+      ]
+    },
+    "aws": {
+      "label": "AWS",
+      "category": "devops",
+      "synonyms": [
+        "amazon web services"
+      ]
+    },
+    "azure": {
+      "label": "Microsoft Azure",
+      "category": "devops",
+      "synonyms": [
+        "azure"
+      ]
+    },
+    "gcp": {
+      "label": "Google Cloud",
+      "category": "devops",
+      "synonyms": [
+        "gcp",
+        "google cloud platform"
+      ]
+    },
+    "ci_cd": {
+      "label": "CI/CD",
+      "category": "devops",
+      "synonyms": [
+        "ci/cd",
+        "github actions",
+        "integration continue",
+        "jenkins"
+      ]
+    },
+    "terraform": {
+      "label": "Terraform",
+      "category": "devops",
+      "synonyms": []
+    },
+    "agile": {
+      "label": "Agile",
+      "category": "devops",
+      "synonyms": [
+        "methodes agiles",
+        "méthodes agiles"
+      ]
+    },
+    "jira": {
+      "label": "Jira",
+      "category": "devops",
+      "synonyms": []
+    },
+    "cybersecurity": {
+      "label": "Cybersécurité",
+      "category": "devops",
+      "synonyms": [
+        "cybersecurite",
+        "securite informatique",
+        "sécurité informatique"
+      ]
+    },
+    "networking": {
+      "label": "Réseaux",
+      "category": "devops",
+      "synonyms": [
+        "réseaux informatiques",
+        "tcp/ip"
+      ]
+    },
+    "excel": {
+      "label": "Excel",
+      "category": "tools",
+      "synonyms": [
+        "microsoft excel",
+        "recherchev",
+        "tableaux croisés dynamiques",
+        "tcd",
+        "vlookup"
+      ]
+    },
+    "word": {
+      "label": "Word",
+      "category": "tools",
+      "synonyms": [
+        "microsoft word"
+      ]
+    },
+    "powerpoint": {
+      "label": "PowerPoint",
+      "category": "tools",
+      "synonyms": [
+        "power point",
+        "ppt"
+      ]
+    },
+    "google_workspace": {
+      "label": "Google Workspace",
+      "category": "tools",
+      "synonyms": [
+        "g suite",
+        "google docs",
+        "google sheets"
+      ]
+    },
+    "office_365": {
+      "label": "Microsoft 365",
+      "category": "tools",
+      "synonyms": [
+        "microsoft office",
+        "office 365",
+        "pack office"
+      ]
+    },
+    "notion": {
+      "label": "Notion",
+      "category": "tools",
+      "synonyms": []
+    },
+    "airtable": {
+      "label": "Airtable",
+      "category": "tools",
+      "synonyms": []
+    },
+    "zapier": {
+      "label": "Zapier",
+      "category": "tools",
+      "synonyms": [
+        "make.com",
+        "no-code",
+        "nocode"
+      ]
+    },
+    "canva": {
+      "label": "Canva",
+      "category": "tools",
+      "synonyms": []
+    },
+    "figma": {
+      "label": "Figma",
+      "category": "tools",
+      "synonyms": []
+    },
+    "adobe_suite": {
+      "label": "Adobe Creative Suite",
+      "category": "tools",
+      "synonyms": [
+        "adobe creative cloud",
+        "illustrator",
+        "indesign",
+        "photoshop"
+      ]
+    },
+    "premiere": {
+      "label": "Premiere Pro",
+      "category": "tools",
+      "synonyms": [
+        "adobe premiere"
+      ]
+    },
+    "after_effects": {
+      "label": "After Effects",
+      "category": "tools",
+      "synonyms": []
+    },
+    "capcut": {
+      "label": "CapCut",
+      "category": "tools",
+      "synonyms": []
+    },
+    "slack_teams": {
+      "label": "Slack / Teams",
+      "category": "tools",
+      "synonyms": [
+        "microsoft teams",
+        "slack"
+      ]
+    },
+    "sap": {
+      "label": "SAP",
+      "category": "erp",
+      "synonyms": [
+        "sap erp",
+        "sap fico",
+        "sap s/4hana"
+      ]
+    },
+    "oracle": {
+      "label": "Oracle",
+      "category": "erp",
+      "synonyms": [
+        "oracle database",
+        "oracle erp"
+      ]
+    },
+    "sage": {
+      "label": "Sage",
+      "category": "erp",
+      "synonyms": [
+        "sage 100",
+        "sage x3"
+      ]
+    },
+    "odoo": {
+      "label": "Odoo",
+      "category": "erp",
+      "synonyms": []
+    },
+    "salesforce": {
+      "label": "Salesforce",
+      "category": "erp",
+      "synonyms": [
+        "sfdc"
+      ]
+    },
+    "hubspot": {
+      "label": "HubSpot",
+      "category": "erp",
+      "synonyms": []
+    },
+    "pipedrive": {
+      "label": "Pipedrive",
+      "category": "erp",
+      "synonyms": []
+    },
+    "crm": {
+      "label": "CRM",
+      "category": "erp",
+      "synonyms": [
+        "customer relationship management",
+        "gestion de la relation client"
+      ]
+    },
+    "erp": {
+      "label": "ERP",
+      "category": "erp",
+      "synonyms": [
+        "progiciel de gestion intégré"
+      ]
+    },
+    "dynamics": {
+      "label": "Microsoft Dynamics",
+      "category": "erp",
+      "synonyms": [
+        "dynamics 365"
+      ]
+    },
+    "seo": {
+      "label": "SEO",
+      "category": "marketing",
+      "synonyms": [
+        "referencement naturel",
+        "référencement naturel",
+        "search engine optimization"
+      ]
+    },
+    "sea": {
+      "label": "SEA",
+      "category": "marketing",
+      "synonyms": [
+        "adwords",
+        "google ads",
+        "référencement payant"
+      ]
+    },
+    "sem": {
+      "label": "SEM",
+      "category": "marketing",
+      "synonyms": [
+        "search engine marketing"
+      ]
+    },
+    "social_media": {
+      "label": "Réseaux sociaux",
+      "category": "marketing",
+      "synonyms": [
+        "community management",
+        "community manager",
+        "social media"
+      ]
+    },
+    "content_marketing": {
+      "label": "Content marketing",
+      "category": "marketing",
+      "synonyms": [
+        "création de contenu",
+        "marketing de contenu"
+      ]
+    },
+    "email_marketing": {
+      "label": "Email marketing",
+      "category": "marketing",
+      "synonyms": [
+        "brevo",
+        "emailing",
+        "mailchimp",
+        "newsletter",
+        "sendinblue"
+      ]
+    },
+    "marketing_automation": {
+      "label": "Marketing automation",
+      "category": "marketing",
+      "synonyms": [
+        "automatisation marketing"
+      ]
+    },
+    "digital_marketing": {
+      "label": "Marketing digital",
+      "category": "marketing",
+      "synonyms": [
+        "digital marketing",
+        "webmarketing"
+      ]
+    },
+    "growth_hacking": {
+      "label": "Growth hacking",
+      "category": "marketing",
+      "synonyms": [
+        "growth marketing"
+      ]
+    },
+    "copywriting": {
+      "label": "Copywriting",
+      "category": "marketing",
+      "synonyms": [
+        "redaction web",
+        "rédaction publicitaire",
+        "rédaction web"
+      ]
+    },
+    "market_research": {
+      "label": "Étude de marché",
+      "category": "marketing",
+      "synonyms": [
+        "etude de marche",
+        "market research",
+        "veille concurrentielle",
+        "études de marché"
+      ]
+    },
+    "branding": {
+      "label": "Branding",
+      "category": "marketing",
+      "synonyms": [
+        "brand management",
+        "identité de marque",
+        "image de marque"
+      ]
+    },
+    "ab_testing": {
+      "label": "A/B testing",
+      "category": "marketing",
+      "synonyms": [
+        "ab testing",
+        "test a/b"
+      ]
+    },
+    "meta_ads": {
+      "label": "Meta Ads",
+      "category": "marketing",
+      "synonyms": [
+        "facebook ads",
+        "instagram ads"
+      ]
+    },
+    "linkedin_ads": {
+      "label": "LinkedIn Ads",
+      "category": "marketing",
+      "synonyms": [
+        "linkedin campaign manager"
+      ]
+    },
+    "influence": {
+      "label": "Marketing d'influence",
+      "category": "marketing",
+      "synonyms": [
+        "influence marketing",
+        "influenceurs"
+      ]
+    },
+    "crm_marketing": {
+      "label": "Marketing relationnel",
+      "category": "marketing",
+      "synonyms": [
+        "fidélisation",
+        "marketing direct"
+      ]
+    },
+    "product_marketing": {
+      "label": "Product marketing",
+      "category": "marketing",
+      "synonyms": []
+    },
+    "event_management": {
+      "label": "Événementiel",
+      "category": "marketing",
+      "synonyms": [
+        "evenementiel",
+        "gestion d'événements",
+        "organisation d'événements"
+      ]
+    },
+    "communication": {
+      "label": "Communication",
+      "category": "marketing",
+      "synonyms": [
+        "communication corporate",
+        "communication digitale",
+        "relations presse"
+      ],
+      "ambiguous_terms": [
+        "communication"
+      ]
+    },
+    "prospecting": {
+      "label": "Prospection",
+      "category": "sales",
+      "synonyms": [
+        "cold calling",
+        "phoning",
+        "prospection commerciale"
+      ]
+    },
+    "b2b_sales": {
+      "label": "Vente B2B",
+      "category": "sales",
+      "synonyms": [
+        "b2b",
+        "business development",
+        "ventes b2b"
+      ]
+    },
+    "b2c_sales": {
+      "label": "Vente B2C",
+      "category": "sales",
+      "synonyms": [
+        "b2c",
+        "vente en magasin"
+      ]
+    },
+    "negotiation": {
+      "label": "Négociation",
+      "category": "sales",
+      "synonyms": [
+        "negociation",
+        "négociation commerciale"
+      ]
+    },
+    "account_management": {
+      "label": "Gestion de comptes clés",
+      "category": "sales",
+      "synonyms": [
+        "gestion de portefeuille clients",
+        "kam",
+        "key account management"
+      ]
+    },
+    "lead_generation": {
+      "label": "Génération de leads",
+      "category": "sales",
+      "synonyms": [
+        "lead generation",
+        "leads"
+      ]
+    },
+    "sales_ops": {
+      "label": "Sales operations",
+      "category": "sales",
+      "synonyms": [
+        "sales ops"
+      ]
+    },
+    "customer_success": {
+      "label": "Customer success",
+      "category": "sales",
+      "synonyms": [
+        "relation client",
+        "service client",
+        "support client"
+      ]
+    },
+    "ecommerce": {
+      "label": "E-commerce",
+      "category": "sales",
+      "synonyms": [
+        "commerce en ligne",
+        "e-commerce",
+        "ecommerce"
+      ]
+    },
+    "retail": {
+      "label": "Retail",
+      "category": "sales",
+      "synonyms": [
+        "distribution",
+        "grande distribution",
+        "merchandising"
+      ],
+      "ambiguous_terms": [
+        "retail"
+      ]
+    },
+    "accounting": {
+      "label": "Comptabilité",
+      "category": "finance",
+      "synonyms": [
+        "accounting",
+        "comptabilite",
+        "comptabilité analytique",
+        "comptabilité générale"
+      ]
+    },
+    "financial_analysis": {
+      "label": "Analyse financière",
+      "category": "finance",
+      "synonyms": [
+        "analyse financiere",
+        "financial analysis"
+      ]
+    },
+    "financial_modeling": {
+      "label": "Modélisation financière",
+      "category": "finance",
+      "synonyms": [
+        "dcf",
+        "financial modeling",
+        "lbo",
+        "modelisation financiere",
+        "modélisation financière"
+      ]
+    },
+    "valuation": {
+      "label": "Valorisation d'entreprise",
+      "category": "finance",
+      "synonyms": [
+        "valorisation",
+        "valuation",
+        "évaluation d'entreprise"
+      ]
+    },
+    "budgeting": {
+      "label": "Budget et prévisions",
+      "category": "finance",
+      "synonyms": [
+        "budget",
+        "budgeting",
+        "forecasting",
+        "prévisions financières"
+      ],
+      "ambiguous_terms": [
+        "budget"
+      ]
+    },
+    "management_control": {
+      "label": "Contrôle de gestion",
+      "category": "finance",
+      "synonyms": [
+        "controle de gestion",
+        "contrôle budgétaire"
+      ]
+    },
+    "audit": {
+      "label": "Audit",
+      "category": "finance",
+      "synonyms": [
+        "audit financier",
+        "audit interne",
+        "commissariat aux comptes"
+      ],
+      "ambiguous_terms": [
+        "audit"
+      ]
+    },
+    "consolidation": {
+      "label": "Consolidation",
+      "category": "finance",
+      "synonyms": [
+        "comptes consolidés",
+        "consolidation comptable"
+      ]
+    },
+    "ifrs": {
+      "label": "IFRS",
+      "category": "finance",
+      "synonyms": [
+        "french gaap",
+        "normes ifrs"
+      ]
+    },
+    "treasury": {
+      "label": "Trésorerie",
+      "category": "finance",
+      "synonyms": [
+        "cash management",
+        "gestion de trésorerie",
+        "tresorerie"
+      ]
+    },
+    "tax": {
+      "label": "Fiscalité",
+      "category": "finance",
+      "synonyms": [
+        "fiscalite",
+        "fiscalité",
+        "impôt sur les sociétés",
+        "tva"
+      ]
+    },
+    "risk_management": {
+      "label": "Gestion des risques",
+      "category": "finance",
+      "synonyms": [
+        "gestion du risque",
+        "risk management",
+        "risque de crédit"
+      ]
+    },
+    "corporate_finance": {
+      "label": "Finance d'entreprise",
+      "category": "finance",
+      "synonyms": [
+        "corporate finance",
+        "fusions acquisitions",
+        "fusions-acquisitions",
+        "m&a"
+      ]
+    },
+    "private_equity": {
+      "label": "Private equity",
+      "category": "finance",
+      "synonyms": [
+        "capital investissement",
+        "capital-investissement",
+        "venture capital"
+      ]
+    },
+    "portfolio_management": {
+      "label": "Gestion de portefeuille",
+      "category": "finance",
+      "synonyms": [
+        "asset management",
+        "gestion d'actifs"
+      ]
+    },
+    "bloomberg": {
+      "label": "Bloomberg",
+      "category": "finance",
+      "synonyms": [
+        "bloomberg terminal"
+      ]
+    },
+    "reuters_eikon": {
+      "label": "Refinitiv Eikon",
+      "category": "finance",
+      "synonyms": [
+        "eikon",
+        "reuters"
+      ]
+    },
+    "compliance": {
+      "label": "Conformité",
+      "category": "finance",
+      "synonyms": [
+        "aml",
+        "compliance",
+        "kyc",
+        "lcb-ft"
+      ]
+    },
+    "payroll": {
+      "label": "Paie",
+      "category": "finance",
+      "synonyms": [
+        "gestion de la paie",
+        "logiciel de paie"
+      ]
+    },
+    "invoicing": {
+      "label": "Facturation",
+      "category": "finance",
+      "synonyms": [
+        "credit management",
+        "gestion des factures",
+        "recouvrement"
+      ]
+    },
+    "recruitment": {
+      "label": "Recrutement",
+      "category": "hr",
+      "synonyms": [
+        "chasse de têtes",
+        "recruiting",
+        "sourcing"
+      ]
+    },
+    "hr_admin": {
+      "label": "Administration du personnel",
+      "category": "hr",
+      "synonyms": [
+        "administration rh",
+        "gestion administrative du personnel"
+      ]
+    },
+    "training": {
+      "label": "Formation professionnelle",
+      "category": "hr",
+      "synonyms": [
+        "gestion de la formation",
+        "ingénierie de formation"
+      ]
+    },
+    "gpec": {
+      "label": "GPEC",
+      "category": "hr",
+      "synonyms": [
+        "gestion prévisionnelle des emplois et des compétences"
+      ]
+    },
+    "employer_branding": {
+      "label": "Marque employeur",
+      "category": "hr",
+      "synonyms": [
+        "employer branding"
+      ]
+    },
+    "labor_law": {
+      "label": "Droit du travail",
+      "category": "hr",
+      "synonyms": [
+        "droit social",
+        "relations sociales"
+      ]
+    },
+    "sirh": {
+      "label": "SIRH",
+      "category": "hr",
+      "synonyms": [
+        "logiciel rh"
+      ]
+    },
+    "project_management": {
+      "label": "Gestion de projet",
+      "category": "ops",
+      "synonyms": [
+        "chef de projet",
+        "conduite de projet",
+        "pilotage de projet",
+        "project management"
+      ]
+    },
+    "supply_chain": {
+      "label": "Supply chain",
+      "category": "ops",
+      "synonyms": [
+        "chaine logistique",
+        "chaîne logistique",
+        "logistique"
+      ]
+    },
+    "procurement": {
+      "label": "Achats",
+      "category": "ops",
+      "synonyms": [
+        "gestion des achats",
+        "procurement",
+        "sourcing fournisseurs"
+      ]
+    },
+    "inventory": {
+      "label": "Gestion des stocks",
+      "category": "ops",
+      "synonyms": [
+        "gestion de stock",
+        "inventory management"
+      ]
+    },
+    "lean": {
+      "label": "Lean management",
+      "category": "ops",
+      "synonyms": [
+        "amélioration continue",
+        "kaizen",
+        "lean",
+        "six sigma"
+      ]
+    },
+    "quality": {
+      "label": "Qualité",
+      "category": "ops",
+      "synonyms": [
+        "démarche qualité",
+        "iso 9001",
+        "management de la qualité"
+      ],
+      "ambiguous_terms": [
+        "qualite"
+      ]
+    },
+    "process_optimization": {
+      "label": "Optimisation des processus",
+      "category": "ops",
+      "synonyms": [
+        "bpmn",
+        "business process",
+        "process improvement"
+      ]
+    },
+    "business_analysis": {
+      "label": "Analyse métier",
+      "category": "ops",
+      "synonyms": [
+        "business analysis",
+        "cahier des charges",
+        "recueil des besoins",
+        "user stories"
+      ]
+    },
+    "product_management": {
+      "label": "Product management",
+      "category": "ops",
+      "synonyms": [
+        "gestion de produit",
+        "product manager",
+        "product owner"
+      ]
+    },
+    "consulting": {
+      "label": "Conseil",
+      "category": "ops",
+      "synonyms": [
+        "conseil en management",
+        "conseil en stratégie",
+        "consulting"
+      ],
+      "ambiguous_terms": [
+        "conseil"
+      ]
+    },
+    "strategy": {
+      "label": "Stratégie d'entreprise",
+      "category": "ops",
+      "synonyms": [
+        "business plan",
+        "business strategy",
+        "stratégie"
+      ]
+    },
+    "entrepreneurship": {
+      "label": "Entrepreneuriat",
+      "category": "ops",
+      "synonyms": [
+        "création d'entreprise",
+        "start-up",
+        "startup"
+      ]
+    },
+    "import_export": {
+      "label": "Commerce international",
+      "category": "ops",
+      "synonyms": [
+        "douane",
+        "import-export",
+        "import/export",
+        "incoterms",
+        "international trade"
+      ]
+    },
+    "csr": {
+      "label": "RSE",
+      "category": "ops",
+      "synonyms": [
+        "bilan carbone",
+        "développement durable",
+        "esg",
+        "responsabilité sociétale"
+      ]
+    },
+    "legal": {
+      "label": "Droit des affaires",
+      "category": "ops",
+      "synonyms": [
+        "contrats",
+        "droit commercial",
+        "droit des sociétés",
+        "juridique"
+      ]
+    },
+    "rgpd": {
+      "label": "RGPD",
+      "category": "ops",
+      "synonyms": [
+        "gdpr",
+        "protection des données"
+      ]
+    },
+    "public_speaking": {
+      "label": "Prise de parole en public",
+      "category": "soft",
+      "synonyms": [
+        "pitch",
+        "présentation orale",
+        "public speaking"
+      ]
+    },
+    "leadership": {
+      "label": "Leadership",
+      "category": "soft",
+      "synonyms": [
+        "encadrement d'équipe",
+        "management d'équipe",
+        "team management"
+      ]
+    },
+    "teamwork": {
+      "label": "Travail en équipe",
+      "category": "soft",
+      "synonyms": [
+        "esprit d'équipe",
+        "teamwork"
+      ]
+    },
+    "writing": {
+      "label": "Rédaction",
+      "category": "soft",
+      "synonyms": [
+        "redaction",
+        "rédaction de rapports",
+        "synthèse"
+      ]
+    },
+    "translation": {
+      "label": "Traduction",
+      "category": "soft",
+      "synonyms": [
+        "traducteur",
+        "translation"
+      ]
+    },
+    "teaching": {
+      "label": "Enseignement",
+      "category": "soft",
+      "synonyms": [
+        "pédagogie",
+        "soutien scolaire",
+        "tutorat"
+      ]
+    },
+    "ux_design": {
+      "label": "UX design",
+      "category": "design",
+      "synonyms": [
+        "expérience utilisateur",
+        "user experience",
+        "ux",
+        "ux research"
+      ],
+      "ambiguous_terms": [
+        "ux"
+      ]
+    },
+    "ui_design": {
+      "label": "UI design",
+      "category": "design",
+      "synonyms": [
+        "maquettage",
+        "ui",
+        "user interface",
+        "wireframe",
+        "wireframing"
+      ],
+      "ambiguous_terms": [
+        "ui"
+      ]
+    },
+    "graphic_design": {
+      "label": "Design graphique",
+      "category": "design",
+      "synonyms": [
+        "graphic design",
+        "graphisme",
+        "infographie"
+      ]
+    },
+    "video_editing": {
+      "label": "Montage vidéo",
+      "category": "design",
+      "synonyms": [
+        "montage",
+        "motion design",
+        "video editing"
+      ]
+    },
+    "photography": {
+      "label": "Photographie",
+      "category": "design",
+      "synonyms": [
+        "photo",
+        "retouche photo"
+      ]
+    },
+    "ip_law": {
+      "label": "Propriété intellectuelle",
+      "category": "legal",
+      "synonyms": [
+        "brevets",
+        "droit de la propriété intellectuelle",
+        "droit des marques"
+      ]
+    },
+    "litigation": {
+      "label": "Contentieux",
+      "category": "legal",
+      "synonyms": [
+        "droit du contentieux",
+        "gestion du contentieux",
+        "recouvrement judiciaire"
+      ]
+    },
+    "legal_watch": {
+      "label": "Veille juridique",
+      "category": "legal",
+      "synonyms": [
+        "veille légale",
+        "veille réglementaire"
+      ]
+    },
+    "real_estate": {
+      "label": "Immobilier",
+      "category": "realestate",
+      "synonyms": [
+        "promotion immobilière",
+        "real estate",
+        "syndic de copropriété",
+        "transaction immobilière"
+      ]
+    },
+    "property_mgmt": {
+      "label": "Gestion locative",
+      "category": "realestate",
+      "synonyms": [
+        "gestion de patrimoine immobilier",
+        "property management"
+      ]
+    },
+    "re_valuation": {
+      "label": "Expertise immobilière",
+      "category": "realestate",
+      "synonyms": [
+        "estimation immobilière",
+        "évaluation immobilière"
+      ]
+    },
+    "luxury": {
+      "label": "Secteur du luxe",
+      "category": "luxury",
+      "synonyms": [
+        "haute couture",
+        "joaillerie",
+        "luxe",
+        "luxury",
+        "maroquinerie"
+      ]
+    },
+    "fashion": {
+      "label": "Mode",
+      "category": "luxury",
+      "synonyms": [
+        "fashion",
+        "pret-a-porter",
+        "prêt-à-porter",
+        "textile"
+      ]
+    },
+    "visual_merch": {
+      "label": "Merchandising visuel",
+      "category": "luxury",
+      "synonyms": [
+        "visual merchandising",
+        "vitrinisme"
+      ]
+    },
+    "clienteling": {
+      "label": "Clienteling",
+      "category": "luxury",
+      "synonyms": [
+        "expérience client luxe",
+        "vente conseil"
+      ]
+    },
+    "insurance": {
+      "label": "Assurance",
+      "category": "insurance",
+      "synonyms": [
+        "assurance dommages",
+        "assurance vie",
+        "assurances",
+        "courtage d'assurance"
+      ]
+    },
+    "actuarial": {
+      "label": "Actuariat",
+      "category": "insurance",
+      "synonyms": [
+        "actuariel",
+        "provisionnement"
+      ]
+    },
+    "banking": {
+      "label": "Banque",
+      "category": "insurance",
+      "synonyms": [
+        "banking",
+        "banque d'investissement",
+        "banque de détail",
+        "banque privée"
+      ]
+    },
+    "credit_analysis": {
+      "label": "Analyse de crédit",
+      "category": "insurance",
+      "synonyms": [
+        "credit analysis",
+        "octroi de crédit",
+        "scoring crédit"
+      ]
+    },
+    "wealth_mgmt": {
+      "label": "Gestion de patrimoine",
+      "category": "insurance",
+      "synonyms": [
+        "conseil en patrimoine",
+        "wealth management"
+      ]
+    },
+    "fintech": {
+      "label": "Fintech",
+      "category": "insurance",
+      "synonyms": [
+        "insurtech",
+        "néobanque",
+        "paiement en ligne"
+      ]
+    },
+    "supplier_negotiation": {
+      "label": "Négociation fournisseurs",
+      "category": "procurement",
+      "synonyms": [
+        "négociation d'achats",
+        "supplier negotiation"
+      ]
+    },
+    "tenders": {
+      "label": "Appels d'offres",
+      "category": "procurement",
+      "synonyms": [
+        "appel d'offres",
+        "marchés publics",
+        "rfp",
+        "tender"
+      ]
+    },
+    "supplier_mgmt": {
+      "label": "Gestion des fournisseurs",
+      "category": "procurement",
+      "synonyms": [
+        "panel fournisseurs",
+        "référencement fournisseurs",
+        "supplier management"
+      ]
+    },
+    "demand_planning": {
+      "label": "Planification de la demande",
+      "category": "supplychain",
+      "synonyms": [
+        "demand planning",
+        "planification industrielle",
+        "prévision de la demande"
+      ]
+    },
+    "warehouse": {
+      "label": "Gestion d'entrepôt",
+      "category": "supplychain",
+      "synonyms": [
+        "entrepôt",
+        "préparation de commandes",
+        "wms"
+      ]
+    },
+    "transport": {
+      "label": "Transport et logistique",
+      "category": "supplychain",
+      "synonyms": [
+        "affrètement",
+        "logistique internationale",
+        "tms",
+        "transport"
+      ]
+    },
+    "sop": {
+      "label": "S&OP",
+      "category": "supplychain",
+      "synonyms": [
+        "sales and operations planning"
+      ]
+    },
+    "marketplaces": {
+      "label": "Marketplaces",
+      "category": "ecommerce",
+      "synonyms": [
+        "amazon seller",
+        "cdiscount",
+        "place de marché"
+      ]
+    },
+    "product_catalog": {
+      "label": "Gestion de catalogue produit",
+      "category": "ecommerce",
+      "synonyms": [
+        "catalogue produits",
+        "fiches produits",
+        "pim"
+      ]
+    },
+    "cro": {
+      "label": "Optimisation du taux de conversion",
+      "category": "ecommerce",
+      "synonyms": [
+        "conversion rate optimization",
+        "cro",
+        "taux de conversion"
+      ]
+    },
+    "esg_reporting": {
+      "label": "Reporting ESG",
+      "category": "sustainability",
+      "synonyms": [
+        "csrd",
+        "reporting extra-financier",
+        "reporting rse",
+        "taxonomie européenne"
+      ]
+    },
+    "energy_transition": {
+      "label": "Transition énergétique",
+      "category": "sustainability",
+      "synonyms": [
+        "efficacité énergétique",
+        "économie circulaire",
+        "énergies renouvelables"
+      ]
+    },
+    "scrum": {
+      "label": "Scrum",
+      "category": "pm",
+      "synonyms": [
+        "backlog",
+        "scrum master",
+        "sprint planning"
+      ]
+    },
+    "kanban": {
+      "label": "Kanban",
+      "category": "pm",
+      "synonyms": []
+    },
+    "pmp": {
+      "label": "PMP / PRINCE2",
+      "category": "pm",
+      "synonyms": [
+        "pmp",
+        "prince2",
+        "project management professional"
+      ]
+    },
+    "ms_project": {
+      "label": "Microsoft Project",
+      "category": "pm",
+      "synonyms": [
+        "diagramme de gantt",
+        "gantt",
+        "ms project"
+      ]
+    },
+    "pmo": {
+      "label": "PMO",
+      "category": "pm",
+      "synonyms": [
+        "bureau de projets",
+        "project management office"
+      ]
+    },
+    "risk_projects": {
+      "label": "Gestion des risques projet",
+      "category": "pm",
+      "synonyms": [
+        "pilotage de planning",
+        "planning projet",
+        "suivi de projet"
+      ]
+    }
+  }
+}
