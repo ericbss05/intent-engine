@@ -78,6 +78,17 @@ describe("preferences schema (Zod)", () => {
 });
 
 describe("PreferencesForm", () => {
+  // « Continuer » valide l'étape de façon asynchrone : on attend que l'étape suivante soit
+  // marquée comme courante avant de recliquer, sinon le second clic viserait l'ancienne étape.
+  async function goNext(nextStepLabel: string) {
+    fireEvent.click(screen.getByRole("button", { name: "Continuer" }));
+    await waitFor(() =>
+      expect(document.querySelector('li[aria-current="step"]')?.textContent).toContain(
+        nextStepLabel,
+      ),
+    );
+  }
+
   function stub(prefsStatus: number) {
     const calls: { url: string; method: string; body?: string }[] = [];
     vi.stubGlobal(
@@ -100,9 +111,16 @@ describe("PreferencesForm", () => {
   it("does not call the server when the form is invalid and shows French messages", async () => {
     const calls = stub(404);
     render(<PreferencesForm />);
-    fireEvent.click(await screen.findByRole("button", { name: "Enregistrer" }));
+    // Étape 1 vide : « Continuer » refuse d'avancer et explique pourquoi.
+    fireEvent.click(await screen.findByRole("button", { name: "Continuer" }));
     expect(await screen.findByText("Indiquez le métier visé (2 caractères minimum).")).toBeTruthy();
-    expect(screen.getByText("Choisissez au moins un secteur.")).toBeTruthy();
+    // Contrat (« stage » par défaut) + métier remplis : on passe à l'étape Secteurs.
+    fireEvent.change(screen.getByLabelText("Métier visé"), { target: { value: "Data analyst" } });
+    await goNext("Secteurs");
+    // Aucun secteur choisi : l'étape 2 refuse d'avancer.
+    fireEvent.click(screen.getByRole("button", { name: "Continuer" }));
+    expect(await screen.findByText("Choisissez au moins un secteur.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Enregistrer" })).toBeNull();
     expect(calls.some((c) => c.method === "PUT")).toBe(false);
   });
 
@@ -112,7 +130,10 @@ describe("PreferencesForm", () => {
     const role = (await screen.findByLabelText("Métier visé")) as HTMLInputElement;
     await waitFor(() => expect(role.value).toBe("Data analyst"));
     fireEvent.change(role, { target: { value: "Auditeur junior" } });
-    fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
+    await goNext("Secteurs");
+    await goNext("Zone de recherche");
+    await goNext("Entreprises");
+    fireEvent.click(await screen.findByRole("button", { name: "Enregistrer" }));
     expect(await screen.findByText("Préférences enregistrées.")).toBeTruthy();
     const put = calls.find((c) => c.method === "PUT")!;
     expect(JSON.parse(put.body!).target_role).toBe("Auditeur junior");

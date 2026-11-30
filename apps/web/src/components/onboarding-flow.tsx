@@ -56,12 +56,13 @@ function ScrollToRead({
     check();
     box.addEventListener("scroll", check, { passive: true });
     // Le contenu peut changer de hauteur (chargement de la police, redimensionnement).
-    const observer = new ResizeObserver(check);
-    observer.observe(box);
-    if (box.firstElementChild) observer.observe(box.firstElementChild);
+    // ResizeObserver absent de certains environnements (jsdom des tests) : on s'en passe alors.
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(check) : undefined;
+    observer?.observe(box);
+    if (box.firstElementChild) observer?.observe(box.firstElementChild);
     return () => {
       box.removeEventListener("scroll", check);
-      observer.disconnect();
+      observer?.disconnect();
     };
   }, [onReachedEnd]);
 
