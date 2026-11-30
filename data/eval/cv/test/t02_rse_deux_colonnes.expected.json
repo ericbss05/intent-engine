@@ -1,0 +1,42 @@
+{
+ "skills": [
+  "csr",
+  "esg_reporting",
+  "project_management",
+  "budgeting",
+  "communication",
+  "training",
+  "word",
+  "powerpoint"
+ ],
+ "skills_out_of_dictionary": [
+  "animation d'ateliers"
+ ],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "C1"
+  },
+  {
+   "lang": "de",
+   "level": "A1"
+  }
+ ],
+ "certifications": [],
+ "education_count": 1,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Maxime Colin"
+  ],
+  "emails": [
+   "maxime.colin@example.test"
+  ],
+  "phones": [],
+  "addresses": []
+ }
+}

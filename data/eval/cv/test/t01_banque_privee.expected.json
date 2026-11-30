@@ -1,0 +1,43 @@
+{
+ "skills": [
+  "banking",
+  "credit_analysis",
+  "risk_management",
+  "powerpoint",
+  "bloomberg",
+  "compliance",
+  "wealth_mgmt",
+  "excel",
+  "vba"
+ ],
+ "skills_out_of_dictionary": [
+  "ouverture de comptes"
+ ],
+ "languages": [
+  {
+   "lang": "en",
+   "level": "B2"
+  },
+  {
+   "lang": "it",
+   "level": "B1"
+  }
+ ],
+ "certifications": [
+  "TOEFL"
+ ],
+ "education_count": 2,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Élodie Marchand"
+  ],
+  "emails": [
+   "elodie.marchand@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 21"
+  ],
+  "addresses": []
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "t06_data_en",
+ "layout": "single",
+ "header": [
+  "Oliver Grant",
+  "oliver.grant@example.test | +33 6 00 00 00 26",
+  "MSc Data and Business student - data analyst internship"
+ ],
+ "sections": [
+  {
+   "title": "WORK EXPERIENCE",
+   "lines": [
+    "Data analyst intern - Back Market",
+    "April 2025 - September 2025",
+    "- Built ETL pipelines orchestrated with Airflow and dbt, modelling in SQL",
+    "- Ran A/B testing on the checkout flow; statistics reports in Tableau",
+    "Research assistant - University of Edinburgh",
+    "June 2024 - August 2024",
+    "- Machine learning prototypes in Python (scikit-learn), versioned on Git"
+   ],
+   "column": 0
+  },
+  {
+   "title": "TECHNICAL SKILLS",
+   "lines": [
+    "Python, R, SQL",
+    "Airflow, dbt, Docker",
+    "Tableau",
+    "AWS"
+   ],
+   "column": 0
+  },
+  {
+   "title": "EDUCATION",
+   "lines": [
+    "MSc Data and Business Analytics - ESSEC Business School",
+    "2024 - 2026",
+    "BSc Mathematics - University of Edinburgh",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUAGES",
+   "lines": [
+    "English - native",
+    "French - B2"
+   ],
+   "column": 0
+  },
+  {
+   "title": "CERTIFICATIONS",
+   "lines": [
+    "AWS Certified Cloud Practitioner"
+   ],
+   "column": 0
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "skills": [
+  "etl",
+  "airflow",
+  "dbt",
+  "sql",
+  "ab_testing",
+  "statistics",
+  "tableau",
+  "machine_learning",
+  "python",
+  "scikit_learn",
+  "git",
+  "r_lang",
+  "docker",
+  "aws"
+ ],
+ "skills_out_of_dictionary": [],
+ "languages": [
+  {
+   "lang": "en",
+   "level": "natif"
+  },
+  {
+   "lang": "fr",
+   "level": "B2"
+  }
+ ],
+ "certifications": [
+  "AWS Certified Cloud Practitioner"
+ ],
+ "education_count": 2,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Oliver Grant"
+  ],
+  "emails": [
+   "oliver.grant@example.test"
+  ],
+  "phones": [
+   "+33 6 00 00 00 26"
+  ],
+  "addresses": []
+ }
+}

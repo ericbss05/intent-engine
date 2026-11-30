@@ -1,0 +1,46 @@
+{
+ "skills": [
+  "sap",
+  "excel",
+  "negotiation",
+  "supplier_negotiation",
+  "supplier_mgmt",
+  "tenders",
+  "lean",
+  "procurement",
+  "dashboarding",
+  "inventory"
+ ],
+ "skills_out_of_dictionary": [
+  "emballages"
+ ],
+ "languages": [
+  {
+   "lang": "fr",
+   "level": "natif"
+  },
+  {
+   "lang": "en",
+   "level": "B2"
+  },
+  {
+   "lang": "es",
+   "level": "A2"
+  }
+ ],
+ "certifications": [],
+ "education_count": 2,
+ "experience_count": 2,
+ "pii": {
+  "names": [
+   "Paul Vidal"
+  ],
+  "emails": [
+   "paul.vidal@example.test"
+  ],
+  "phones": [
+   "06 00 00 00 24"
+  ],
+  "addresses": []
+ }
+}

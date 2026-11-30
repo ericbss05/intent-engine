@@ -1,0 +1,60 @@
+{
+ "id": "t02_rse_deux_colonnes",
+ "layout": "two_columns",
+ "header": [
+  "Maxime Colin",
+  "maxime.colin@example.test",
+  "Bachelor Management responsable - alternance 12 mois"
+ ],
+ "sections": [
+  {
+   "title": "PARCOURS",
+   "lines": [
+    "Chargé de mission RSE (alternance) - Coopérative Agricole Sud",
+    "Septembre 2024 - Août 2025",
+    "- Réalisation du bilan carbone de 3 sites",
+    "- Premier reporting extra-financier en vue de la CSRD, animation d'ateliers de sensibilisation",
+    "Assistant projet - Association Énergie Citoyenne",
+    "Juin 2023 - Août 2023",
+    "- Gestion de projet d'un événement de 300 personnes, suivi du budget"
+   ],
+   "column": 0
+  },
+  {
+   "title": "ÉTUDES",
+   "lines": [
+    "Bachelor Management responsable - École de Gestion de Tours",
+    "2022 - 2025"
+   ],
+   "column": 0
+  },
+  {
+   "title": "SAVOIR-FAIRE",
+   "lines": [
+    "RSE et développement durable",
+    "Reporting ESG",
+    "Gestion de projet",
+    "Communication interne",
+    "Formation des collaborateurs",
+    "Word, PowerPoint"
+   ],
+   "column": 1
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : courant",
+    "Allemand : notions"
+   ],
+   "column": 1
+  },
+  {
+   "title": "VIE ASSOCIATIVE",
+   "lines": [
+    "Président du club environnement : Excel pour le suivi des adhésions, SEO du blog"
+   ],
+   "column": 1
+  }
+ ]
+}

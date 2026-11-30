@@ -1,0 +1,63 @@
+{
+ "id": "t03_ecommerce_bandeau",
+ "layout": "sidebar",
+ "header": [
+  "Lina Haddad",
+  "lina.haddad@example.test",
+  "06 00 00 00 23",
+  "Lille"
+ ],
+ "sections": [
+  {
+   "title": "CONTACT",
+   "lines": [
+    "lina.haddad@example.test",
+    "06 00 00 00 23",
+    "Lille"
+   ],
+   "column": 0
+  },
+  {
+   "title": "OUTILS",
+   "lines": [
+    "Shopify",
+    "Google Analytics 4",
+    "Excel",
+    "Canva",
+    "Klaviyo"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : langue maternelle",
+    "Anglais : C1",
+    "Arabe : B2"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master E-commerce et Marketing digital - Skema Business School",
+    "2024 - 2026"
+   ],
+   "column": 1
+  },
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "E-merchandiser (stage) - Maison Duval",
+    "Mars 2025 - Août 2025",
+    "- Mise en ligne de 400 fiches produits sur Shopify, optimisation du taux de conversion",
+    "- Gestion du compte Amazon Seller Central, tests A/B des visuels, newsletters hebdomadaires",
+    "- Suivi du trafic SEO dans Google Analytics",
+    "Vendeuse - Boutique Maison Duval",
+    "Juillet 2024 - Septembre 2024",
+    "- Vente en magasin, caisse"
+   ],
+   "column": 1
+  }
+ ]
+}

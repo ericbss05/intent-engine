@@ -1,0 +1,65 @@
+{
+ "id": "t01_banque_privee",
+ "layout": "single",
+ "header": [
+  "Élodie Marchand",
+  "elodie.marchand@example.test - 06 00 00 00 21",
+  "Étudiante en Master Banque et Finance - stage de fin d'études"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire banque privée - Banque Régionale du Centre",
+    "06/2025 - 11/2025",
+    "- Analyse de dossiers de crédit et suivi du risque de crédit du portefeuille",
+    "- Préparation de présentations clients sous PowerPoint, veille quotidienne sur Bloomberg",
+    "- Contrôles KYC et reporting LCB-FT",
+    "Conseillère clientèle (job d'été) - Crédit Mutuel",
+    "07/2024 - 08/2024",
+    "- Accueil, ouverture de comptes, premiers conseils en gestion de patrimoine"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES TECHNIQUES",
+   "lines": [
+    "Excel (macros VBA), Bloomberg",
+    "Notions de gestion de patrimoine"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Banque et Finance - Université de Poitiers",
+    "2024 - 2026",
+    "Licence AES - Université de Poitiers",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Anglais - niveau avancé",
+    "Italien - B1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "CERTIFICATIONS",
+   "lines": [
+    "TOEFL iBT 102/120"
+   ],
+   "column": 0
+  },
+  {
+   "title": "HOBBIES",
+   "lines": [
+    "Théâtre, piano, bénévolat au Secours populaire (tenue de caisse sur Excel)"
+   ],
+   "column": 0
+  }
+ ]
+}
