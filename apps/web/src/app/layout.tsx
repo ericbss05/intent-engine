@@ -2,19 +2,19 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { frFR } from "@clerk/localizations";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Inter } from "next/font/google";
+import { Cormorant } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-// Inter est la seule police de la charte (DESIGN.md §4). L'axe « opsz » (optical size) adapte
-// le dessin des lettres à leur taille : plus fin pour les grands titres, plus ouvert pour le texte.
-// Variable nommée --font-inter (et non --font-sans) pour ne pas entrer en conflit avec le nom
-// --font-sans de Tailwind, qui contient la pile complète (voir globals.css).
-const inter = Inter({
+// Cormorant (titres) : next/font la télécharge au build et la sert depuis notre propre domaine.
+// Aucune requête vers Google au runtime (RGPD : l'adresse IP du visiteur ne leur est pas transmise).
+// Le texte courant utilise la pile système Helvetica Neue (tokens.css), donc rien à charger.
+// Variable nommée --font-cormorant : tokens.css l'insère dans --font-serif avec ses polices de repli.
+const cormorant = Cormorant({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-cormorant",
   display: "swap",
-  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -22,39 +22,46 @@ export const metadata: Metadata = {
   description: "Aide à la recherche de stage et d'alternance",
 };
 
-// Apparence des composants Clerk (connexion, inscription, menu du compte) alignée sur la charte :
-// encre pour l'action principale, contour de champ #8F8981, aucune ombre, rayon de 8 px.
+// Apparence des composants Clerk (connexion, inscription, menu du compte) alignée sur la charte v5.
+// Les couleurs sont des références aux tokens (var(--…)) : aucune valeur hexadécimale ici, et un
+// changement dans tokens.css se répercute sur Clerk. Encre pour l'action principale, bouton pilule,
+// champs à 20 px de rayon, aucune ombre ni dégradé sur les éléments Clerk.
 const clerkAppearance = {
   variables: {
-    colorPrimary: "#141414",
-    colorPrimaryForeground: "#ffffff",
-    colorForeground: "#141414",
-    colorMutedForeground: "#6b665f",
-    colorBackground: "#ffffff",
-    colorInput: "#ffffff",
-    colorInputForeground: "#141414",
-    colorBorder: "#8f8981",
-    colorDanger: "#b3261e",
-    colorSuccess: "#1f7a4d",
-    colorRing: "#141414",
+    colorPrimary: "var(--ink)",
+    colorPrimaryForeground: "var(--white)",
+    colorForeground: "var(--ink)",
+    colorMutedForeground: "var(--ink-soft)",
+    colorBackground: "var(--surface)",
+    colorInput: "var(--surface)",
+    colorInputForeground: "var(--ink)",
+    colorBorder: "var(--border-input)",
+    colorDanger: "var(--danger)",
+    colorSuccess: "var(--success)",
+    colorRing: "var(--ink)",
     colorShadow: "transparent",
-    borderRadius: "0.5rem",
+    borderRadius: "1.25rem",
     fontFamily: "inherit",
   },
   elements: {
     cardBox: { boxShadow: "none", border: "none" },
     card: { boxShadow: "none", border: "none", backgroundImage: "none" },
-    // Clerk met par défaut un dégradé et une ombre sur ses boutons et champs : la charte les interdit.
+    // Clerk met par défaut un dégradé et une ombre sur ses boutons et champs.
     formButtonPrimary: {
       backgroundImage: "none !important",
       boxShadow: "none !important",
+      borderRadius: "999px !important",
       "&::after": { display: "none" },
     },
     socialButtonsBlockButton: {
       boxShadow: "none !important",
-      border: "1px solid #8f8981 !important",
+      borderRadius: "999px !important",
+      border: "1px solid var(--border-input) !important",
     },
-    formFieldInput: { boxShadow: "none !important", border: "1px solid #8f8981 !important" },
+    formFieldInput: {
+      boxShadow: "none !important",
+      border: "1px solid var(--border-input) !important",
+    },
     footer: { background: "transparent", backgroundImage: "none" },
     footerAction: { background: "transparent" },
   },
@@ -69,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       signUpUrl="/sign-up"
       signInFallbackRedirectUrl="/account"
     >
-      <html lang="fr" className={`${inter.variable} h-full antialiased`}>
+      <html lang="fr" className={`${cormorant.variable} h-full antialiased`}>
         <body className="min-h-full flex flex-col">{children}</body>
       </html>
     </ClerkProvider>
