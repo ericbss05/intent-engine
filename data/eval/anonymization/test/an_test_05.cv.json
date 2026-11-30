@@ -1,0 +1,63 @@
+{
+ "id": "an_test_05",
+ "layout": "raw_winansi",
+ "header": [
+  "Marie BOUVET",
+  "Étudiante en école de commerce",
+  "75 rue de Gérard",
+  "38108 Mary-sur-Legrand",
+  "https://www.bouvet-portfolio.fr | 06-50-54-86-12",
+  "marie.bouvet@outlook.fr",
+  "linkedin.com/in/marie-bouvet-83",
+  "N° sécurité sociale : 2 00 12 41 527 845 81",
+  "IBAN : FR40 5240 5804 6859 9410 9407 003"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Hugo Boss, Tours",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur AWS et GPEC, reporting en anglais",
+    "- Tutrice de stage : Joseph Chauveau",
+    "Assistant - Pierre Fabre, Montpellier",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur LinkedIn Ads"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - KEDGE Business School",
+    "2024 - 2026",
+    "Licence Gestion - Université de Lille",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "AWS, GPEC, LinkedIn Ads, PowerPoint",
+    "Tailwind CSS, Trésorerie, Web scraping, SQL"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "an_test_04",
+ "layout": "design",
+ "header": [
+  "Pierpaolo Canali",
+  "Stage de fin d'études - Supply chain",
+  "52 rue Leroy, 57101 Dupré-sur-Mer",
+  "https://www.linkedin.com/in/pierpaolo-canali-16 | +33 (0)7 78 50 74 10",
+  "pierpaolocanali@yahoo.fr",
+  "Né le 22/10/2003 à Raymond",
+  "N° sécurité sociale : 2 01 04 52 713 218 86",
+  "IBAN : FR80 5301 8391 3893 4794 2132 903"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Back Market, Rennes",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Reporting ESG et Hadoop, reporting en anglais",
+    "- Tutrice de stage : Paul Lebon",
+    "Assistant - Pierre Fabre, Strasbourg",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Figma"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - IUT de Roanne",
+    "2024 - 2026",
+    "Licence Gestion - Université de Lille",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Reporting ESG, Hadoop, Figma, Actuariat",
+    "VBA, Banque, Veille juridique, SEA"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

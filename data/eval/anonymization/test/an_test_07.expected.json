@@ -1,0 +1,61 @@
+{
+ "candidate": {
+  "name": "LOPES Julien",
+  "email": "julienlopes@outlook.fr",
+  "phone_digits": "212631418403"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "LOPES Julien",
+    "role": "candidate"
+   },
+   {
+    "text": "Chantal Fouquet",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "julienlopes@outlook.fr"
+  ],
+  "phones": [
+   {
+    "text": "+212 6 31 41 84 03",
+    "digits": "212631418403"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/julien-lopes-17"
+  ],
+  "addresses": [
+   {
+    "street": null,
+    "postcode": null,
+    "city": "Gillet",
+    "city_only": true
+   }
+  ],
+  "birth_dates": [
+   "15/12/2002"
+  ],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Photographie",
+  "Analyse financière",
+  "Node.js",
+  "Analyse de données",
+  "Facturation",
+  "SQL",
+  "Formation professionnelle",
+  "GraphQL",
+  "emlyon business school",
+  "IUT de Roanne",
+  "Pierre Fabre",
+  "Hugo Boss",
+  "Tours",
+  "Strasbourg"
+ ],
+ "name_style": "surname_first_upper"
+}

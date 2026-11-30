@@ -1,0 +1,60 @@
+{
+ "candidate": {
+  "name": "Karim El Amrani",
+  "email": "karim.el.amrani+stage@outlook.fr",
+  "phone_digits": "0618289410"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Karim El Amrani",
+    "role": "candidate"
+   },
+   {
+    "text": "Amélie Blanc",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "karim.el.amrani+stage@outlook.fr"
+  ],
+  "phones": [
+   {
+    "text": "0618289410",
+    "digits": "0618289410"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/karim-el-amrani-22",
+   "github.com/karimel."
+  ],
+  "addresses": [
+   {
+    "street": null,
+    "postcode": null,
+    "city": "Masse-la-Forêt",
+    "city_only": true
+   }
+  ],
+  "birth_dates": [],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Jira",
+  "Assurance",
+  "Gestion des risques projet",
+  "Bash",
+  "Supply chain",
+  "Web scraping",
+  "Premiere Pro",
+  "Montage vidéo",
+  "Audencia",
+  "IUT de Roanne",
+  "Michelin",
+  "Crédit Agricole",
+  "Rennes",
+  "Dijon"
+ ],
+ "name_style": "special"
+}

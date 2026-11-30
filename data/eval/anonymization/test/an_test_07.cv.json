@@ -1,0 +1,60 @@
+{
+ "id": "an_test_07",
+ "layout": "single",
+ "header": [
+  "LOPES Julien",
+  "Étudiante en école de commerce",
+  "Gillet",
+  "linkedin.com/in/julien-lopes-17 | +212 6 31 41 84 03",
+  "julienlopes@outlook.fr",
+  "Née le 15/12/2002 à Laporte-sur-Girard"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Pierre Fabre, Tours",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Photographie et Analyse financière, reporting en anglais",
+    "- Tutrice de stage : Chantal Fouquet",
+    "Assistant - Hugo Boss, Strasbourg",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Node.js"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - emlyon business school",
+    "2024 - 2026",
+    "Licence Gestion - IUT de Roanne",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Photographie, Analyse financière, Node.js, Analyse de données",
+    "Facturation, SQL, Formation professionnelle, GraphQL"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

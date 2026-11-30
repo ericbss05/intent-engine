@@ -1,0 +1,53 @@
+{
+ "candidate": {
+  "name": "Constance Jean",
+  "email": "constance.jean+stage@icloud.com",
+  "phone_digits": "447700900796"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Constance Jean",
+    "role": "candidate"
+   },
+   {
+    "text": "Claire Chartier",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "constance.jean+stage@icloud.com"
+  ],
+  "phones": [
+   {
+    "text": "+44 7700 900796",
+    "digits": "447700900796"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/constance-jean-21",
+   "github.com/constancejea"
+  ],
+  "addresses": [
+   {
+    "street": "86 chemin de Chartier",
+    "postcode": "77127",
+    "city": "Dufourboeuf"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Négociation",
+  "Sage",
+  "Microsoft Project",
+  "Scrum",
+  "VBA",
+  "Refinitiv Eikon",
+  "React",
+  "Marque employeur"
+ ],
+ "name_style": "plain"
+}

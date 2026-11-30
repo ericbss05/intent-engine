@@ -1,0 +1,62 @@
+{
+ "id": "an_test_01",
+ "layout": "two_columns",
+ "header": [
+  "CHARTIER Arnaude",
+  "Stage de fin d'études - Supply chain",
+  "90 impasse Marthe Bernier",
+  "97270 Leleu-sur-Berger",
+  "arnaude.chartier+stage@yahoo.fr | linkedin.com/in/arnaude-chartier-73",
+  "https://www.chartier-portfolio.fr",
+  "07.35.98.92.50",
+  "Née le 13/11/2000 à Cohennec"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Hugo Boss, Strasbourg",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Web scraping et Consolidation, reporting en anglais",
+    "- Tutrice de stage : Pauline Boulanger",
+    "Assistant - Michelin, Tours",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur CapCut"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - Université de Lille",
+    "2024 - 2026",
+    "Licence Gestion - IUT de Roanne",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Web scraping, Consolidation, CapCut, Spring",
+    "Clienteling, Négociation fournisseurs, Bloomberg, Bash"
+   ],
+   "column": 1
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 1
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "an_test_03",
+ "layout": "table",
+ "header": [
+  "Karim El Amrani",
+  "Alternance Marketing digital",
+  "Masse-la-Forêt",
+  "0618289410 | linkedin.com/in/karim-el-amrani-22",
+  "karim.el.amrani+stage@outlook.fr",
+  "github.com/karimel."
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Michelin, Rennes",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Jira et Assurance, reporting en anglais",
+    "- Tutrice de stage : Amélie Blanc",
+    "Assistant - Crédit Agricole, Dijon",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Gestion des risques projet"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - Audencia",
+    "2024 - 2026",
+    "Licence Gestion - IUT de Roanne",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Jira, Assurance, Gestion des risques projet, Bash",
+    "Supply chain, Web scraping, Premiere Pro, Montage vidéo"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}
