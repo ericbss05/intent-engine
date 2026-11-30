@@ -102,7 +102,7 @@ Option à instruire en parallèle (partie 6b) : **offres réelles** via sources 
 **Terminé quand** : rappel des compétences mesuré sur les 10 CV (objectif de départ ≈ 80 %).
 **À valider** : la liste du dictionnaire, l'écran de validation.
 
-## Partie 4 — Anonymisation (module du backend Python) + mesure (4 j) — *porte de décision*
+## Partie 4 — Anonymisation (module du backend Python) + mesure (4 j) — *porte de décision* — statut : code terminé, mesure faite sur CV synthétiques, **en attente de validation ; AUCUNE activation** (voir `docs/reports/part-04.md`)
 **Objectif** : masquer les informations identifiantes avant tout envoi à un LLM.
 **Technos** : Presidio (détection/masquage), spaCy (modèle français), regex (emails, téléphones, URLs), interface `Anonymizer`, dans le backend FastAPI (même hébergeur UE, plus de service séparé ni d'authentification entre services).
 **Livrables** : module déployé, **aperçu pour l'étudiant** de ce qui serait envoyé, rapport de mesure (taux de détection par type : noms, adresses, contacts) sur les 10 CV annotés.
