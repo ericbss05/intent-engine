@@ -71,11 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <html lang="fr" className={`${inter.variable} h-full antialiased`}>
         <body className="min-h-full flex flex-col">
-          {/* L'en-tête lit la session (donnée dynamique) : avec cacheComponents, elle doit être
-              dans un Suspense, sinon Next.js ne peut pas pré-rendre le reste de la page. */}
-          <Suspense fallback={<div className="h-16" />}>
-            <SiteHeader />
-          </Suspense>
+      
           {children}
         </body>
       </html>
