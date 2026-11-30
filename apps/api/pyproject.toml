@@ -12,10 +12,14 @@ dependencies = [
     "sqlalchemy>=2.1.9",
     "uvicorn[standard]>=0.54.0",
     "pdfplumber>=0.11.11",
+    "presidio-analyzer==2.2.366",
+    "spacy==3.8.18",
+    "fr-core-news-md",
 ]
 
 [dependency-groups]
 dev = [
+    "faker==40.63.0",
     "fpdf2>=2.9.0",
     "httpx>=0.29.0",
     "httpx2>=2.16.2",
@@ -27,6 +31,9 @@ dev = [
 # Application (pas une librairie) : uv ne construit pas de paquet.
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+fr-core-news-md = { url = "https://github.com/explosion/spacy-models/releases/download/fr_core_news_md-3.8.0/fr_core_news_md-3.8.0-py3-none-any.whl" }
 
 [tool.ruff]
 line-length = 100
