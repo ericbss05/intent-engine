@@ -1,0 +1,60 @@
+{
+ "id": "an_tuning_07",
+ "layout": "single",
+ "header": [
+  "RIVIÈRE Xavier",
+  "Alternance Marketing digital",
+  "Blanchet",
+  "+212 6 36 70 48 38 | linkedin.com/in/xavier-riviere-54",
+  "xavier.riviere@free.fr",
+  "Née le 17/12/2002 à Valette"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Orange Business, Bordeaux",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Excel et Vue.js, reporting en anglais",
+    "- Tutrice de stage : Martine Loiseau",
+    "Assistant - Decathlon, Marseille",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Recrutement"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - ESCP Business School",
+    "2024 - 2026",
+    "Licence Gestion - NEOMA Business School",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Excel, Vue.js, Recrutement, Oracle",
+    "Google Workspace, Gestion de projet, Entrepreneuriat, Analyse de crédit"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

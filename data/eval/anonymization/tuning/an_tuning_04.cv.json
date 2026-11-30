@@ -1,0 +1,60 @@
+{
+ "id": "an_tuning_04",
+ "layout": "design",
+ "header": [
+  "Pierpaolo Canali",
+  "Étudiant en Master Finance",
+  "11 rue Véronique Faure, 03159 Saint Sébastien",
+  "+33 (0)7 11 72 71 14 | https://www.linkedin.com/in/pierpaolo-canali-72",
+  "pcanali@yahoo.fr",
+  "Né le 10/06/2000 à Weber"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Capgemini, Toulouse",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Droit des affaires et Leadership, reporting en anglais",
+    "- Tutrice de stage : Yves Julien",
+    "Assistant - Orange Business, Marseille",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Canva"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - HEC Paris",
+    "2024 - 2026",
+    "Licence Gestion - Sciences Po",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Droit des affaires, Leadership, Canva, A/B testing",
+    "Négociation, Customer success, dbt, Kanban"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

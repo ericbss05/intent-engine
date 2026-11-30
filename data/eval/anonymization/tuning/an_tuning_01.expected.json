@@ -1,0 +1,61 @@
+{
+ "candidate": {
+  "name": "HERNANDEZ Auguste",
+  "email": "augustehernandez@gmail.com",
+  "phone_digits": "0719155636"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "HERNANDEZ Auguste",
+    "role": "candidate"
+   },
+   {
+    "text": "Louise Tanguy",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "augustehernandez@gmail.com"
+  ],
+  "phones": [
+   {
+    "text": "07.19.15.56.36",
+    "digits": "0719155636"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/auguste-hernandez-42",
+   "https://www.hernandez-portfolio.fr"
+  ],
+  "addresses": [
+   {
+    "street": "73 impasse de Blanchet",
+    "postcode": "07829",
+    "city": "Chauvet"
+   }
+  ],
+  "birth_dates": [
+   "10/10/2002"
+  ],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Banque",
+  "Power BI",
+  "Microsoft Dynamics",
+  "Tailwind CSS",
+  "Veille juridique",
+  "Expertise immobilière",
+  "Refinitiv Eikon",
+  "Modélisation financière",
+  "IAE Lyon",
+  "NEOMA Business School",
+  "Orange Business",
+  "L'Oréal",
+  "Bordeaux",
+  "Nantes"
+ ],
+ "name_style": "surname_first_upper"
+}

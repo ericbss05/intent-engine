@@ -1,0 +1,62 @@
+{
+ "candidate": {
+  "name": "ROBERT JOURDAN",
+  "email": "robertjourdan@free.fr",
+  "phone_digits": "33660652826"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "ROBERT JOURDAN",
+    "role": "candidate"
+   },
+   {
+    "text": "Bernard Petitjean",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "robertjourdan@free.fr"
+  ],
+  "phones": [
+   {
+    "text": "+33 6 60 65 28 26",
+    "digits": "33660652826"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/robert-jourdan-84"
+  ],
+  "addresses": [
+   {
+    "street": "73 avenue de Thibault",
+    "postcode": "31165",
+    "city": "Da SilvaVille"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [
+   "2 05 01 07 745 487 22"
+  ],
+  "iban": [
+   "FR7478318080856351703535879"
+  ]
+ },
+ "keep": [
+  "Power BI",
+  "Droit du travail",
+  "Bloomberg",
+  "Paie",
+  "Adobe Creative Suite",
+  "PrestaShop",
+  "A/B testing",
+  "Java",
+  "IAE Lyon",
+  "ESSEC Business School",
+  "Louis Vuitton",
+  "Christian Dior",
+  "Lyon",
+  "Bordeaux"
+ ],
+ "name_style": "all_upper"
+}

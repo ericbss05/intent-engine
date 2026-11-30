@@ -1,0 +1,61 @@
+{
+ "id": "an_tuning_10",
+ "layout": "sidebar_full",
+ "header": [
+  "Germana Gradenigo",
+  "Stage de fin d'études - Supply chain",
+  "22 place",
+  "de Launay, 83977 Saint Luce",
+  "germana.gradenigo+stage@gmail.com | +33 6 67 15 29 86",
+  "https://www.linkedin.com/in/germana-gradenigo-12",
+  "Né le 26/12/2003 à Letellier"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Capgemini, Lyon",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Réseaux et Apache Airflow, reporting en anglais",
+    "- Tutrice de stage : Célina Delahaye",
+    "Assistant - Louis Vuitton, Marseille",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Formation professionnelle"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - Sciences Po",
+    "2024 - 2026",
+    "Licence Gestion - NEOMA Business School",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Réseaux, Apache Airflow, Formation professionnelle, Réseaux sociaux",
+    "Cybersécurité, ETL, SEM, CRM"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

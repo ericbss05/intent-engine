@@ -1,0 +1,61 @@
+{
+ "candidate": {
+  "name": "RIVIÈRE Xavier",
+  "email": "xavier.riviere@free.fr",
+  "phone_digits": "212636704838"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "RIVIÈRE Xavier",
+    "role": "candidate"
+   },
+   {
+    "text": "Martine Loiseau",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "xavier.riviere@free.fr"
+  ],
+  "phones": [
+   {
+    "text": "+212 6 36 70 48 38",
+    "digits": "212636704838"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/xavier-riviere-54"
+  ],
+  "addresses": [
+   {
+    "street": null,
+    "postcode": null,
+    "city": "Blanchet",
+    "city_only": true
+   }
+  ],
+  "birth_dates": [
+   "17/12/2002"
+  ],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Excel",
+  "Vue.js",
+  "Recrutement",
+  "Oracle",
+  "Google Workspace",
+  "Gestion de projet",
+  "Entrepreneuriat",
+  "Analyse de crédit",
+  "ESCP Business School",
+  "NEOMA Business School",
+  "Orange Business",
+  "Decathlon",
+  "Bordeaux",
+  "Marseille"
+ ],
+ "name_style": "surname_first_upper"
+}

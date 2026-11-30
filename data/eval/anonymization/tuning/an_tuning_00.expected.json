@@ -1,0 +1,59 @@
+{
+ "candidate": {
+  "name": "Adélaïde Daniel",
+  "email": "adelaidedaniel@free.fr",
+  "phone_digits": "0682486066"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Adélaïde Daniel",
+    "role": "candidate"
+   },
+   {
+    "text": "Aurélie Guérin",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "adelaidedaniel@free.fr"
+  ],
+  "phones": [
+   {
+    "text": "06 82 48 60 66",
+    "digits": "0682486066"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/adelaide-daniel-65",
+   "github.com/adelaidedan"
+  ],
+  "addresses": [
+   {
+    "street": "60 impasse Pinto",
+    "postcode": "97232",
+    "city": "Alvesdan"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Merchandising visuel",
+  "Assurance",
+  "Apache Spark",
+  "Docker",
+  "PowerPoint",
+  "Banque",
+  "Email marketing",
+  "ERP",
+  "Université Paris Dauphine",
+  "Sciences Po",
+  "Christian Dior",
+  "Orange Business",
+  "Marseille",
+  "Lille"
+ ],
+ "name_style": "plain"
+}

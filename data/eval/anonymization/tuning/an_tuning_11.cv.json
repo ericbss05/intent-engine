@@ -1,0 +1,59 @@
+{
+ "id": "an_tuning_11",
+ "layout": "raw_winansi",
+ "header": [
+  "Élisabeth BOUVET",
+  "Étudiant en Master Finance",
+  "Baillynec",
+  "elisabethbouvet@icloud.com | 0751554773",
+  "linkedin.com/in/elisabeth-bouvet-67"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Decathlon, Lyon",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Laravel et Leadership, reporting en anglais",
+    "- Tutrice de stage : Alex Mathieu",
+    "Assistant - Capgemini, Lille",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Clienteling"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - HEC Paris",
+    "2024 - 2026",
+    "Licence Gestion - IAE Lyon",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Laravel, Leadership, Clienteling, Node.js",
+    "HubSpot, Vente B2C, Montage vidéo, Finance d'entreprise"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

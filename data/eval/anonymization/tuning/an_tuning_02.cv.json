@@ -1,0 +1,62 @@
+{
+ "id": "an_tuning_02",
+ "layout": "sidebar_full",
+ "header": [
+  "ROBERT JOURDAN",
+  "Étudiant en Master Finance",
+  "73 avenue",
+  "de Thibault, 31165 Da SilvaVille",
+  "https://www.linkedin.com/in/robert-jourdan-84 | robertjourdan@free.fr",
+  "+33 6 60 65 28 26",
+  "N° sécurité sociale : 2 05 01 07 745 487 22",
+  "IBAN : FR74 7831 8080 8563 5170 3535 879"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Louis Vuitton, Lyon",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Power BI et Droit du travail, reporting en anglais",
+    "- Tutrice de stage : Bernard Petitjean",
+    "Assistant - Christian Dior, Bordeaux",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Bloomberg"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - IAE Lyon",
+    "2024 - 2026",
+    "Licence Gestion - ESSEC Business School",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Power BI, Droit du travail, Bloomberg, Paie",
+    "Adobe Creative Suite, PrestaShop, A/B testing, Java"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

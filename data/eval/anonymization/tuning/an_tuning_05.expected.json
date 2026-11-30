@@ -1,0 +1,63 @@
+{
+ "candidate": {
+  "name": "Adèle NAVARRO",
+  "email": "anavarro@free.fr",
+  "phone_digits": "0646625720"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Adèle NAVARRO",
+    "role": "candidate"
+   },
+   {
+    "text": "Dominique Daniel",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "anavarro@free.fr"
+  ],
+  "phones": [
+   {
+    "text": "06-46-62-57-20",
+    "digits": "0646625720"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/adele-navarro-78",
+   "https://www.navarro-portfolio.fr"
+  ],
+  "addresses": [
+   {
+    "street": "3 avenue de Hoarau",
+    "postcode": "42417",
+    "city": "Sainte Claude"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [
+   "2 02 07 86 630 042 87"
+  ],
+  "iban": [
+   "FR0469087399638799113684895"
+  ]
+ },
+ "keep": [
+  "PHP",
+  "Microsoft Azure",
+  "Événementiel",
+  "ETL",
+  "Product marketing",
+  "RSE",
+  "Microsoft 365",
+  "Fintech",
+  "NEOMA Business School",
+  "Sciences Po",
+  "L'Oréal",
+  "Danone",
+  "Nantes",
+  "Bordeaux"
+ ],
+ "name_style": "plain_surname_upper"
+}

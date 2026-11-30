@@ -1,0 +1,60 @@
+{
+ "id": "an_tuning_00",
+ "layout": "single",
+ "header": [
+  "Adélaïde Daniel",
+  "Étudiante en école de commerce",
+  "60 impasse Pinto, 97232 Alvesdan",
+  "adelaidedaniel@free.fr | https://www.linkedin.com/in/adelaide-daniel-65",
+  "06 82 48 60 66",
+  "github.com/adelaidedan"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Christian Dior, Marseille",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Merchandising visuel et Assurance, reporting en anglais",
+    "- Tutrice de stage : Aurélie Guérin",
+    "Assistant - Orange Business, Lille",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Apache Spark"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - Université Paris Dauphine",
+    "2024 - 2026",
+    "Licence Gestion - Sciences Po",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Merchandising visuel, Assurance, Apache Spark, Docker",
+    "PowerPoint, Banque, Email marketing, ERP"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

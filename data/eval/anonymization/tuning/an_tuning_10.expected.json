@@ -1,0 +1,60 @@
+{
+ "candidate": {
+  "name": "Germana Gradenigo",
+  "email": "germana.gradenigo+stage@gmail.com",
+  "phone_digits": "33667152986"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Germana Gradenigo",
+    "role": "candidate"
+   },
+   {
+    "text": "Célina Delahaye",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "germana.gradenigo+stage@gmail.com"
+  ],
+  "phones": [
+   {
+    "text": "+33 6 67 15 29 86",
+    "digits": "33667152986"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/germana-gradenigo-12"
+  ],
+  "addresses": [
+   {
+    "street": "22 place de Launay",
+    "postcode": "83977",
+    "city": "Saint Luce"
+   }
+  ],
+  "birth_dates": [
+   "26/12/2003"
+  ],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Réseaux",
+  "Apache Airflow",
+  "Formation professionnelle",
+  "Réseaux sociaux",
+  "Cybersécurité",
+  "ETL",
+  "SEM",
+  "CRM",
+  "Sciences Po",
+  "NEOMA Business School",
+  "Capgemini",
+  "Louis Vuitton",
+  "Lyon",
+  "Marseille"
+ ],
+ "name_style": "foreign"
+}

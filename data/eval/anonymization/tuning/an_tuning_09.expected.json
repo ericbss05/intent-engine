@@ -1,0 +1,60 @@
+{
+ "candidate": {
+  "name": "Thi Mai Nguyen",
+  "email": "thi.mai.nguyen+stage@free.fr",
+  "phone_digits": "0795070214"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Thi Mai Nguyen",
+    "role": "candidate"
+   },
+   {
+    "text": "Julie Blondel",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "thi.mai.nguyen+stage@free.fr"
+  ],
+  "phones": [
+   {
+    "text": "07.95.07.02.14",
+    "digits": "0795070214"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/thi-mai-nguyen-62",
+   "github.com/thi.maingu",
+   "https://www.nguyen-portfolio.fr"
+  ],
+  "addresses": [
+   {
+    "street": "82 chemin Diaz",
+    "postcode": "75872",
+    "city": "Toussaintboeuf"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "VBA",
+  "RSE",
+  "Finance d'entreprise",
+  "Statistiques",
+  "Web scraping",
+  "Sage",
+  "HTML/CSS",
+  "Tableau",
+  "Université Paris Dauphine",
+  "Sciences Po",
+  "Christian Dior",
+  "Orange Business",
+  "Marseille",
+  "Nantes"
+ ],
+ "name_style": "special"
+}

@@ -1,0 +1,60 @@
+{
+ "candidate": {
+  "name": "Karim El Amrani",
+  "email": "karim.el.amrani@icloud.com",
+  "phone_digits": "0680314621"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Karim El Amrani",
+    "role": "candidate"
+   },
+   {
+    "text": "Marcel Bailly",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "karim.el.amrani@icloud.com"
+  ],
+  "phones": [
+   {
+    "text": "0680314621",
+    "digits": "0680314621"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/karim-el-amrani-83",
+   "github.com/karimel."
+  ],
+  "addresses": [
+   {
+    "street": null,
+    "postcode": null,
+    "city": "Allain-sur-Lenoir",
+    "city_only": true
+   }
+  ],
+  "birth_dates": [],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Next.js",
+  "Ruby",
+  "Immobilier",
+  "Django",
+  "Tableaux de bord",
+  "Marketing automation",
+  "Optimisation du taux de conversion",
+  "Data Engineering",
+  "Université Paris Dauphine",
+  "Sciences Po",
+  "Danone",
+  "L'Oréal",
+  "Lille",
+  "Bordeaux"
+ ],
+ "name_style": "special"
+}
