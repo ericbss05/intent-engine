@@ -61,6 +61,13 @@ class SkillMatcher:
         self._ambiguous = ambiguous
         self._regex = self._compile(set(self._term_to_id))
 
+    def lookup(self, label: str) -> str | None:
+        """Identifiant du dictionnaire si `label` est exactement un libellé ou un synonyme."""
+        return self._term_to_id.get(normalize(label.strip()))
+
+    def label_of(self, skill_id: str) -> str | None:
+        return self._labels.get(skill_id)
+
     @staticmethod
     def _compile(terms: set[str]) -> re.Pattern[str]:
         # Les plus longs d'abord : « machine learning » doit gagner sur « ml »/« learning ».

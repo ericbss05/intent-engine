@@ -33,13 +33,18 @@ def token(make_token: Callable[..., str]) -> str:
     return make_token("user_A")
 
 
+def _acknowledge_notice(client: TestClient, token: str) -> None:
+    version = client.get("/reference/consent-texts").json()["privacy_notice"]["version"]
+    body = {"granted": True, "version_text": version}
+    resp = client.put("/me/consents/privacy_notice", json=body, headers=auth(token))
+    assert resp.status_code == 200
+
+
 def _onboard(client: TestClient, token: str) -> None:
-    assert (
-        client.post(
-            "/me/adult-confirmation", json={"confirmed": True}, headers=auth(token)
-        ).status_code
-        == 200
-    )
+    """18 ans + notice de confidentialité + questionnaire (PAS le consentement IA)."""
+    adult = client.post("/me/adult-confirmation", json={"confirmed": True}, headers=auth(token))
+    assert adult.status_code == 200
+    _acknowledge_notice(client, token)
     assert client.put("/me/preferences", json=PREFS, headers=auth(token)).status_code == 200
 
 
@@ -57,10 +62,27 @@ def test_requires_adult_confirmation(client: TestClient, token: str) -> None:
     assert _post(client, token, build_pdf(SPEC)).status_code == 403
 
 
-def test_requires_onboarding(client: TestClient, token: str) -> None:
+def test_requires_privacy_notice(client: TestClient, token: str) -> None:
     client.post("/me/adult-confirmation", json={"confirmed": True}, headers=auth(token))
+    client.put("/me/preferences", json=PREFS, headers=auth(token))
     resp = _post(client, token, build_pdf(SPEC))
     assert (resp.status_code, resp.json()["code"]) == (403, "onboarding_required")
+
+
+def test_requires_questionnaire(client: TestClient, token: str) -> None:
+    h = auth(token)
+    client.post("/me/adult-confirmation", json={"confirmed": True}, headers=h)
+    version = client.get("/reference/consent-texts").json()["privacy_notice"]["version"]
+    client.put(
+        "/me/consents/privacy_notice", json={"granted": True, "version_text": version}, headers=h
+    )
+    resp = _post(client, token, build_pdf(SPEC))
+    assert (resp.status_code, resp.json()["code"]) == (403, "onboarding_required")
+
+
+def test_ai_consent_is_not_required(client: TestClient, token: str) -> None:
+    _onboard(client, token)  # ne donne PAS le consentement IA
+    assert _post(client, token, build_pdf(SPEC)).status_code == 200
 
 
 def test_parse_returns_a_draft(client: TestClient, token: str) -> None:
@@ -68,7 +90,7 @@ def test_parse_returns_a_draft(client: TestClient, token: str) -> None:
     resp = _post(client, token, build_pdf(SPEC))
     assert resp.status_code == 200
     body = resp.json()
-    assert "Excel" in body["profile_draft"]["skills"]
+    assert {"id": "excel", "label": "Excel"} in body["profile_draft"]["skills"]
     assert body["evidence"]["Excel"]
     CvProfile.model_validate(body["profile_draft"])  # le brouillon respecte le schéma
 

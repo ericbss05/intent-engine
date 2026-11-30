@@ -23,15 +23,23 @@ def _l1(text: str) -> str:
     return text.translate(_LATIN1)
 
 
-def load_specs() -> list[dict[str, Any]]:
-    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(EVAL_DIR.glob("*.cv.json"))]
+def load_specs(subset: str | None = None) -> list[dict[str, Any]]:
+    """subset : « tuning » (jeu de réglage), « test » (jeu gelé) ou None (les deux)."""
+    folders = [subset] if subset else ["tuning", "test"]
+    return [
+        json.loads(p.read_text(encoding="utf-8"))
+        for folder in folders
+        for p in sorted((EVAL_DIR / folder).glob("*.cv.json"))
+    ]
 
 
 def load_expected(cv_id: str) -> dict[str, Any]:
-    data: dict[str, Any] = json.loads(
-        (EVAL_DIR / f"{cv_id}.expected.json").read_text(encoding="utf-8")
-    )
-    return data
+    for folder in ("tuning", "test"):
+        path = EVAL_DIR / folder / f"{cv_id}.expected.json"
+        if path.exists():
+            data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+            return data
+    raise FileNotFoundError(cv_id)
 
 
 def build_pdf(spec: dict[str, Any]) -> bytes:
@@ -202,3 +210,10 @@ def _image_pdf(spec: dict[str, Any]) -> bytes:
     pdf.add_page()
     pdf.image(buf, x=0, y=0, w=210)
     return bytes(pdf.output())
+
+
+def get_matcher() -> Any:
+    """Détecteur de compétences chargé depuis le vrai dictionnaire (pour les tests de service)."""
+    from app.adapters.cv.skills import SkillMatcher, load_skills_file
+
+    return SkillMatcher(load_skills_file(EVAL_DIR.parents[1] / "skills_dictionary.json"))

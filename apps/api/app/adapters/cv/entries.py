@@ -64,6 +64,10 @@ def _split_title_company(text: str) -> tuple[str, str | None]:
     return text[:120], None
 
 
+def _month_or_none(value: str | None) -> str | None:
+    return value if value is not None and len(value) == 7 else None
+
+
 def parse_experiences(lines: list[str]) -> list[ExperienceItem]:
     items: list[ExperienceItem] = []
     for block, date_idx in _blocks(lines):
@@ -85,9 +89,14 @@ def parse_experiences(lines: list[str]) -> list[ExperienceItem]:
             body = header_lines[1:]
         body += [clean_line(x) for x in block if _is_bullet(x)]
         summary = " ".join(b for b in body if b)[:MAX_SUMMARY_CHARS].strip()
+        # Une année seule (« 2021 ») n'est pas un mois : on laisse vide plutôt que d'inventer.
         items.append(
             ExperienceItem(
-                title=title, company=company, start=period.start, end=period.end, summary=summary
+                title=title,
+                company=company,
+                start=_month_or_none(period.start),
+                end=_month_or_none(period.end),
+                summary=summary,
             )
         )
     return items[:20]

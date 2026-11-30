@@ -31,6 +31,18 @@ ALLOWED_COLUMNS: dict[str, set[str]] = {
         "excluded_sirens",
         "updated_at",
     },
+    "cv_profiles": {
+        "id",
+        "user_id",
+        "version",
+        "dictionary_version",
+        "skills",
+        "languages",
+        "certifications",
+        "education",
+        "experiences",
+        "created_at",
+    },
 }
 
 FORBIDDEN_WORDS = (

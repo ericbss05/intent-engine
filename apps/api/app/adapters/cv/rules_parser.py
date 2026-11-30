@@ -11,7 +11,7 @@ from app.adapters.cv.languages import detect_languages
 from app.adapters.cv.pdf_text import PdfLimits, extract_text
 from app.adapters.cv.sections import split_and_filter
 from app.adapters.cv.skills import SkillMatcher, load_skills_file
-from app.domain.cv import CvParseResult, CvProfile
+from app.domain.cv import CvParseResult, CvProfile, SkillItem
 from app.interfaces.cv import CvError
 
 
@@ -39,7 +39,7 @@ class RulesCvParser:
             warnings.append("no_section_titles")
 
         evidence: dict[str, str] = {}
-        skills: list[str] = []
+        skills: list[SkillItem] = []
         for section in sections:
             # Un intitulé de diplôme (« Master Data Science ») n'est pas une compétence.
             if section.kind == "education":
@@ -48,7 +48,7 @@ class RulesCvParser:
             for hit in self._matcher.find("\n".join(section.lines), in_skills_section=is_skills):
                 if hit.label not in evidence:
                     evidence[hit.label] = hit.found_term
-                    skills.append(hit.label)
+                    skills.append(SkillItem(id=hit.skill_id, label=hit.label))
 
         by_kind: dict[str, list[str]] = {}
         for s in sections:

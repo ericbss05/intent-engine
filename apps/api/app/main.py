@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.adapters.clerk import ClerkIdentityProvider
 from app.adapters.cv.pdf_text import PdfLimits
 from app.adapters.cv.rules_parser import RulesCvParser
+from app.adapters.cv.skills import SkillMatcher, load_skills_file
 from app.core.config import Settings, get_settings
 from app.core.db import init_db
 from app.core.errors import register_error_handlers
@@ -65,8 +66,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.reference = load_reference_data(settings.resolved_data_dir)
 
     # Parseur de CV à règles : le dictionnaire est validé ici (échec = pas de démarrage).
-    app.state.cv_parser = RulesCvParser.from_dictionary(
-        settings.resolved_data_dir / "skills_dictionary.json",
+    skill_matcher = SkillMatcher(
+        load_skills_file(settings.resolved_data_dir / "skills_dictionary.json")
+    )
+    app.state.skill_matcher = skill_matcher
+    app.state.cv_parser = RulesCvParser(
+        skill_matcher,
         PdfLimits(max_pages=settings.cv_max_pages, timeout_s=settings.cv_parse_timeout_s),
     )
 

@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     cv_max_bytes: int = 4 * 1024 * 1024
     cv_max_pages: int = 5
     cv_parse_timeout_s: float = 15.0
+    cv_profile_max_bytes: int = 64 * 1024  # corps JSON d'un profil validé
     cv_max_concurrent_parses: int = 2  # chaque analyse lance un processus : on borne la charge
 
     # --- Base de données (Neon, Frankfurt). Voir .env.example pour pooled vs direct.

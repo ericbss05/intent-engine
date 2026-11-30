@@ -8,14 +8,24 @@ Le texte brut du CV n'a pas de place ici : on ne garde que des éléments courts
 import re
 from typing import Annotated
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_validator,
+)
 
 # Pas de caractères de contrôle ni de chevrons : ces textes seront réaffichés plus tard.
 _SAFE_TEXT = re.compile(r"^[^\x00-\x08\x0b-\x1f<>]*$")
-_YEAR_MONTH = re.compile(r"^\d{4}(-(0[1-9]|1[0-2]))?$")  # « 2023 » ou « 2023-06 »
+_YEAR_MONTH = re.compile(r"^\d{4}(-(0[1-9]|1[0-2]))?$")  # « 2023 » ou « 2023-06 » (formations)
+_STRICT_YEAR_MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")  # « 2023-06 » (expériences)
+_SKILL_ID = re.compile(r"^[a-z0-9_]{1,40}$")
 _LANG_CODE = re.compile(r"^[a-z]{2}$")
 
 MAX_SUMMARY_CHARS = 300
+MAX_SKILLS = 100
 
 
 def _safe(value: str) -> str:
@@ -30,6 +40,18 @@ def _year_month(value: str | None) -> str | None:
     return value
 
 
+def _strict_year_month(value: str | None) -> str | None:
+    if value is not None and not _STRICT_YEAR_MONTH.match(value):
+        raise ValueError("date must be YYYY-MM or null")
+    return value
+
+
+def _skill_id(value: str | None) -> str | None:
+    if value is not None and not _SKILL_ID.match(value):
+        raise ValueError("invalid skill id")
+    return value
+
+
 Short = Annotated[
     str,
     StringConstraints(strip_whitespace=True, min_length=1, max_length=120),
@@ -40,7 +62,8 @@ Summary = Annotated[
     StringConstraints(strip_whitespace=True, max_length=MAX_SUMMARY_CHARS),
     AfterValidator(_safe),
 ]
-DateStr = Annotated[str | None, AfterValidator(_year_month)]
+DateStr = Annotated[str | None, AfterValidator(_year_month)]  # formation : AAAA ou AAAA-MM
+StrictDate = Annotated[str | None, AfterValidator(_strict_year_month)]  # expérience : AAAA-MM
 
 
 def _lang_code(value: str) -> str:
@@ -78,19 +101,37 @@ class ExperienceItem(BaseModel):
 
     title: Short
     company: Short | None = None
-    start: DateStr = None
-    end: DateStr = None  # None = en cours (ou inconnue)
+    start: StrictDate = None
+    end: StrictDate = None  # None = en cours (ou inconnue)
     summary: Summary = ""
+
+
+class SkillItem(BaseModel):
+    """Compétence. `id` = identifiant du dictionnaire (lien stable pour le scoring, partie 7) ;
+    None pour un ajout libre de l'étudiant. Le libellé seul casserait le lien si on le renomme."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: Annotated[str | None, AfterValidator(_skill_id)] = None
+    label: Short
 
 
 class CvProfile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    skills: Annotated[list[Short], Field(max_length=100)] = []
+    skills: Annotated[list[SkillItem], Field(max_length=MAX_SKILLS)] = []
     languages: Annotated[list[LanguageItem], Field(max_length=15)] = []
     certifications: Annotated[list[Short], Field(max_length=30)] = []
     education: Annotated[list[EducationItem], Field(max_length=15)] = []
     experiences: Annotated[list[ExperienceItem], Field(max_length=20)] = []
+
+    @model_validator(mode="after")
+    def _no_duplicate_skills(self) -> "CvProfile":
+        labels = [s.label.casefold() for s in self.skills]
+        ids = [s.id for s in self.skills if s.id is not None]
+        if len(set(labels)) != len(labels) or len(set(ids)) != len(ids):
+            raise ValueError("duplicate skills")
+        return self
 
 
 class CvParseResult(BaseModel):

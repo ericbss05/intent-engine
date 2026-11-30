@@ -13,7 +13,7 @@ from app.interfaces.cv import CvError
 from tests.cv_factory import build_pdf, load_expected, load_specs
 
 DICTIONARY = Path(__file__).resolve().parents[3] / "data" / "skills_dictionary.json"
-SPECS = {s["id"]: s for s in load_specs()}
+SPECS = {s["id"]: s for s in load_specs("tuning")}
 READABLE = sorted(i for i, s in SPECS.items() if s["layout"] != "image_only")
 
 # Manques CONNUS (voir docs/evaluation-cv.md) : si le parseur s'améliore, retire l'entrée ;
@@ -30,19 +30,12 @@ def parser() -> RulesCvParser:
     return RulesCvParser.from_dictionary(DICTIONARY)
 
 
-@pytest.fixture(scope="module")
-def labels() -> dict[str, str]:
-    return {k: v.label for k, v in load_skills_file(DICTIONARY).skills.items()}
-
-
 @pytest.mark.parametrize("cv_id", READABLE)
-def test_skills_match_annotations(
-    parser: RulesCvParser, labels: dict[str, str], cv_id: str
-) -> None:
+def test_skills_match_annotations(parser: RulesCvParser, cv_id: str) -> None:
     expected = load_expected(cv_id)
-    got = set(parser.parse(build_pdf(SPECS[cv_id])).profile_draft.skills)
-    want = {labels[i] for i in expected["skills"]}
-    missing = want - got - {labels[i] for i in KNOWN_MISSES.get(cv_id, set())}
+    got = {s.id for s in parser.parse(build_pdf(SPECS[cv_id])).profile_draft.skills}
+    want = set(expected["skills"])
+    missing = want - got - KNOWN_MISSES.get(cv_id, set())
     assert not missing, f"regression: missing {missing}"
     assert not (got - want), f"false positives: {got - want}"
 
@@ -84,9 +77,8 @@ def test_useless_sections_are_removed_before_detection(parser: RulesCvParser) ->
     result = parser.parse(build_pdf(SPECS["cv10_infos_sensibles"]))
     # « Excel, Python, SQL » n'est écrit que dans INFORMATIONS PERSONNELLES ;
     # « SEO », « marketing digital » que dans LOISIRS : aucun ne doit ressortir.
-    assert not {"Excel", "Python", "SQL", "SEO", "Marketing digital"} & set(
-        result.profile_draft.skills
-    )
+    found = {s.label for s in result.profile_draft.skills}
+    assert not {"Excel", "Python", "SQL", "SEO", "Marketing digital"} & found
     assert "sections_removed:interests,personal" in result.warnings
     dumped = result.model_dump_json()
     assert "2002" not in dumped and "Célibataire" not in dumped
@@ -94,14 +86,16 @@ def test_useless_sections_are_removed_before_detection(parser: RulesCvParser) ->
 
 def test_volunteering_section_removed(parser: RulesCvParser) -> None:
     result = parser.parse(build_pdf(SPECS["cv07_luxe_design"]))
-    assert "SEO" not in result.profile_draft.skills  # ne figurait que dans « associatif »
+    assert "SEO" not in {
+        s.label for s in result.profile_draft.skills
+    }  # ne figurait que dans « associatif »
 
 
 def test_accents_oe_and_euro_are_read(parser: RulesCvParser) -> None:
     result = parser.parse(build_pdf(SPECS["cv05_supply_accents"]))
     dumped = result.model_dump_json()
     assert "Cœur d'Alsace" in dumped  # « œ » correctement extrait
-    assert "Supply chain" in result.profile_draft.skills
+    assert "supply_chain" in {s.id for s in result.profile_draft.skills}
 
 
 def test_evidence_shows_the_term_found(parser: RulesCvParser) -> None:
