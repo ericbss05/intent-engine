@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/* Variables de la charte v3 (couleurs, espaces, focus). Voir docs/design/DESIGN.md. */
+/* Variables de la charte v3 (couleurs, espaces, focus). Voir docs/design/v5/DESIGN.md. */
 @import "./tokens.css";
 
 /* Le thème sombre est prévu dans tokens.css mais NON activé (DESIGN.md §10). */

@@ -1,5 +1,5 @@
 /* Piste — tokens v3 : blanc, minimal, Inter.
-   Copie de docs/design/tokens.css, adaptée : (1) la police vient de next/font (voir layout.tsx et
+   Copie de docs/design/v5/tokens.css, adaptée : (1) la police vient de next/font (voir layout.tsx et
    globals.css), (2) les règles sur html/h1/p et prefers-reduced-motion sont dans globals.css,
    car du CSS hors « layer » écraserait les classes Tailwind. */
 
