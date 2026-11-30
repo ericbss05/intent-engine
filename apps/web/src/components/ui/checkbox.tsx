@@ -1,37 +1,25 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-// Case native (compatible react-hook-form `register`) dessinée par CSS : 18 px, contour #8F8981,
-// coche blanche sur encre. Le rayon de 5 px suit components.css (à 18 px, 8 px donnerait un rond).
-function Checkbox({ className, ...props }: Omit<ComponentProps<"input">, "type">) {
+// Case à cocher : la case native reste dans le DOM (clavier, lecteurs d'écran, react-hook-form
+// `register`) ; la case dessinée est un <span> frère, et la coche se dessine en CSS.
+// Les enfants sont le texte de l'étiquette : un clic dessus coche aussi la case.
+function Checkbox({
+  className,
+  children,
+  ...props
+}: Omit<ComponentProps<"input">, "type"> & { children?: React.ReactNode }) {
   return (
-    <input
-      type="checkbox"
-      data-slot="checkbox"
-      className={cn(
-        "mt-0.5 grid size-[18px] shrink-0 appearance-none place-content-center rounded-[5px] border border-input bg-background transition-colors duration-150 hover:border-ink checked:border-ink checked:bg-ink disabled:opacity-45",
-        "after:h-[5px] after:w-[9px] after:-translate-y-px after:-rotate-45 after:border-b-2 after:border-l-2 after:border-white after:opacity-0 checked:after:opacity-100",
-        className,
-      )}
-      {...props}
-    />
+    <label className={cn("check", className)}>
+      <input type="checkbox" data-slot="checkbox" {...props} />
+      <span className="box" aria-hidden="true">
+        <svg viewBox="0 0 16 16">
+          <path d="M3.5 8.5l3 3 6-7" />
+        </svg>
+      </span>
+      {children !== undefined && <span>{children}</span>}
+    </label>
   );
 }
 
-// Bouton radio : même gabarit, rond, point encre au centre.
-function Radio({ className, ...props }: Omit<ComponentProps<"input">, "type">) {
-  return (
-    <input
-      type="radio"
-      data-slot="radio"
-      className={cn(
-        "mt-0.5 grid size-[18px] shrink-0 appearance-none place-content-center rounded-full border border-input bg-background transition-colors duration-150 hover:border-ink checked:border-ink disabled:opacity-45",
-        "after:size-2 after:rounded-full after:bg-ink after:opacity-0 checked:after:opacity-100",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-export { Checkbox, Radio };
+export { Checkbox };
