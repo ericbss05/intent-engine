@@ -1,0 +1,62 @@
+{
+ "id": "an_test_02",
+ "layout": "sidebar_full",
+ "header": [
+  "LUCY JACQUOT",
+  "Étudiant en Master Finance",
+  "96 rue",
+  "Faivre, 75863 Saint Monique",
+  "ljacquot@yahoo.fr | +33 6 13 42 94 94",
+  "https://www.linkedin.com/in/lucy-jacquot-85",
+  "N° sécurité sociale : 2 04 08 06 983 550 88",
+  "IBAN : FR64 7084 2407 6814 0173 7930 261"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Hugo Boss, Montpellier",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Gestion des risques projet et Copywriting, reporting en anglais",
+    "- Tutrice de stage : Roland Seguin",
+    "Assistant - Doctolib, Rennes",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Gestion des stocks"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - Skema Business School",
+    "2024 - 2026",
+    "Licence Gestion - Université de Lille",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Gestion des risques projet, Copywriting, Gestion des stocks, Transport et logistique",
+    "Agile, Vente B2C, Node.js, SEO"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

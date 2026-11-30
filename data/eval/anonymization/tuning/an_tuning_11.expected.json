@@ -1,0 +1,59 @@
+{
+ "candidate": {
+  "name": "Élisabeth BOUVET",
+  "email": "elisabethbouvet@icloud.com",
+  "phone_digits": "0751554773"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Élisabeth BOUVET",
+    "role": "candidate"
+   },
+   {
+    "text": "Alex Mathieu",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "elisabethbouvet@icloud.com"
+  ],
+  "phones": [
+   {
+    "text": "0751554773",
+    "digits": "0751554773"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/elisabeth-bouvet-67"
+  ],
+  "addresses": [
+   {
+    "street": null,
+    "postcode": null,
+    "city": "Baillynec",
+    "city_only": true
+   }
+  ],
+  "birth_dates": [],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Laravel",
+  "Leadership",
+  "Clienteling",
+  "Node.js",
+  "HubSpot",
+  "Vente B2C",
+  "Montage vidéo",
+  "Finance d'entreprise",
+  "HEC Paris",
+  "IAE Lyon",
+  "Decathlon",
+  "Capgemini",
+  "Lyon",
+  "Lille"
+ ],
+ "name_style": "plain_surname_upper"
+}

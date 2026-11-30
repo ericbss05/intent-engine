@@ -29,6 +29,13 @@ class RulesCvParser:
             raise CvError("cv_not_pdf")
         return self.parse_text(extract_text(pdf_bytes, self._limits))
 
+    def extract_text(self, pdf_bytes: bytes) -> str:
+        """Texte du PDF (mêmes contrôles et limites que parse). Utilisé par l'aperçu de
+        l'anonymisation : texte en mémoire, à ne ni garder ni logger."""
+        if not pdf_bytes.startswith(b"%PDF-"):
+            raise CvError("cv_not_pdf")
+        return extract_text(pdf_bytes, self._limits)
+
     def parse_text(self, text: str) -> CvParseResult:
         """Analyse d'un texte déjà extrait (testable sans PDF). Le texte n'est ni gardé ni loggé."""
         sections, removed = split_and_filter(text)

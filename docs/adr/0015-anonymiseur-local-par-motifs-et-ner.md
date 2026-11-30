@@ -1,0 +1,16 @@
+# ADR 0015 — Anonymiseur local : motifs + NER spaCy, sans réseau, désactivé par défaut
+
+- **Statut** : accepté (30 nov. 2026)
+- **Contexte** : avant toute utilisation d'un LLM (partie 5), le texte du CV doit être masqué des informations identifiantes. Contraintes : aucun appel externe, aucun réseau à l'exécution, aucune table de correspondance, mode IA désactivé tant qu'un humain n'a pas décidé après mesure.
+- **Décisions** :
+  1. **Presidio (`presidio-analyzer`) pour les reconnaisseurs à motifs seulement**, plus **spaCy `fr_core_news_md`** pour les noms de personnes. **`presidio-anonymizer` n'est pas utilisé** : remplacer des plages de texte par des étiquettes est simple, et nous voulons garantir qu'aucune correspondance n'est conservée.
+  2. **On ne charge AUCUN détecteur prédéfini de Presidio.** Le détecteur d'URL par défaut utilise `tldextract`, qui télécharge la liste des suffixes de domaine au démarrage (réseau observé). Nos reconnaisseurs sont écrits à la main (`patterns.py`), testés. **Test** : `socket.connect` / `getaddrinfo` interdits pendant le démarrage ET le traitement.
+  3. **Modèle `md`** (sm en repli, lg écarté : +580 Mo pour ≈ 1 point de F-score publié sur WikiNER, pas sur des CV). Sur nos CV synthétiques, sm et md se valent ; md a été retenu avant mesure (il trouve des noms que sm rate sur un mini-test) et gardé. Mémoire mesurée : ≈ 420 Mo (md), ≈ 210 Mo (sm).
+  4. **Règles d'en-tête** : le NER prend « DURAND » pour une organisation → règle « NOM Prénom / Prénom NOM / PRÉNOM NOM » sur les lignes d'en-tête. **Propagation** : un nom repéré est masqué partout dans le même texte (mots gardés le temps d'un appel).
+  5. **Règle « employeur »** : hors en-tête, un nom NER juste après « - », « | », « @ », « chez » n'est pas masqué, sauf mot-indice avant lui (tuteur, encadré par, manager, référent, sous la direction de, recommandé par). Raison : le NER prend des marques à nom propre pour des personnes (sur-masquage mesuré 4,7 % → 0 % sur le réglage). **Coût accepté** : un tiers nommé dans cette position sans mot-indice n'est pas masqué (voir ADR 0016).
+  6. **Liste d'autorisation** (compétences du dictionnaire, outils, écoles courantes, mots de titre) : empêche de masquer « Excel » ou « HEC ».
+  7. **Ville de résidence** masquée seulement dans le bloc de contact de l'en-tête (ligne réduite à un nom de ville) ; les autres villes restent (expériences, formations).
+  8. **Échec fermé** : toute erreur interne devient `AnonymizationError` à message FIXE, `raise … from None` (le message d'origine pourrait contenir du texte). Rien ne part vers un LLM si l'anonymisation échoue.
+  9. **Désactivé par défaut** : `anonymization_preview_enabled=false` ; le modèle n'est alors même pas chargé. Aperçu seulement : aucun appel LLM dans cette partie.
+- **Alternatives écartées** : service d'anonymisation séparé (un hébergeur de plus) ; LLM pour anonymiser (envoie le CV brut : contraire à la règle 9) ; table de correspondance pour « réidentifier » la réponse du LLM (donnée personnelle de plus à garder).
+- **Conséquences** : image Docker plus lourde (modèle) et démarrage ≈ +2,5 s ; deux nouvelles dépendances épinglées + attributions (`THIRD_PARTY_NOTICES.md`).

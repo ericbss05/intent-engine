@@ -1,0 +1,59 @@
+{
+ "candidate": {
+  "name": "Anouk Delattre",
+  "email": "adelattre@yahoo.fr",
+  "phone_digits": "0743189885"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Anouk Delattre",
+    "role": "candidate"
+   },
+   {
+    "text": "Arthur Lebrun",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "adelattre@yahoo.fr"
+  ],
+  "phones": [
+   {
+    "text": "07 43 18 98 85",
+    "digits": "0743189885"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/anouk-delattre-94",
+   "github.com/anoukdel"
+  ],
+  "addresses": [
+   {
+    "street": "59 boulevard de Gomes",
+    "postcode": "49781",
+    "city": "Sainte Adélaïdeboeuf"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "IFRS",
+  "Agile",
+  "Growth hacking",
+  "BigQuery",
+  "Clienteling",
+  "MATLAB",
+  "Reporting ESG",
+  "Sage",
+  "Université de Lille",
+  "KEDGE Business School",
+  "Back Market",
+  "Doctolib",
+  "Strasbourg",
+  "Grenoble"
+ ],
+ "name_style": "plain"
+}

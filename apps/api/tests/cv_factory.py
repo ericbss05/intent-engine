@@ -72,13 +72,16 @@ def _fpdf_pdf(spec: dict[str, Any]) -> bytes:
     header = spec["header"]
     sections = spec["sections"]
 
-    if layout == "sidebar":
+    if layout in ("sidebar", "sidebar_full"):
         pdf.set_fill_color(230, 230, 235)
         pdf.rect(0, 0, 68, 297, style="F")  # bandeau latéral gris sur toute la hauteur
         # Les titres du bandeau sont en tête de la colonne gauche ; l'en-tête y est aussi.
         left = _col_writer(pdf, 6, 58, 9)
         right = _col_writer(pdf, 75, 125, 10)
         left(header[0], bold=True, gap=2)
+        if layout == "sidebar_full":  # variante : toutes les lignes d'en-tête dans le bandeau
+            for ln in header[1:]:
+                left(ln)
         pdf.set_y(pdf.get_y())
         y_left = pdf.get_y()
         for s in (x for x in sections if x["column"] == 0):

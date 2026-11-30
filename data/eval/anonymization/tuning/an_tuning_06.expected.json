@@ -1,0 +1,53 @@
+{
+ "candidate": {
+  "name": "David Carlier",
+  "email": "dcarlier@gmail.com",
+  "phone_digits": "447700900965"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "David Carlier",
+    "role": "candidate"
+   },
+   {
+    "text": "Laetitia Louis",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "dcarlier@gmail.com"
+  ],
+  "phones": [
+   {
+    "text": "+44 7700 900965",
+    "digits": "447700900965"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/david-carlier-12",
+   "github.com/davidcar"
+  ],
+  "addresses": [
+   {
+    "street": "61 rue Clémence Ferrand",
+    "postcode": "85585",
+    "city": "Sainte Aimée"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Kanban",
+  "Ruby",
+  "Expertise immobilière",
+  "SEO",
+  "RSE",
+  "C++",
+  "Shopify",
+  "Airtable"
+ ],
+ "name_style": "plain"
+}

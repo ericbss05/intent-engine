@@ -1,0 +1,58 @@
+{
+ "candidate": {
+  "name": "JOSETTE BIGOT",
+  "email": "jbigot@icloud.com",
+  "phone_digits": "0770594891"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "JOSETTE BIGOT",
+    "role": "candidate"
+   },
+   {
+    "text": "Margaret Boulay",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "jbigot@icloud.com"
+  ],
+  "phones": [
+   {
+    "text": "07 70 59 48 91",
+    "digits": "0770594891"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/josette-bigot-94"
+  ],
+  "addresses": [
+   {
+    "street": "33 place Margot Hoareau",
+    "postcode": "33698",
+    "city": "Saint Alphonse"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Gestion d'entrepôt",
+  "Python",
+  "Actuariat",
+  "Analyse financière",
+  "Administration du personnel",
+  "Scala",
+  "Trésorerie",
+  "Supply chain",
+  "Sciences Po",
+  "NEOMA Business School",
+  "Louis Vuitton",
+  "Christian Dior",
+  "Toulouse",
+  "Bordeaux"
+ ],
+ "name_style": "all_upper"
+}

@@ -1,0 +1,62 @@
+{
+ "id": "an_tuning_01",
+ "layout": "two_columns",
+ "header": [
+  "HERNANDEZ Auguste",
+  "Étudiant en Master Finance",
+  "73 impasse de Blanchet",
+  "07829 Chauvet",
+  "augustehernandez@gmail.com | 07.19.15.56.36",
+  "https://www.hernandez-portfolio.fr",
+  "linkedin.com/in/auguste-hernandez-42",
+  "Née le 10/10/2002 à Klein"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Orange Business, Bordeaux",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Banque et Power BI, reporting en anglais",
+    "- Tutrice de stage : Louise Tanguy",
+    "Assistant - L'Oréal, Nantes",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Microsoft Dynamics"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - IAE Lyon",
+    "2024 - 2026",
+    "Licence Gestion - NEOMA Business School",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Banque, Power BI, Microsoft Dynamics, Tailwind CSS",
+    "Veille juridique, Expertise immobilière, Refinitiv Eikon, Modélisation financière"
+   ],
+   "column": 1
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 1
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

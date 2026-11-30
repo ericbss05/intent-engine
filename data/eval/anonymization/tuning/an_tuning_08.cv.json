@@ -1,0 +1,59 @@
+{
+ "id": "an_tuning_08",
+ "layout": "two_columns",
+ "header": [
+  "JOSETTE BIGOT",
+  "Étudiante en école de commerce",
+  "33 place Margot Hoareau, 33698 Saint Alphonse",
+  "jbigot@icloud.com | 07 70 59 48 91",
+  "https://www.linkedin.com/in/josette-bigot-94"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Louis Vuitton, Toulouse",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Gestion d'entrepôt et Python, reporting en anglais",
+    "- Tutrice de stage : Margaret Boulay",
+    "Assistant - Christian Dior, Bordeaux",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Actuariat"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - Sciences Po",
+    "2024 - 2026",
+    "Licence Gestion - NEOMA Business School",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Gestion d'entrepôt, Python, Actuariat, Analyse financière",
+    "Administration du personnel, Scala, Trésorerie, Supply chain"
+   ],
+   "column": 1
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 1
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

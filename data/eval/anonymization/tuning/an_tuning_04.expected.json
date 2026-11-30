@@ -1,0 +1,60 @@
+{
+ "candidate": {
+  "name": "Pierpaolo Canali",
+  "email": "pcanali@yahoo.fr",
+  "phone_digits": "33711727114"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Pierpaolo Canali",
+    "role": "candidate"
+   },
+   {
+    "text": "Yves Julien",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "pcanali@yahoo.fr"
+  ],
+  "phones": [
+   {
+    "text": "+33 (0)7 11 72 71 14",
+    "digits": "33711727114"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/pierpaolo-canali-72"
+  ],
+  "addresses": [
+   {
+    "street": "11 rue Véronique Faure",
+    "postcode": "03159",
+    "city": "Saint Sébastien"
+   }
+  ],
+  "birth_dates": [
+   "10/06/2000"
+  ],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Droit des affaires",
+  "Leadership",
+  "Canva",
+  "A/B testing",
+  "Négociation",
+  "Customer success",
+  "dbt",
+  "Kanban",
+  "HEC Paris",
+  "Sciences Po",
+  "Capgemini",
+  "Orange Business",
+  "Toulouse",
+  "Marseille"
+ ],
+ "name_style": "foreign"
+}

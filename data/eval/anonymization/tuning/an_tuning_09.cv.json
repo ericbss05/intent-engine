@@ -1,0 +1,62 @@
+{
+ "id": "an_tuning_09",
+ "layout": "design",
+ "header": [
+  "Thi Mai Nguyen",
+  "Stage de fin d'études - Supply chain",
+  "82 chemin Diaz",
+  "75872 Toussaintboeuf",
+  "07.95.07.02.14 | https://www.nguyen-portfolio.fr",
+  "thi.mai.nguyen+stage@free.fr",
+  "github.com/thi.maingu",
+  "linkedin.com/in/thi-mai-nguyen-62"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Christian Dior, Marseille",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur VBA et RSE, reporting en anglais",
+    "- Tutrice de stage : Julie Blondel",
+    "Assistant - Orange Business, Nantes",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Finance d'entreprise"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - Université Paris Dauphine",
+    "2024 - 2026",
+    "Licence Gestion - Sciences Po",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "VBA, RSE, Finance d'entreprise, Statistiques",
+    "Web scraping, Sage, HTML/CSS, Tableau"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "an_test_00",
+ "layout": "single",
+ "header": [
+  "Anouk Delattre",
+  "Stage de fin d'études - Supply chain",
+  "59 boulevard de Gomes, 49781 Sainte Adélaïdeboeuf",
+  "github.com/anoukdel | https://www.linkedin.com/in/anouk-delattre-94",
+  "07 43 18 98 85",
+  "adelattre@yahoo.fr"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Back Market, Strasbourg",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur IFRS et Agile, reporting en anglais",
+    "- Tutrice de stage : Arthur Lebrun",
+    "Assistant - Doctolib, Grenoble",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Growth hacking"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - Université de Lille",
+    "2024 - 2026",
+    "Licence Gestion - KEDGE Business School",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "IFRS, Agile, Growth hacking, BigQuery",
+    "Clienteling, MATLAB, Reporting ESG, Sage"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

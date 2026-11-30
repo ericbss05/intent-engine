@@ -1,0 +1,63 @@
+{
+ "candidate": {
+  "name": "Marie BOUVET",
+  "email": "marie.bouvet@outlook.fr",
+  "phone_digits": "0650548612"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Marie BOUVET",
+    "role": "candidate"
+   },
+   {
+    "text": "Joseph Chauveau",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "marie.bouvet@outlook.fr"
+  ],
+  "phones": [
+   {
+    "text": "06-50-54-86-12",
+    "digits": "0650548612"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/marie-bouvet-83",
+   "https://www.bouvet-portfolio.fr"
+  ],
+  "addresses": [
+   {
+    "street": "75 rue de Gérard",
+    "postcode": "38108",
+    "city": "Mary-sur-Legrand"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [
+   "2 00 12 41 527 845 81"
+  ],
+  "iban": [
+   "FR4052405804685994109407003"
+  ]
+ },
+ "keep": [
+  "AWS",
+  "GPEC",
+  "LinkedIn Ads",
+  "PowerPoint",
+  "Tailwind CSS",
+  "Trésorerie",
+  "Web scraping",
+  "SQL",
+  "KEDGE Business School",
+  "Université de Lille",
+  "Hugo Boss",
+  "Pierre Fabre",
+  "Tours",
+  "Montpellier"
+ ],
+ "name_style": "plain_surname_upper"
+}

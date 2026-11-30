@@ -1,0 +1,63 @@
+{
+ "id": "an_tuning_05",
+ "layout": "raw_winansi",
+ "header": [
+  "Adèle NAVARRO",
+  "Alternance Marketing digital",
+  "3 avenue de Hoarau",
+  "42417 Sainte Claude",
+  "https://www.navarro-portfolio.fr | 06-46-62-57-20",
+  "anavarro@free.fr",
+  "linkedin.com/in/adele-navarro-78",
+  "N° sécurité sociale : 2 02 07 86 630 042 87",
+  "IBAN : FR04 6908 7399 6387 9911 3684 895"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - L'Oréal, Nantes",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur PHP et Microsoft Azure, reporting en anglais",
+    "- Tutrice de stage : Dominique Daniel",
+    "Assistant - Danone, Bordeaux",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Événementiel"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - NEOMA Business School",
+    "2024 - 2026",
+    "Licence Gestion - Sciences Po",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "PHP, Microsoft Azure, Événementiel, ETL",
+    "Product marketing, RSE, Microsoft 365, Fintech"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

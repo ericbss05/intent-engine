@@ -1,0 +1,64 @@
+{
+ "candidate": {
+  "name": "Pierpaolo Canali",
+  "email": "pierpaolocanali@yahoo.fr",
+  "phone_digits": "33778507410"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "Pierpaolo Canali",
+    "role": "candidate"
+   },
+   {
+    "text": "Paul Lebon",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "pierpaolocanali@yahoo.fr"
+  ],
+  "phones": [
+   {
+    "text": "+33 (0)7 78 50 74 10",
+    "digits": "33778507410"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/pierpaolo-canali-16"
+  ],
+  "addresses": [
+   {
+    "street": "52 rue Leroy",
+    "postcode": "57101",
+    "city": "Dupré-sur-Mer"
+   }
+  ],
+  "birth_dates": [
+   "22/10/2003"
+  ],
+  "nir": [
+   "2 01 04 52 713 218 86"
+  ],
+  "iban": [
+   "FR8053018391389347942132903"
+  ]
+ },
+ "keep": [
+  "Reporting ESG",
+  "Hadoop",
+  "Figma",
+  "Actuariat",
+  "VBA",
+  "Banque",
+  "Veille juridique",
+  "SEA",
+  "IUT de Roanne",
+  "Université de Lille",
+  "Back Market",
+  "Pierre Fabre",
+  "Rennes",
+  "Strasbourg"
+ ],
+ "name_style": "foreign"
+}

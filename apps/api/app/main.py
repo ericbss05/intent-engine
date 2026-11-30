@@ -5,6 +5,7 @@ from collections.abc import Awaitable, Callable
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.adapters.anonymizer.presidio_anonymizer import PresidioAnonymizer
 from app.adapters.clerk import ClerkIdentityProvider
 from app.adapters.cv.pdf_text import PdfLimits
 from app.adapters.cv.rules_parser import RulesCvParser
@@ -13,6 +14,7 @@ from app.core.config import Settings, get_settings
 from app.core.db import init_db
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
+from app.core.rate_limit import RateLimiter
 from app.core.security import JwksKeyProvider, TokenVerifier
 from app.domain.reference import load_reference_data
 from app.routers import admin, consents, cv, health, me, preferences, reference, webhooks
@@ -49,6 +51,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     ) -> Response:
         start = time.perf_counter()
         response = await call_next(request)
+        if request.url.path == "/cv/anonymize-preview":
+            # Même les erreurs (429, 422…) : rien de cette route ne doit être mis en cache.
+            response.headers["Cache-Control"] = "no-store"
+            response.headers["Pragma"] = "no-cache"
         logger.info(
             "request",
             extra={
@@ -66,14 +72,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.reference = load_reference_data(settings.resolved_data_dir)
 
     # Parseur de CV à règles : le dictionnaire est validé ici (échec = pas de démarrage).
-    skill_matcher = SkillMatcher(
-        load_skills_file(settings.resolved_data_dir / "skills_dictionary.json")
-    )
+    skills_file = load_skills_file(settings.resolved_data_dir / "skills_dictionary.json")
+    skill_matcher = SkillMatcher(skills_file)
     app.state.skill_matcher = skill_matcher
     app.state.cv_parser = RulesCvParser(
         skill_matcher,
         PdfLimits(max_pages=settings.cv_max_pages, timeout_s=settings.cv_parse_timeout_s),
     )
+
+    # Anonymisation : modèle chargé UNE fois ici, seulement si l'aperçu est activé.
+    app.state.preview_limiter = RateLimiter(settings.anonymization_preview_per_minute)
+    if settings.anonymization_preview_enabled:
+        allow_terms = {e.label for e in skills_file.skills.values()}
+        for entry in skills_file.skills.values():
+            allow_terms |= set(entry.synonyms) | set(entry.ambiguous_terms)
+        app.state.anonymizer = PresidioAnonymizer(
+            model=settings.anonymization_model,
+            allow_terms=allow_terms,
+            max_chars=settings.anonymization_max_chars,
+            timeout_s=settings.anonymization_timeout_s,
+        )
 
     # Services externes, accrochés à l'application (remplaçables par des faux dans les tests).
     if settings.clerk_jwt_issuer:

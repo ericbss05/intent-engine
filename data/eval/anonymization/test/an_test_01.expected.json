@@ -1,0 +1,61 @@
+{
+ "candidate": {
+  "name": "CHARTIER Arnaude",
+  "email": "arnaude.chartier+stage@yahoo.fr",
+  "phone_digits": "0735989250"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "CHARTIER Arnaude",
+    "role": "candidate"
+   },
+   {
+    "text": "Pauline Boulanger",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "arnaude.chartier+stage@yahoo.fr"
+  ],
+  "phones": [
+   {
+    "text": "07.35.98.92.50",
+    "digits": "0735989250"
+   }
+  ],
+  "urls": [
+   "linkedin.com/in/arnaude-chartier-73",
+   "https://www.chartier-portfolio.fr"
+  ],
+  "addresses": [
+   {
+    "street": "90 impasse Marthe Bernier",
+    "postcode": "97270",
+    "city": "Leleu-sur-Berger"
+   }
+  ],
+  "birth_dates": [
+   "13/11/2000"
+  ],
+  "nir": [],
+  "iban": []
+ },
+ "keep": [
+  "Web scraping",
+  "Consolidation",
+  "CapCut",
+  "Spring",
+  "Clienteling",
+  "Négociation fournisseurs",
+  "Bloomberg",
+  "Bash",
+  "Université de Lille",
+  "IUT de Roanne",
+  "Hugo Boss",
+  "Michelin",
+  "Strasbourg",
+  "Tours"
+ ],
+ "name_style": "surname_first_upper"
+}

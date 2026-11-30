@@ -89,6 +89,11 @@ const MESSAGES: Record<string, string> = {
   cv_unreadable:
     "Ce PDF est illisible (fichier abîmé ou protégé par mot de passe). Réexportez-le, ou saisissez votre profil à la main.",
   cv_timeout: "L'analyse a pris trop de temps. Réessayez avec un PDF plus simple.",
+  feature_disabled: "Cette fonction n'est pas disponible pour le moment.",
+  rate_limited: "Trop d'aperçus à la suite. Réessayez dans une minute.",
+  anonymization_too_long: "Le texte de ce CV est trop long pour être masqué.",
+  anonymization_timeout: "Le masquage a pris trop de temps. Réessayez avec un PDF plus simple.",
+  anonymization_failed: "Le masquage a échoué. Rien n'a été envoyé nulle part.",
   cv_busy: "Beaucoup d'analyses en cours. Réessayez dans quelques secondes.",
   onboarding_required:
     "Terminez d'abord votre inscription (âge, notice de confidentialité, questionnaire).",
@@ -100,3 +105,26 @@ const MESSAGES: Record<string, string> = {
 };
 export const cvErrorMessage = (code: string): string =>
   MESSAGES[code] ?? "Une erreur est survenue. Réessayez dans un instant.";
+
+// --- Aperçu de l'anonymisation (partie 4). Fonction désactivée par défaut côté serveur et front.
+const anonymizedSchema = z.object({
+  text: z.string(),
+  counts: z.record(z.string(), z.number().int()),
+});
+export type AnonymizedPreview = z.infer<typeof anonymizedSchema>;
+
+// Même envoi qu'à l'analyse : PDF en corps brut. La réponse n'est JAMAIS stockée par le front
+// (ni localStorage, ni URL) : elle ne vit que dans l'état du composant.
+export const previewAnonymization = (token: string, file: Blob, fetchImpl?: Fetch) =>
+  callParsed(
+    anonymizedSchema,
+    "/cv/anonymize-preview",
+    token,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/pdf" },
+      body: file,
+      cache: "no-store",
+    },
+    fetchImpl,
+  );

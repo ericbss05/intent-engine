@@ -1,0 +1,60 @@
+{
+ "id": "an_tuning_03",
+ "layout": "table",
+ "header": [
+  "Karim El Amrani",
+  "Étudiante en école de commerce",
+  "Allain-sur-Lenoir",
+  "karim.el.amrani@icloud.com | github.com/karimel.",
+  "0680314621",
+  "linkedin.com/in/karim-el-amrani-83"
+ ],
+ "sections": [
+  {
+   "title": "EXPÉRIENCES",
+   "lines": [
+    "Stagiaire - Danone, Lille",
+    "Juin 2025 - Décembre 2025",
+    "- Missions sur Next.js et Ruby, reporting en anglais",
+    "- Tutrice de stage : Marcel Bailly",
+    "Assistant - L'Oréal, Bordeaux",
+    "Juillet 2024 - Août 2024",
+    "- Appui sur Immobilier"
+   ],
+   "column": 0
+  },
+  {
+   "title": "FORMATION",
+   "lines": [
+    "Master Management - Université Paris Dauphine",
+    "2024 - 2026",
+    "Licence Gestion - Sciences Po",
+    "2021 - 2024"
+   ],
+   "column": 0
+  },
+  {
+   "title": "COMPÉTENCES",
+   "lines": [
+    "Next.js, Ruby, Immobilier, Django",
+    "Tableaux de bord, Marketing automation, Optimisation du taux de conversion, Data Engineering"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LANGUES",
+   "lines": [
+    "Français : natif",
+    "Anglais : C1"
+   ],
+   "column": 0
+  },
+  {
+   "title": "LOISIRS",
+   "lines": [
+    "Voyages, lecture"
+   ],
+   "column": 0
+  }
+ ]
+}

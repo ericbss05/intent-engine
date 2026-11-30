@@ -1,0 +1,62 @@
+{
+ "candidate": {
+  "name": "LUCY JACQUOT",
+  "email": "ljacquot@yahoo.fr",
+  "phone_digits": "33613429494"
+ },
+ "pii": {
+  "names": [
+   {
+    "text": "LUCY JACQUOT",
+    "role": "candidate"
+   },
+   {
+    "text": "Roland Seguin",
+    "role": "other"
+   }
+  ],
+  "emails": [
+   "ljacquot@yahoo.fr"
+  ],
+  "phones": [
+   {
+    "text": "+33 6 13 42 94 94",
+    "digits": "33613429494"
+   }
+  ],
+  "urls": [
+   "https://www.linkedin.com/in/lucy-jacquot-85"
+  ],
+  "addresses": [
+   {
+    "street": "96 rue Faivre",
+    "postcode": "75863",
+    "city": "Saint Monique"
+   }
+  ],
+  "birth_dates": [],
+  "nir": [
+   "2 04 08 06 983 550 88"
+  ],
+  "iban": [
+   "FR6470842407681401737930261"
+  ]
+ },
+ "keep": [
+  "Gestion des risques projet",
+  "Copywriting",
+  "Gestion des stocks",
+  "Transport et logistique",
+  "Agile",
+  "Vente B2C",
+  "Node.js",
+  "SEO",
+  "Skema Business School",
+  "Université de Lille",
+  "Hugo Boss",
+  "Doctolib",
+  "Montpellier",
+  "Rennes"
+ ],
+ "name_style": "all_upper"
+}
