@@ -165,7 +165,9 @@ export function OnboardingFlow() {
           <Illustration name="confidentialite" className="mx-auto max-w-[260px]" />
           <h2 className="text-2xl">{texts.privacy_notice.title}</h2>
           <ScrollToRead label="Texte d'information sur vos données" onReachedEnd={markRead}>
-            <p className={`${BODY_TEXT} whitespace-pre-line text-sm`}>{texts.privacy_notice.text}</p>
+            <p className={`${BODY_TEXT} whitespace-pre-line text-sm`}>
+              {texts.privacy_notice.text}
+            </p>
           </ScrollToRead>
           {!hasReadAll && (
             <p id="read-hint" className="text-xs text-ink-soft">
@@ -185,7 +187,10 @@ export function OnboardingFlow() {
 
       {step === "adult" && (
         // min-h : la section occupe plus de place ; mt-auto pousse le bloc de suppression en bas.
-        <section className="flex min-h-[30rem] w-full flex-col items-center gap-6" aria-label="Majorité">
+        <section
+          className="flex min-h-[30rem] w-full flex-col items-center gap-6"
+          aria-label="Majorité"
+        >
           <h2 className="text-2xl">Avez-vous 18 ans ou plus ?</h2>
           <p className={`${BODY_TEXT} text-ink-soft`}>
             Ce service est réservé aux personnes majeures (18 ans ou plus).

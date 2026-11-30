@@ -18,7 +18,8 @@ export default function Home() {
           Trouve ta piste de <span className="marker">stage</span>.
         </h1>
         <p className="max-w-prose text-balance text-ink-soft">
-          Aide à la recherche de stage et d&apos;alternance. Le service est en cours de construction.
+          Aide à la recherche de stage et d&apos;alternance. Le service est en cours de
+          construction.
         </p>
         <BackendStatus />
       </PageMain>

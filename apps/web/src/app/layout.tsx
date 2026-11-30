@@ -70,10 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       signInFallbackRedirectUrl="/account"
     >
       <html lang="fr" className={`${inter.variable} h-full antialiased`}>
-        <body className="min-h-full flex flex-col">
-      
-          {children}
-        </body>
+        <body className="min-h-full flex flex-col">{children}</body>
       </html>
     </ClerkProvider>
   );

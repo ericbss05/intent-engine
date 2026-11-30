@@ -4,7 +4,7 @@ import { useAuth } from "@clerk/nextjs";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useForm, type FieldErrors } from "react-hook-form";
+import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 
 import { ErrorState } from "@/components/error-state";
 import { Alert } from "@/components/ui/alert";
@@ -17,12 +17,7 @@ import { FieldError, Hint, Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Stepper } from "@/components/ui/stepper";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  getPreferences,
-  getSectors,
-  savePreferences,
-  type Sector,
-} from "@/lib/preferences-api";
+import { getPreferences, getSectors, savePreferences, type Sector } from "@/lib/preferences-api";
 import {
   COMPANY_SIZES,
   CONTRACT_TYPES,
@@ -68,8 +63,7 @@ const STEPS: {
   {
     id: "entreprises",
     label: "Entreprises",
-    description:
-      "Le type d'entreprise qui vous convient, et celles à ne pas revoir.",
+    description: "Le type d'entreprise qui vous convient, et celles à ne pas revoir.",
     fields: ["company_size", "priorities", "excluded_sirens_text"],
   },
 ];
@@ -154,7 +148,7 @@ export function PreferencesForm() {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     trigger,
     formState: { errors },
   } = useForm<PreferencesFormValues>({
@@ -162,8 +156,9 @@ export function PreferencesForm() {
     defaultValues: DEFAULT_FORM_VALUES,
   });
 
-  // Valeurs en direct : alimentent le compteur de secteurs et le récapitulatif.
-  const live = watch() as Record<string, unknown>;
+  // Valeurs en direct (useWatch, compatible avec le compilateur React) : alimentent le compteur
+  // de secteurs et le récapitulatif.
+  const live = useWatch({ control }) as Record<string, unknown>;
   const selectedSectors = list(live.sectors);
   const atLimit = selectedSectors.length >= MAX_SECTORS;
 
@@ -217,9 +212,7 @@ export function PreferencesForm() {
   async function onSubmit(values: PreferencesFormValues) {
     setSave("saving");
     const token = await getToken();
-    const result = token
-      ? await savePreferences(token, toPayload(values))
-      : null;
+    const result = token ? await savePreferences(token, toPayload(values)) : null;
     setSave(result?.ok ? "saved" : "error");
   }
 
@@ -230,11 +223,7 @@ export function PreferencesForm() {
       </p>
     );
   if (load === "error") {
-    return (
-      <ErrorState>
-        Impossible de charger le questionnaire pour le moment.
-      </ErrorState>
-    );
+    return <ErrorState>Impossible de charger le questionnaire pour le moment.</ErrorState>;
   }
 
   // Récapitulatif (colonne de droite)
@@ -242,11 +231,7 @@ export function PreferencesForm() {
   const zone = String(live.zone_location ?? "").trim();
   const radius = String(live.zone_radius_km ?? "");
   const radiusText =
-    radius === ""
-      ? ""
-      : Number(radius) === 0
-        ? "Cette zone seulement"
-        : `${Number(radius)} km`;
+    radius === "" ? "" : Number(radius) === 0 ? "Cette zone seulement" : `${Number(radius)} km`;
   const summary = [
     {
       label: "Contrat",
@@ -309,20 +294,14 @@ export function PreferencesForm() {
           <div className="min-h-[22rem]">
             <Panel index={0} current={step}>
               <fieldset className="flex flex-col gap-3">
-                <legend className="mb-3 text-sm font-medium">
-                  Type de contrat
-                </legend>
+                <legend className="mb-3 text-sm font-medium">Type de contrat</legend>
                 <div className="grid grid-cols-2 gap-3">
                   {CONTRACT_TYPES.map((c) => (
                     <label
                       key={c.value}
                       className="flex h-14 min-w-0 cursor-pointer items-center gap-3 rounded-lg border border-line px-4 text-[0.9375rem] transition-colors hover:bg-[var(--bg-subtle)] has-[:checked]:border-[var(--ink)] has-[:checked]:bg-[var(--orange-50)]"
                     >
-                      <Radio
-                        value={c.value}
-                        className="mt-0"
-                        {...register("contract_type")}
-                      />
+                      <Radio value={c.value} className="mt-0" {...register("contract_type")} />
                       {c.label}
                     </label>
                   ))}
@@ -354,13 +333,8 @@ export function PreferencesForm() {
 
             <Panel index={1} current={step}>
               <fieldset className="flex flex-col gap-4">
-                <legend className="sr-only">
-                  Secteurs ({MAX_SECTORS} maximum)
-                </legend>
-                <p
-                  aria-live="polite"
-                  className="flex items-center gap-2 text-sm text-ink-soft"
-                >
+                <legend className="sr-only">Secteurs ({MAX_SECTORS} maximum)</legend>
+                <p aria-live="polite" className="flex items-center gap-2 text-sm text-ink-soft">
                   <span
                     aria-hidden="true"
                     className="size-1.5 rounded-full bg-[var(--orange-500)]"
@@ -376,9 +350,7 @@ export function PreferencesForm() {
                           type="checkbox"
                           value={s.id}
                           className="sr-only"
-                          disabled={
-                            atLimit && !selectedSectors.includes(String(s.id))
-                          }
+                          disabled={atLimit && !selectedSectors.includes(String(s.id))}
                           {...register("sectors")}
                         />
                       }
@@ -397,11 +369,7 @@ export function PreferencesForm() {
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
                     <Label htmlFor="location">Code postal ou département</Label>
-                    <Input
-                      id="location"
-                      placeholder="75011 ou 75"
-                      {...register("zone_location")}
-                    />
+                    <Input id="location" placeholder="75011 ou 75" {...register("zone_location")} />
                   </div>
                   <div className="flex flex-col gap-2">
                     <Label htmlFor="radius">Rayon</Label>
@@ -415,19 +383,14 @@ export function PreferencesForm() {
                   </div>
                 </div>
                 <FieldError
-                  message={
-                    errors.zone_location?.message ??
-                    errors.zone_radius_km?.message
-                  }
+                  message={errors.zone_location?.message ?? errors.zone_radius_km?.message}
                 />
               </fieldset>
             </Panel>
 
             <Panel index={3} current={step}>
               <fieldset className="flex flex-col gap-3">
-                <legend className="mb-3 text-sm font-medium">
-                  Taille d&apos;entreprise
-                </legend>
+                <legend className="mb-3 text-sm font-medium">Taille d&apos;entreprise</legend>
                 <div className="flex flex-wrap gap-2">
                   {COMPANY_SIZES.map((c) => (
                     <Chip
@@ -451,9 +414,7 @@ export function PreferencesForm() {
               <fieldset className="flex flex-col gap-3">
                 <legend className="mb-3 text-sm font-medium">
                   Ce qui compte le plus{" "}
-                  <span className="font-normal text-ink-soft">
-                    (facultatif)
-                  </span>
+                  <span className="font-normal text-ink-soft">(facultatif)</span>
                 </legend>
                 <div className="flex flex-wrap gap-2">
                   {PRIORITIES.map((p) => (
@@ -478,19 +439,13 @@ export function PreferencesForm() {
               <div className="flex flex-col gap-2">
                 <Label htmlFor="excluded">
                   Entreprises déjà contactées{" "}
-                  <span className="font-normal text-ink-soft">
-                    (facultatif)
-                  </span>
+                  <span className="font-normal text-ink-soft">(facultatif)</span>
                 </Label>
                 <Hint>
-                  Un numéro SIREN (9 chiffres) par ligne : ces entreprises ne
-                  vous seront pas proposées.
+                  Un numéro SIREN (9 chiffres) par ligne : ces entreprises ne vous seront pas
+                  proposées.
                 </Hint>
-                <Textarea
-                  id="excluded"
-                  rows={3}
-                  {...register("excluded_sirens_text")}
-                />
+                <Textarea id="excluded" rows={3} {...register("excluded_sirens_text")} />
                 <FieldError message={errors.excluded_sirens_text?.message} />
               </div>
             </Panel>
@@ -506,8 +461,7 @@ export function PreferencesForm() {
           )}
           {save === "error" && (
             <Alert variant="danger" role="alert">
-              L&apos;enregistrement a échoué. Vérifiez le formulaire puis
-              réessayez.
+              L&apos;enregistrement a échoué. Vérifiez le formulaire puis réessayez.
             </Alert>
           )}
 
@@ -546,15 +500,10 @@ export function PreferencesForm() {
         {/* Récapitulatif en direct (masqué sur petit écran) */}
         <aside className="hidden h-fit rounded-xl bg-[var(--bg-subtle)] p-6 @4xl:sticky @4xl:top-8 @4xl:block">
           <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-[var(--orange-500)]"
-            />
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--orange-500)]" />
             Ma recherche en bref
           </h2>
-          <p className="mt-1 text-sm text-ink-soft">
-            Mis à jour pendant que vous répondez.
-          </p>
+          <p className="mt-1 text-sm text-ink-soft">Mis à jour pendant que vous répondez.</p>
           <dl className="mt-4">
             {summary.map((r) => (
               <SummaryRow key={r.label} label={r.label} value={r.value} />
